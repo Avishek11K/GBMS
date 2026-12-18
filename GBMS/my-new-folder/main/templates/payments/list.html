@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Payments' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Payments' %}</h1><p>{% if is_landlord_view %}{% trans 'Every rent payment you received, with receipts.' %}{% else %}{% trans 'Your payment history and receipts.' %}{% endif %}</p></div>
+  {% if is_landlord_view %}<div class="row"><a class="btn btn-ghost" href="{% url 'export_csv' %}?kind=payments"><i class="bi bi-download"></i> {% trans 'Payments CSV' %}</a><a class="btn btn-ghost" href="{% url 'export_csv' %}?kind=bills"><i class="bi bi-download"></i> {% trans 'Bills CSV' %}</a><a class="btn" href="{% url 'payment_settings' %}"><i class="bi bi-gear"></i> {% trans 'Payment settings' %}</a></div>{% endif %}</div>
+
+{% if is_landlord_view and not gateways %}<div class="alert alert-warn"><i class="bi bi-info-circle"></i> {% trans 'Online payments are not enabled yet. Add your eSewa / Khalti merchant keys so tenants can pay rent directly to you.' %} <a href="{% url 'payment_settings' %}"><b>{% trans 'Set up' %}</b></a></div>{% endif %}
+
+<div class="grid g3 mb">
+  <div class="card stat"><div class="ico ico-teal"><i class="bi bi-calendar-check"></i></div><div><div class="num">{{ totals.month|money }}</div><div class="lbl">{% if is_landlord_view %}{% trans 'Received' %}{% else %}{% trans 'Paid' %}{% endif %} {% trans 'this month' %}</div></div></div>
+  <div class="card stat"><div class="ico ico-blue"><i class="bi bi-cash-stack"></i></div><div><div class="num">{{ totals.all|money }}</div><div class="lbl">{% trans 'Total' %} {% if is_landlord_view %}{% trans 'received' %}{% else %}{% trans 'paid' %}{% endif %}</div></div></div>
+  <div class="card stat"><div class="ico ico-violet"><i class="bi bi-phone"></i></div><div><div class="num">{{ totals.online|money }}</div><div class="lbl">{% trans 'Via eSewa / Khalti' %}</div></div></div>
+</div>
+
+<div class="tabs"><a class="tab {% if not method %}active{% endif %}" href="{% url 'payments' %}">{% trans 'All' %}</a>{% for k, l in methods %}<a class="tab {% if method == k %}active{% endif %}" href="?method={{ k }}">{{ l }}</a>{% endfor %}</div>
+
+{% if attempts %}<div class="card mb"><h3>{% trans 'Recent online attempts' %}</h3>{% for a in attempts %}
+  <div class="item"><div class="grow"><div class="t">{{ a.amount|money }} {% trans 'via' %} {{ a.get_gateway_display }}</div><div class="s">{{ a.bill.month|date:"F Y" }} {% trans 'bill ·' %} {{ a.created_at|timesince }} {% trans 'ago' %}</div></div>
+  <span class="badge b-{% if a.status == 'pending' or a.status == 'initiated' %}pending{% elif a.status == 'success' %}paid{% else %}unpaid{% endif %}">{{ a.get_status_display }}</span>
+  {% if a.is_open %}<form method="post" action="{% url 'payment_check' a.pk %}" data-multi>{% csrf_token %}<button class="btn btn-soft btn-sm" type="submit">{% trans 'Check status' %}</button></form>{% endif %}
+  <a class="btn btn-ghost btn-sm" href="{% url 'bill_detail' a.bill_id %}">{% trans 'Bill' %}</a></div>{% endfor %}</div>{% endif %}
+
+{% if payments %}<div class="table-wrap"><table class="stack-sm"><thead><tr><th>{% trans 'Date' %}</th>{% if is_landlord_view %}<th>{% trans 'Tenant' %}</th>{% endif %}<th>{% trans 'Bill' %}</th><th>{% trans 'Amount' %}</th><th>{% trans 'Method' %}</th><th>{% trans 'Reference' %}</th><th></th></tr></thead><tbody>
+{% for p in payments %}<tr><td data-l="Date">{{ p.paid_on|date:"d M Y" }}</td>{% if is_landlord_view %}<td data-l="Tenant">{{ p.bill.tenancy.tenant|name }}<div class="tiny muted">{{ p.bill.tenancy.room.title }}</div></td>{% endif %}
+<td data-l="Bill"><a href="{% url 'bill_detail' p.bill_id %}">{{ p.bill.month|date:"M Y" }}</a></td><td data-l="Amount"><b>{{ p.amount|money }}</b></td>
+<td data-l="Method"><span class="badge {% if p.is_online %}b-info{% endif %}">{{ p.get_method_display }}</span></td><td data-l="Reference" class="small muted">{{ p.reference|default:"-" }}</td>
+<td><a class="btn btn-soft btn-sm" href="{% url 'receipt' p.pk %}"><i class="bi bi-receipt"></i> {% trans 'Receipt' %}</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="card empty"><i class="bi bi-credit-card"></i><h3>{% trans 'No payments yet' %}</h3><p>{% if is_landlord_view %}{% trans 'Payments appear here when tenants pay online or you record cash/bank payments.' %}{% else %}{% trans 'Pay a bill and it will show up here with a receipt.' %}{% endif %}</p></div>{% endif %}
+{% endblock %}

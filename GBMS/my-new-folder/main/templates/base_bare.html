@@ -1,0 +1,36 @@
+{% load i18n %}
+{% load static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="csrf" content="{{ csrf_token }}">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="color-scheme" content="light dark">
+  <script src="{% static 'js/theme.js' %}"></script>
+  <title>{% block title %}Gharbhanda{% endblock %} {% trans '· GBMS' %}</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+</head>
+<body{% if user.is_authenticated %} data-live{% endif %}>
+  <div class="flash" id="flash" role="status" aria-live="polite">
+    {% for m in messages %}
+      <div class="toast {% if m.tags == 'debug' %}info{% else %}{{ m.tags }}{% endif %}" data-auto>
+        <i class="bi {% if m.tags == 'success' %}bi-check-circle-fill{% elif m.tags == 'error' %}bi-x-octagon-fill{% elif m.tags == 'warning' %}bi-exclamation-triangle-fill{% else %}bi-info-circle-fill{% endif %}"></i>
+        <div>{{ m }}</div><button class="x" type="button" aria-label="{% trans 'Dismiss' %}">&times;</button>
+      </div>
+    {% endfor %}
+  </div>
+  {% block body %}{% endblock %}
+  {{ js_strings|json_script:"i18n-data" }}
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% if user.is_authenticated %}<script src="{% static 'js/notify.js' %}" defer></script>{% endif %}
+  {% if has_tenancy %}<script src="{% static 'js/complaint.js' %}" defer></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

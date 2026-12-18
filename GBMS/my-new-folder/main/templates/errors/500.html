@@ -1,0 +1,7 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Something went wrong' %}{% endblock %}
+{% block body %}
+<div class="err-page"><div><div class="code">500</div><h1>{% trans 'Something went wrong' %}</h1><p class="muted">{% trans 'Our side hiccuped. Please try again in a moment.' %}</p>
+<a class="btn" href="/"><i class="bi bi-house-door"></i> {% trans 'Back to home' %}</a></div></div>
+{% endblock %}

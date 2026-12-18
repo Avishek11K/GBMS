@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Saved rooms' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Saved rooms' %}</h1><p>{% trans "Rooms you've hearted." %}</p></div></div>
+{% if items %}<div class="rooms">{% for f in items %}{% with r=f.room %}{% include "partials/_room_card.html" %}{% endwith %}{% endfor %}</div>
+{% else %}<div class="card empty"><i class="bi bi-heart"></i><h3>{% trans 'Nothing saved yet' %}</h3><p>{% trans 'Tap the heart on any room to save it here.' %}</p><a class="btn" href="{% url 'room_list' %}">{% trans 'Browse rooms' %}</a></div>{% endif %}
+{% endblock %}

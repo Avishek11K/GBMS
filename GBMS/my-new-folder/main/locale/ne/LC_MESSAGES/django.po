@@ -1,0 +1,3495 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GBMS\n"
+"Language: ne\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: pyapp/services/billing.py
+msgid "%(amount)s is %(days)s day(s) overdue."
+msgstr "%(amount)s %(days)s दिन ढिलो भइसक्यो।"
+
+#: pyapp/services/billing.py
+msgid "%(amount)s is due on %(due)s."
+msgstr "%(amount)s %(due)s सम्म तिर्नुपर्नेछ।"
+
+#: pyapp/services/billing.py
+msgid ""
+"%(amount)s is due on %(due)s. Electricity will be added after the meter "
+"reading."
+msgstr "%(amount)s %(due)s सम्म तिर्नुपर्नेछ। मिटर रिडिङपछि बिजुली थपिनेछ।"
+
+#: pyapp/services/payments.py
+msgid "%(amount)s paid via %(label)s. Receipt %(receipt)s."
+msgstr "%(label)s मार्फत %(amount)s तिरियो। रसिद %(receipt)s।"
+
+#: pyapp/services/billing.py
+msgid "%(amount)s recorded for %(month)s. Balance: %(balance)s."
+msgstr "%(month)s को लागि %(amount)s दर्ता भयो। बाँकी: %(balance)s।"
+
+#: pyapp/services/billing.py
+msgid "%(amount)s recorded for %(month)s. The bill is fully paid."
+msgstr "%(month)s को लागि %(amount)s दर्ता भयो। बिल पूरै तिरिसकियो।"
+
+#: pyapp/services/payments.py
+msgid "%(amount)s via %(label)s for %(month)s (balance %(balance)s)."
+msgstr "%(label)s मार्फत %(month)s को लागि %(amount)s (बाँकी %(balance)s)।"
+
+#: pyapp/services/payments.py
+msgid "%(amount)s via %(label)s for %(month)s (fully paid)."
+msgstr "%(label)s मार्फत %(month)s को लागि %(amount)s (पूरै तिरियो)।"
+
+#: pyapp/services/billing.py
+msgid "%(month)s - %(amount)s unpaid."
+msgstr "%(month)s - %(amount)s तिर्न बाँकी।"
+
+#: pyapp/views/applications.py
+msgid "%(name)s applied for your room."
+msgstr "%(name)s ले तपाईंको कोठाका लागि आवेदन दिनुभयो।"
+
+#: pyapp/services/billing.py
+msgid "%(room)s - the %(month)s bill needs electricity units."
+msgstr "%(room)s - %(month)s को बिलमा बिजुलीको युनिट चाहिन्छ।"
+
+#: pyapp/views/applications.py
+msgid "%(v0)s removed their application."
+msgstr "%(v0)s ले आफ्नो आवेदन हटाउनुभयो।"
+
+#: pyapp/views/tenancy.py
+msgid "%(v0)s says they live in %(title)s."
+msgstr "%(v0)s भन्नुहुन्छ उहाँ %(title)s मा बस्नुहुन्छ।"
+
+#: pyapp/views/billing.py
+msgid "%(v0)s says they paid"
+msgstr "%(v0)s भन्नुहुन्छ उहाँले तिरिसक्नुभयो"
+
+#: templates/payments/settings.html
+msgid "(test payments only, no real money)"
+msgstr "(परीक्षण भुक्तानी मात्र, साँचो पैसा होइन)"
+
+#: templates/payments/settings.html
+msgid "(up to 9806800005), password"
+msgstr "(९८०६८००००५ सम्म), पासवर्ड"
+
+#: templates/tenancy/detail.html
+msgid "+ electricity by meter (last reading"
+msgstr "+ मिटरअनुसार बिजुली (पछिल्लो रिडिङ"
+
+#: templates/payments/settings.html
+msgid ", MPIN"
+msgstr ", MPIN"
+
+#: templates/payments/settings.html
+msgid ", OTP"
+msgstr ", OTP"
+
+#: templates/billing/detail.html
+msgid ". You can pay part of it now."
+msgstr "। अहिले केही भाग तिर्न सक्नुहुन्छ।"
+
+#: pyapp/core/context_processors.py
+msgid "/ month"
+msgstr "/ महिना"
+
+#: templates/tenancy/detail.html
+msgid "/ unit"
+msgstr "/ युनिट"
+
+#: templates/partials/_room_row.html
+msgid "/mo"
+msgstr "/महिना"
+
+#: templates/applications/mine.html
+msgid "/month ·"
+msgstr "/महिना ·"
+
+#: templates/dashboard/tenant.html
+msgid "/unit"
+msgstr "/युनिट"
+
+#: pyapp/models/rooms.py
+msgid "24h water"
+msgstr "२४ घण्टा पानी"
+
+#: pyapp/views/tenancy.py
+msgid "A bill for that month already exists."
+msgstr "त्यो महिनाको बिल पहिल्यै बनिसकेको छ।"
+
+#: templates/rooms/detail.html
+msgid "A chat with the landlord opens automatically."
+msgstr "घरधनीसँगको च्याट आफैँ खुल्नेछ।"
+
+#: pyapp/views/auth.py
+msgid "A link was just sent. Please wait a minute before requesting another."
+msgstr "लिङ्क भर्खरै पठाइयो। अर्को माग्न एक मिनेट पर्खनुहोस्।"
+
+#: pyapp/services/billing.py
+msgid "About %(amount)s will be due on %(due)s."
+msgstr "%(due)s सम्म करिब %(amount)s तिर्नुपर्नेछ।"
+
+#: templates/rooms/detail.html
+msgid "About this place"
+msgstr "यस ठाउँको बारेमा"
+
+#: templates/applications/landlord.html
+msgid "Accept (mark Booked)"
+msgstr "स्वीकार गर्नुहोस् (बुक गरिएको)"
+
+#: pyapp/models/rentals.py
+msgid "Accepted"
+msgstr "स्वीकृत"
+
+#: pyapp/views/applications.py
+msgid "Accepted. Room marked Booked. Add them as a tenant when they move in."
+msgstr "स्वीकार गरियो। कोठा बुक भयो। उहाँ सरेपछि भाडावालका रूपमा थप्नुहोस्।"
+
+#: templates/errors/403.html
+msgid "Access denied"
+msgstr "पहुँच अस्वीकृत"
+
+#: templates/base.html
+msgid "Account menu"
+msgstr "खाता मेनु"
+
+#: templates/tenancy/list.html
+msgid "Active"
+msgstr "सक्रिय"
+
+#: templates/tenancy/detail.html
+msgid "Add"
+msgstr "थप्नुहोस्"
+
+#: templates/tenancy/detail.html
+msgid "Add a charge"
+msgstr "शुल्क थप्नुहोस्"
+
+#: templates/rooms/form.html
+msgid "Add a room"
+msgstr "कोठा थप्नुहोस्"
+
+#: templates/rooms/manage.html
+msgid "Add a room with photos, price and a map pin."
+msgstr "फोटो, मूल्य र नक्सामा पिनसहित कोठा थप्नुहोस्।"
+
+#: templates/tenancy/form.html
+msgid "Add a tenant"
+msgstr "भाडावाल थप्नुहोस्"
+
+#: templates/tenancy/list.html
+msgid "Add a tenant to start tracking rent, electricity and internet."
+msgstr "भाडा, बिजुली र इन्टरनेट ट्र्याक गर्न भाडावाल थप्नुहोस्।"
+
+#: templates/billing/detail.html
+msgid "Add an extra item"
+msgstr "थप शुल्क राख्नुहोस्"
+
+#: templates/applications/landlord.html
+msgid "Add as tenant (Fix room)"
+msgstr "भाडावालका रूपमा थप्नुहोस् (कोठा पक्का)"
+
+#: templates/dashboard/landlord.html
+msgid ""
+"Add photos, price and a map pin. Room seekers nearby will find it right "
+"away."
+msgstr ""
+"फोटो, मूल्य र नक्सामा पिन थप्नुहोस्। नजिकका कोठा खोज्नेहरूले तुरुन्तै "
+"भेट्टाउनेछन्।"
+
+#: templates/rooms/form.html
+msgid "Add room"
+msgstr "कोठा थप्नुहोस्"
+
+#: templates/tenancy/list.html
+msgid "Add tenant"
+msgstr "भाडावाल थप्नुहोस्"
+
+#: templates/billing/detail.html
+msgid "Add to bill"
+msgstr "बिलमा थप्नुहोस्"
+
+#: templates/dashboard/landlord.html
+msgid "Add your first room"
+msgstr "आफ्नो पहिलो कोठा थप्नुहोस्"
+
+#: templates/rooms/manage.html
+msgid "Add, edit and update the status of your listings."
+msgstr ""
+"आफ्ना कोठाहरू थप्नुहोस्, सम्पादन गर्नुहोस् र स्थिति अद्यावधिक गर्नुहोस्।"
+
+#: pyapp/views/tenancy.py
+msgid "Added “%(name)s” to monthly charges."
+msgstr "“%(name)s” मासिक शुल्कमा थपियो।"
+
+#: pyapp/forms/rooms.py
+msgid "All"
+msgstr "सबै"
+
+#: templates/billing/detail.html
+msgid "All bills"
+msgstr "सबै बिल"
+
+#: templates/complaints/detail.html
+msgid "All complaints"
+msgstr "सबै गुनासा"
+
+#: templates/dashboard/landlord.html
+msgid "All good"
+msgstr "सबै ठीक छ"
+
+#: templates/rooms/list.html
+msgid "All prices"
+msgstr "सबै मूल्य"
+
+#: templates/tenancy/detail.html
+msgid "All tenants"
+msgstr "सबै भाडावाल"
+
+#: templates/auth/register.html
+msgid "Already have an account?"
+msgstr "पहिल्यै खाता छ?"
+
+#: templates/tenancy/join.html
+msgid "Already renting? Connect with your landlord on GBMS."
+msgstr "पहिल्यै भाडामा बस्दै हुनुहुन्छ? GBMS मा आफ्नो घरधनीसँग जोडिनुहोस्।"
+
+#: templates/dashboard/seeker.html
+msgid "Already renting? Link your room"
+msgstr "पहिल्यै भाडामा बस्दै हुनुहुन्छ? आफ्नो कोठा जोड्नुहोस्"
+
+#: templates/rooms/form.html
+msgid "Amenities"
+msgstr "सुविधाहरू"
+
+#: templates/billing/detail.html
+msgid "Amount"
+msgstr "रकम"
+
+#: templates/payments/receipt.html
+msgid "Amount paid"
+msgstr "तिरेको रकम"
+
+#: pyapp/forms/accounts.py
+msgid "An account with this email already exists. Try logging in."
+msgstr "यो इमेलको खाता पहिल्यै छ। लगइन गर्ने प्रयास गर्नुहोस्।"
+
+#: pyapp/forms/rooms.py
+msgid "Any"
+msgstr "जुनसुकै"
+
+#: pyapp/models/rooms.py
+msgid "Anyone"
+msgstr "जो कोही"
+
+#: pyapp/models/notifications.py
+msgid "Application"
+msgstr "आवेदन"
+
+#: pyapp/views/applications.py
+msgid "Application accepted: %(title)s"
+msgstr "आवेदन स्वीकृत: %(title)s"
+
+#: pyapp/views/applications.py
+msgid "Application declined."
+msgstr "आवेदन अस्वीकार गरियो।"
+
+#: pyapp/views/applications.py
+msgid "Application deleted."
+msgstr "आवेदन मेटियो।"
+
+#: pyapp/views/applications.py
+msgid "Application sent! You can chat with the landlord right here in GBMS."
+msgstr "आवेदन पठाइयो! तपाईं यहीँ GBMS मा घरधनीसँग च्याट गर्न सक्नुहुन्छ।"
+
+#: pyapp/views/applications.py
+msgid "Application update: %(title)s"
+msgstr "आवेदन अपडेट: %(title)s"
+
+#: pyapp/views/applications.py
+msgid "Application withdrawn: %(title)s"
+msgstr "आवेदन फिर्ता: %(title)s"
+
+#: pyapp/core/context_processors.py
+msgid "Applications"
+msgstr "आवेदनहरू"
+
+#: templates/rooms/detail.html
+msgid "Applications ("
+msgstr "आवेदनहरू ("
+
+#: templates/applications/landlord.html
+msgid "Applications from room seekers and existing tenants wanting to link."
+msgstr "कोठा खोज्नेहरू र जोडिन चाहने भाडावालहरूका आवेदन।"
+
+#: templates/landing.html
+msgid "Apply &amp; chat"
+msgstr "आवेदन र च्याट"
+
+#: templates/rooms/list.html
+msgid "Apply filters"
+msgstr "फिल्टर लागू गर्नुहोस्"
+
+#: templates/rooms/detail.html
+msgid "Apply for %(t)s"
+msgstr "%(t)s का लागि आवेदन"
+
+#: templates/rooms/detail.html
+msgid "Apply for this room"
+msgstr "यो कोठाका लागि आवेदन दिनुहोस्"
+
+#: templates/landing.html
+msgid ""
+"Apply in one tap and chat with the landlord inside GBMS. A room that is "
+"Fixed can't be booked by anyone else."
+msgstr ""
+"एक ट्यापमा आवेदन दिनुहोस् र GBMS भित्रै घरधनीसँग च्याट गर्नुहोस्। पक्का "
+"भइसकेको कोठा अरू कसैले बुक गर्न सक्दैन।"
+
+#: templates/applications/landlord.html
+msgid "Approve &amp; set rent"
+msgstr "स्वीकृत गर्नुहोस् र भाडा तोक्नुहोस्"
+
+#: pyapp/models/rentals.py
+msgid "Approved"
+msgstr "स्वीकृत भयो"
+
+#: templates/landing.html
+msgid "Area, city or room name (e.g. Koteshwor)"
+msgstr "क्षेत्र, सहर वा कोठाको नाम (जस्तै: कोटेश्वर)"
+
+#: templates/tenancy/join.html
+msgid "Ask your landlord for the 6-character code shown on their room page."
+msgstr "आफ्नो घरधनीको कोठा पृष्ठमा देखिने ६ अक्षरको कोड सोध्नुहोस्।"
+
+#: templates/rooms/detail.html
+msgid "Assign a tenant"
+msgstr "भाडावाल तोक्नुहोस्"
+
+#: templates/auth/register.html
+msgid "At least 8 characters. Avoid common passwords."
+msgstr "कम्तीमा ८ अक्षर। सामान्य पासवर्ड नराख्नुहोस्।"
+
+#: pyapp/models/rooms.py
+msgid "Attached bathroom"
+msgstr "जोडिएको बाथरूम"
+
+#: templates/landing.html
+msgid "Auto monthly bills"
+msgstr "स्वचालित मासिक बिल"
+
+#: pyapp/models/rooms.py
+msgid "Available"
+msgstr "उपलब्ध"
+
+#: templates/rooms/detail.html
+msgid "Available from"
+msgstr "उपलब्ध मिति"
+
+#: templates/chat/thread.html
+msgid "Back"
+msgstr "पछाडि"
+
+#: templates/errors/500.html
+msgid "Back to home"
+msgstr "गृहपृष्ठमा फर्कनुहोस्"
+
+#: templates/auth/password_reset.html
+msgid "Back to login"
+msgstr "लगइनमा फर्कनुहोस्"
+
+#: templates/rooms/detail.html
+msgid "Back to rooms"
+msgstr "कोठाहरूमा फर्कनुहोस्"
+
+#: templates/billing/detail.html
+msgid "Balance"
+msgstr "बाँकी"
+
+#: pyapp/models/rooms.py
+msgid "Balcony"
+msgstr "बालकोनी"
+
+#: pyapp/models/payments.py
+msgid "Bank / other payment details"
+msgstr "बैंक / अन्य भुक्तानी विवरण"
+
+#: pyapp/models/billing.py
+msgid "Bank transfer"
+msgstr "बैंक ट्रान्सफर"
+
+#: templates/rooms/form.html
+msgid "Basics"
+msgstr "आधारभूत"
+
+#: templates/rooms/detail.html
+msgid "Bathrooms"
+msgstr "बाथरूम"
+
+#: templates/rooms/detail.html
+msgid "Bedrooms"
+msgstr "सुत्ने कोठा"
+
+#: pyapp/models/notifications.py
+msgid "Bill"
+msgstr "बिल"
+
+#: templates/payments/receipt.html
+msgid "Bill fully paid"
+msgstr "बिल पूरै तिरियो"
+
+#: pyapp/views/tenancy.py
+msgid "Bill generated and the tenant was notified."
+msgstr "बिल बन्यो र भाडावाललाई सूचना पठाइयो।"
+
+#: templates/payments/receipt.html
+msgid "Bill total"
+msgstr "बिलको जम्मा"
+
+#: pyapp/views/billing.py
+msgid "Bill updated"
+msgstr "बिल अपडेट भयो"
+
+#: pyapp/services/billing.py
+msgid "Bill updated: %(month)s"
+msgstr "बिल अपडेट: %(month)s"
+
+#: pyapp/core/context_processors.py
+msgid "Bills"
+msgstr "बिलहरू"
+
+#: templates/payments/list.html
+msgid "Bills CSV"
+msgstr "बिल CSV"
+
+#: templates/billing/list.html
+msgid "Bills are created automatically on each tenant's due day."
+msgstr "प्रत्येक भाडावालको भुक्तानी दिनमा बिल आफैँ बन्छ।"
+
+#: templates/notifications/list.html
+msgid "Bills, complaints, applications and updates."
+msgstr "बिल, गुनासो, आवेदन र अपडेटहरू।"
+
+#: pyapp/models/rooms.py
+msgid "Booked"
+msgstr "बुक भयो"
+
+#: templates/billing/detail.html
+msgid "Breakdown"
+msgstr "विवरण"
+
+#: templates/dashboard/seeker.html
+msgid "Browse all"
+msgstr "सबै हेर्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Browse map"
+msgstr "नक्सा हेर्नुहोस्"
+
+#: templates/landing.html
+msgid "Browse rooms"
+msgstr "कोठा हेर्नुहोस्"
+
+#: pyapp/models/rooms.py
+msgid "Budget"
+msgstr "किफायती"
+
+#: templates/billing/detail.html
+msgid "Calculate &amp; notify tenant"
+msgstr "गणना गरी भाडावाललाई सूचना दिनुहोस्"
+
+#: templates/tenancy/my_room.html
+msgid "Call"
+msgstr "फोन"
+
+#: templates/tenancy/form.html
+msgid "Cancel"
+msgstr "रद्द गर्नुहोस्"
+
+#: pyapp/models/payments.py
+msgid "Cancelled"
+msgstr "रद्द भयो"
+
+#: pyapp/models/billing.py
+msgid "Cash"
+msgstr "नगद"
+
+#: templates/base.html
+msgid "Change password"
+msgstr "पासवर्ड परिवर्तन"
+
+#: templates/rooms/detail.html
+msgid "Change status"
+msgstr "स्थिति परिवर्तन"
+
+#: pyapp/views/tenancy.py
+msgid "Charge removed."
+msgstr "शुल्क हटाइयो।"
+
+#: templates/tenancy/detail.html
+msgid "Chat"
+msgstr "च्याट"
+
+#: templates/chat/thread.html
+msgid "Chat with %(n)s"
+msgstr "%(n)s सँग च्याट"
+
+#: templates/chat/inbox.html
+msgid "Chat with landlords and tenants without leaving GBMS."
+msgstr "GBMS नछाडी घरधनी र भाडावालसँग च्याट गर्नुहोस्।"
+
+#: templates/dashboard/seeker.html
+msgid "Chats"
+msgstr "च्याटहरू"
+
+#: templates/chat/inbox.html
+msgid "Chats start when a seeker messages you or applies."
+msgstr "कोठा खोज्नेले सन्देश पठाउँदा वा आवेदन दिँदा च्याट सुरु हुन्छ।"
+
+#: templates/billing/detail.html
+msgid "Check status"
+msgstr "स्थिति जाँच्नुहोस्"
+
+#: templates/auth/password_reset_done.html
+msgid "Check your email"
+msgstr "आफ्नो इमेल हेर्नुहोस्"
+
+#: templates/auth/password_reset_confirm.html
+msgid "Choose a new password"
+msgstr "नयाँ पासवर्ड रोज्नुहोस्"
+
+#: pyapp/views/tenancy.py
+msgid "Choose a valid month."
+msgstr "मान्य महिना रोज्नुहोस्।"
+
+#: templates/billing/list.html
+msgid "Claimed"
+msgstr "दाबी गरियो"
+
+#: pyapp/models/complaints.py
+msgid "Cleaning / garbage"
+msgstr "सरसफाइ / फोहोर"
+
+#: pyapp/models/complaints.py
+msgid "Cleaning or garbage disposal issue."
+msgstr "सरसफाइ वा फोहोर व्यवस्थापनको समस्या।"
+
+#: templates/rooms/list.html
+msgid "Clear location"
+msgstr "स्थान हटाउनुहोस्"
+
+#: templates/rooms/form.html
+msgid ""
+"Clear photos, an exact map pin and a good description get more applications."
+msgstr "स्पष्ट फोटो, सही नक्सा पिन र राम्रो विवरणले बढी आवेदन ल्याउँछ।"
+
+#: templates/partials/_problem_modal.html
+msgid "Close"
+msgstr "बन्द गर्नुहोस्"
+
+#: pyapp/models/notifications.py
+msgid "Complaint"
+msgstr "गुनासो"
+
+#: pyapp/core/context_processors.py
+msgid "Complaints"
+msgstr "गुनासाहरू"
+
+#: templates/payments/receipt.html
+msgid "Computer-generated receipt from GBMS."
+msgstr "GBMS बाट कम्प्युटरद्वारा बनेको रसिद।"
+
+#: templates/profile/password.html
+msgid "Confirm new password"
+msgstr "नयाँ पासवर्ड पुष्टि गर्नुहोस्"
+
+#: pyapp/forms/accounts.py
+msgid "Confirm password"
+msgstr "पासवर्ड पुष्टि गर्नुहोस्"
+
+#: templates/chat/thread.html
+msgid "Connecting..."
+msgstr "जोडिँदै..."
+
+#: templates/payments/redirect.html
+msgid "Continue to %(gateway)s"
+msgstr "%(gateway)s मा जारी राख्नुहोस्"
+
+#: templates/complaints/detail.html
+msgid "Conversation"
+msgstr "कुराकानी"
+
+#: pyapp/core/context_processors.py
+msgid "Copied: "
+msgstr "कपी भयो: "
+
+#: pyapp/core/context_processors.py
+msgid ""
+"Could not get your location. Allow location access or search for an area."
+msgstr ""
+"तपाईंको स्थान पाउन सकिएन। स्थान अनुमति दिनुहोस् वा क्षेत्र खोज्नुहोस्।"
+
+#: pyapp/core/context_processors.py
+msgid "Could not get your location. Search for it or tap the map."
+msgstr "तपाईंको स्थान पाउन सकिएन। खोज्नुहोस् वा नक्सामा ट्याप गर्नुहोस्।"
+
+#: pyapp/views/payments.py
+msgid ""
+"Could not start the Khalti payment right now. Please try again or pay "
+"another way."
+msgstr ""
+"अहिले Khalti भुक्तानी सुरु गर्न सकिएन। फेरि प्रयास गर्नुहोस् वा अर्को "
+"तरिकाले तिर्नुहोस्।"
+
+#: templates/rooms/form.html
+msgid "Cover"
+msgstr "कभर"
+
+#: templates/auth/register.html
+msgid "Create account"
+msgstr "खाता बनाउनुहोस्"
+
+#: templates/auth/login.html
+msgid "Create an account"
+msgstr "खाता बनाउनुहोस्"
+
+#: templates/rooms/detail.html
+msgid "Create free account"
+msgstr "निःशुल्क खाता बनाउनुहोस्"
+
+#: templates/auth/register.html
+msgid "Create your account"
+msgstr "आफ्नो खाता बनाउनुहोस्"
+
+#: pyapp/forms/billing.py
+msgid "Current meter reading"
+msgstr "हालको मिटर रिडिङ"
+
+#: templates/profile/password.html
+msgid "Current password"
+msgstr "हालको पासवर्ड"
+
+#: templates/billing/detail.html
+msgid "Current reading (previous:"
+msgstr "हालको रिडिङ (अघिल्लो:"
+
+#: templates/rooms/detail.html
+msgid "Current tenant"
+msgstr "हालका भाडावाल"
+
+#: pyapp/core/context_processors.py
+msgid "Dashboard"
+msgstr "ड्यासबोर्ड"
+
+#: templates/payments/list.html
+msgid "Date"
+msgstr "मिति"
+
+#: pyapp/models/rentals.py
+msgid "Day of month rent is due (1-28)"
+msgstr "भाडा तिर्ने महिनाको दिन (१-२८)"
+
+#: templates/applications/landlord.html
+msgid "Decline"
+msgstr "अस्वीकार गर्नुहोस्"
+
+#: templates/applications/landlord.html
+msgid "Decline this application?"
+msgstr "यो आवेदन अस्वीकार गर्ने?"
+
+#: pyapp/models/rentals.py
+msgid "Declined"
+msgstr "अस्वीकृत"
+
+#: templates/rooms/form.html
+msgid "Delete"
+msgstr "मेट्नुहोस्"
+
+#: templates/rooms/detail.html
+msgid "Delete application"
+msgstr "आवेदन मेट्नुहोस्"
+
+#: templates/rooms/delete.html
+msgid "Delete room"
+msgstr "कोठा मेट्नुहोस्"
+
+#: templates/applications/mine.html
+msgid "Delete this application?"
+msgstr "यो आवेदन मेट्ने?"
+
+#: templates/rooms/form.html
+msgid "Delete this photo?"
+msgstr "यो फोटो मेट्ने?"
+
+#: templates/rooms/detail.html
+msgid "Delete your application for this room?"
+msgstr "यो कोठाको आफ्नो आवेदन मेट्ने?"
+
+#: templates/rooms/delete.html
+msgid "Delete “"
+msgstr "मेट्नुहोस् “"
+
+#: templates/tenancy/detail.html
+msgid "Deposit"
+msgstr "धरौटी"
+
+#: templates/rooms/form.html
+msgid "Details"
+msgstr "विवरण"
+
+#: templates/partials/_problem_modal.html
+msgid "Details (edit if you like)"
+msgstr "विवरण (चाहे सम्पादन गर्नुहोस्)"
+
+#: pyapp/models/rooms.py
+msgid "Discuss"
+msgstr "छलफल"
+
+#: pyapp/core/context_processors.py
+msgid "Dismiss"
+msgstr "हटाउनुहोस्"
+
+#: templates/rooms/list.html
+msgid "Distance"
+msgstr "दूरी"
+
+#: pyapp/models/complaints.py
+msgid "Door / lock / window"
+msgstr "ढोका / ताला / झ्याल"
+
+#: pyapp/models/complaints.py
+msgid "Door, lock or window is damaged."
+msgstr "ढोका, ताला वा झ्याल बिग्रिएको छ।"
+
+#: templates/rooms/form.html
+msgid "Drop a pin on the map to set the room location."
+msgstr "कोठाको स्थान तोक्न नक्सामा पिन राख्नुहोस्।"
+
+#: templates/tenancy/detail.html
+msgid "Due"
+msgstr "तिर्ने मिति"
+
+#: templates/tenancy/list.html
+msgid "Due day"
+msgstr "भुक्तानी दिन"
+
+#: templates/tenancy/detail.html
+msgid "Edit"
+msgstr "सम्पादन"
+
+#: templates/tenancy/form.html
+msgid "Edit pricing"
+msgstr "मूल्य सम्पादन"
+
+#: templates/tenancy/form.html
+msgid "Edit rent &amp; charges"
+msgstr "भाडा र शुल्क सम्पादन"
+
+#: templates/rooms/form.html
+msgid "Edit room"
+msgstr "कोठा सम्पादन"
+
+#: templates/tenancy/form.html
+msgid "Electricity"
+msgstr "बिजुली"
+
+#: pyapp/models/complaints.py
+msgid "Electricity / light"
+msgstr "बिजुली / बत्ती"
+
+#: pyapp/services/billing.py
+msgid "Electricity added. New total %(total)s."
+msgstr "बिजुली थपियो। नयाँ जम्मा %(total)s।"
+
+#: pyapp/views/billing.py
+msgid "Electricity calculated and tenant notified."
+msgstr "बिजुली गणना भयो र भाडावाललाई सूचना पठाइयो।"
+
+#: templates/billing/detail.html
+msgid "Electricity meter"
+msgstr "बिजुली मिटर"
+
+#: pyapp/models/complaints.py
+msgid "Electricity or lighting problem in the room."
+msgstr "कोठामा बिजुली वा बत्तीको समस्या।"
+
+#: templates/dashboard/tenant.html
+msgid ""
+"Electricity will be added after your landlord enters the meter reading."
+msgstr "तपाईंको घरधनीले मिटर रिडिङ हालेपछि बिजुली थपिनेछ।"
+
+#: templates/billing/detail.html
+msgid "Electricity: waiting for the meter reading."
+msgstr "बिजुली: मिटर रिडिङको प्रतीक्षामा।"
+
+#: pyapp/forms/accounts.py
+msgid "Email"
+msgstr "इमेल"
+
+#: templates/profile/profile.html
+msgid "Email (login)"
+msgstr "इमेल (लगइन)"
+
+#: pyapp/views/auth.py
+msgid "Email verified. Thank you!"
+msgstr "इमेल प्रमाणित भयो। धन्यवाद!"
+
+#: templates/profile/profile.html
+msgid "Emergency contact"
+msgstr "आपतकालीन सम्पर्क"
+
+#: templates/tenancy/detail.html
+msgid "End tenancy"
+msgstr "भाडा सम्झौता अन्त्य गर्नुहोस्"
+
+#: templates/tenancy/detail.html
+msgid "End this tenancy? The room becomes Available again."
+msgstr "यो भाडा सम्झौता अन्त्य गर्ने? कोठा फेरि उपलब्ध हुनेछ।"
+
+#: templates/tenancy/detail.html
+msgid "Ended"
+msgstr "अन्त्य भयो"
+
+#: pyapp/views/tenancy.py
+msgid "Enter a charge name and a positive amount."
+msgstr "शुल्कको नाम र धनात्मक रकम हाल्नुहोस्।"
+
+#: pyapp/views/billing.py
+msgid "Enter a label and a positive amount."
+msgstr "नाम र धनात्मक रकम हाल्नुहोस्।"
+
+#: pyapp/views/billing.py
+msgid "Enter a reading of %(prev)s or more (previous reading was %(prev2)s)."
+msgstr "%(prev)s वा बढी रिडिङ हाल्नुहोस् (अघिल्लो रिडिङ %(prev2)s थियो)।"
+
+#: pyapp/views/billing.py
+msgid "Enter a valid amount up to the balance (%(balance)s)."
+msgstr "बाँकी रकम (%(balance)s) सम्मको मान्य रकम हाल्नुहोस्।"
+
+#: pyapp/core/validators.py
+msgid ""
+"Enter a valid phone number (7-15 digits, e.g. 98XXXXXXXX or +97798XXXXXXXX)."
+msgstr ""
+"मान्य फोन नम्बर हाल्नुहोस् (७-१५ अङ्क, जस्तै ९८XXXXXXXX वा +९७७९८XXXXXXXX)।"
+
+#: pyapp/views/payments.py
+msgid "Enter an amount between %(minimum)s and %(balance)s."
+msgstr "%(minimum)s र %(balance)s बीचको रकम हाल्नुहोस्।"
+
+#: pyapp/services/billing.py
+msgid "Enter meter reading: %(name)s"
+msgstr "मिटर रिडिङ हाल्नुहोस्: %(name)s"
+
+#: templates/tenancy/join.html
+msgid "Enter room code"
+msgstr "कोठाको कोड हाल्नुहोस्"
+
+#: pyapp/forms/payments.py
+msgid "Enter the eSewa secret key for this merchant code."
+msgstr "यो मर्चेन्ट कोडको eSewa सिक्रेट की हाल्नुहोस्।"
+
+#: templates/auth/password_reset.html
+msgid "Enter your account email and we'll send you a reset link."
+msgstr "आफ्नो खाताको इमेल हाल्नुहोस्, हामी रिसेट लिङ्क पठाउँछौं।"
+
+#: pyapp/forms/payments.py
+msgid "Enter your eSewa merchant (product) code together with the secret key."
+msgstr "सिक्रेट कीसँगै eSewa मर्चेन्ट (प्रोडक्ट) कोड हाल्नुहोस्।"
+
+#: templates/dashboard/seeker.html
+msgid ""
+"Enter your landlord's room code to get bills, reminders, complaints and "
+"chat."
+msgstr "बिल, सम्झना, गुनासो र च्याट पाउन आफ्नो घरधनीको कोठा कोड हाल्नुहोस्।"
+
+#: templates/payments/settings.html
+msgid ""
+"Every payment is verified with eSewa/Khalti before a bill is marked paid."
+msgstr "बिल तिरिएको भनिनुअघि हरेक भुक्तानी eSewa/Khalti सँग प्रमाणित गरिन्छ।"
+
+#: templates/payments/list.html
+msgid "Every rent payment you received, with receipts."
+msgstr "तपाईंले पाउनुभएका सबै भाडा भुक्तानी, रसिदसहित।"
+
+#: templates/complaints/list.html
+msgid "Everything is running smoothly."
+msgstr "सबै कुरा राम्ररी चलिरहेको छ।"
+
+#: templates/applications/landlord.html
+msgid "Existing tenants asking to link"
+msgstr "जोडिन चाहने हालका भाडावालहरू"
+
+#: pyapp/core/context_processors.py
+msgid "Explore"
+msgstr "अन्वेषण"
+
+#: templates/dashboard/seeker.html
+msgid "Explore on the map"
+msgstr "नक्सामा हेर्नुहोस्"
+
+#: pyapp/models/payments.py
+msgid "Failed"
+msgstr "असफल"
+
+#: pyapp/models/rooms.py
+msgid "Family"
+msgstr "परिवार"
+
+#: pyapp/models/rooms.py
+msgid "Female only"
+msgstr "महिला मात्र"
+
+#: templates/billing/list.html
+msgid "Filter"
+msgstr "फिल्टर"
+
+#: pyapp/models/rooms.py
+msgid "Finalised with a tenant. Nobody else can apply or message."
+msgstr "भाडावालसँग पक्का भइसक्यो। अरू कसैले आवेदन वा सन्देश दिन सक्दैन।"
+
+#: templates/landing.html
+msgid "Find"
+msgstr "खोज्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Find a home"
+msgstr "घर खोज्नुहोस्"
+
+#: templates/rooms/list.html
+msgid "Find a room"
+msgstr "कोठा खोज्नुहोस्"
+
+#: templates/applications/mine.html
+msgid "Find a room and tap “Apply”."
+msgstr "कोठा खोजेर “आवेदन दिनुहोस्” ट्याप गर्नुहोस्।"
+
+#: templates/dashboard/seeker.html
+msgid "Find a room near where you work or study."
+msgstr "तपाईं काम वा अध्ययन गर्ने ठाउँ नजिकै कोठा खोज्नुहोस्।"
+
+#: templates/landing.html
+msgid "Find and manage rental homes"
+msgstr "भाडाका घर खोज्नुहोस् र व्यवस्थापन गर्नुहोस्"
+
+#: templates/applications/mine.html
+msgid "Find more rooms"
+msgstr "थप कोठा खोज्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Find rooms"
+msgstr "कोठा खोज्नुहोस्"
+
+#: pyapp/models/billing.py
+msgid "First day of the billing month"
+msgstr "बिलिङ महिनाको पहिलो दिन"
+
+#: pyapp/models/rooms.py
+msgid "Fixed"
+msgstr "पक्का"
+
+#: pyapp/models/rentals.py
+msgid "Fixed monthly amount"
+msgstr "निश्चित मासिक रकम"
+
+#: templates/tenancy/list.html
+msgid "Fixed monthly total"
+msgstr "निश्चित मासिक जम्मा"
+
+#: templates/tenancy/detail.html
+msgid "Fixed total"
+msgstr "निश्चित जम्मा"
+
+#: pyapp/models/rooms.py
+msgid "Flat / Apartment"
+msgstr "फ्ल्याट / अपार्टमेन्ट"
+
+#: templates/rooms/detail.html
+msgid "Floor"
+msgstr "तल्ला"
+
+#: templates/payments/demo_gateway.html
+msgid "For"
+msgstr "का लागि"
+
+#: templates/auth/login.html
+msgid "Forgot password?"
+msgstr "पासवर्ड बिर्सनुभयो?"
+
+#: templates/dashboard/seeker.html
+msgid "Fresh listings"
+msgstr "नयाँ सूची"
+
+#: templates/landing.html
+msgid "Freshly listed by landlords near you."
+msgstr "तपाईंको नजिकका घरधनीले भर्खरै राखेका।"
+
+#: templates/payments/settings.html
+msgid ""
+"From your eSewa merchant portal. Tenants pay with the eSewa app; money "
+"settles to your merchant account."
+msgstr ""
+"तपाईंको eSewa मर्चेन्ट पोर्टलबाट। भाडावालले eSewa एपबाट तिर्छन्; पैसा "
+"तपाईंको मर्चेन्ट खातामा जान्छ।"
+
+#: pyapp/models/rooms.py
+msgid "Full house"
+msgstr "पूरै घर"
+
+#: pyapp/forms/accounts.py
+msgid "Full name"
+msgstr "पूरा नाम"
+
+#: pyapp/models/rooms.py
+msgid "Furnished"
+msgstr "फर्निचरसहित"
+
+#: templates/auth/password_reset_subject.txt
+msgid "GBMS password reset"
+msgstr "GBMS पासवर्ड रिसेट"
+
+#: pyapp/models/billing.py
+msgid "Gateway / bank reference"
+msgstr "गेटवे / बैंक सन्दर्भ"
+
+#: templates/tenancy/detail.html
+msgid "Generate bill"
+msgstr "बिल बनाउनुहोस्"
+
+#: templates/rooms/detail.html
+msgid "Get directions"
+msgstr "बाटो हेर्नुहोस्"
+
+#: templates/auth/_art.html
+msgid "Gharbhanda Management System"
+msgstr "घरभाडा व्यवस्थापन प्रणाली"
+
+#: templates/rooms/detail.html
+msgid "Go to my room"
+msgstr "मेरो कोठामा जानुहोस्"
+
+#: templates/dashboard/seeker.html
+msgid "Hello,"
+msgstr "नमस्ते,"
+
+#: templates/rooms/form.html
+msgid "Help seekers filter and compare."
+msgstr "खोज्नेहरूलाई छान्न र तुलना गर्न मद्दत गर्नुहोस्।"
+
+#: templates/dashboard/landlord.html
+msgid "Here's what's happening with your properties."
+msgstr "तपाईंका सम्पत्तिमा के भइरहेको छ, यहाँ हेर्नुहोस्।"
+
+#: pyapp/models/rooms.py
+msgid "Hostel / PG"
+msgstr "होस्टल / PG"
+
+#: templates/landing.html
+msgid "How GBMS works"
+msgstr "GBMS कसरी काम गर्छ"
+
+#: templates/payments/settings.html
+msgid "How it stays safe"
+msgstr "यो कसरी सुरक्षित रहन्छ"
+
+#: templates/tenancy/join.html
+msgid "How it works"
+msgstr "यो कसरी काम गर्छ"
+
+#: templates/auth/register.html
+msgid "I already rent a room"
+msgstr "म पहिल्यै कोठा भाडामा बस्छु"
+
+#: templates/auth/register.html
+msgid "I am a"
+msgstr "म एक"
+
+#: templates/billing/detail.html
+msgid "I have paid"
+msgstr "मैले तिरिसकें"
+
+#: templates/landing.html
+msgid "I need a room"
+msgstr "मलाई कोठा चाहिन्छ"
+
+#: templates/auth/register.html
+msgid "I rent out rooms"
+msgstr "म कोठा भाडामा दिन्छु"
+
+#: templates/landing.html
+msgid "I'm a landlord"
+msgstr "म घरधनी हुँ"
+
+#: templates/auth/register.html
+msgid "I'm looking for a room"
+msgstr "म कोठा खोज्दै छु"
+
+#: templates/auth/password_reset_done.html
+msgid ""
+"If an account exists for that email, a reset link is on its way. The link "
+"works for one hour."
+msgstr "त्यो इमेलको खाता भए रिसेट लिङ्क पठाइँदैछ। लिङ्क एक घण्टा मात्र चल्छ।"
+
+#: templates/auth/password_reset_email.txt
+msgid ""
+"If you did not request this, ignore this email. Your password stays "
+"unchanged."
+msgstr ""
+"तपाईंले यो माग नगरेको भए यो इमेल बेवास्ता गर्नुहोस्। तपाईंको पासवर्ड नबदलिई "
+"रहन्छ।"
+
+#: pyapp/core/validators.py
+msgid "Image too large. Maximum size is %(max_mb)s MB."
+msgstr "तस्बिर धेरै ठूलो छ। अधिकतम साइज %(max_mb)s MB हो।"
+
+#: pyapp/models/complaints.py
+msgid "In progress"
+msgstr "प्रगतिमा"
+
+#: templates/dashboard/seeker.html
+msgid "Inbox"
+msgstr "इनबक्स"
+
+#: templates/tenancy/detail.html
+msgid "Included"
+msgstr "समावेश"
+
+#: pyapp/models/rentals.py
+msgid "Included in rent"
+msgstr "भाडामै समावेश"
+
+#: pyapp/views/auth.py
+msgid "Incorrect email or password."
+msgstr "इमेल वा पासवर्ड मिलेन।"
+
+#: pyapp/models/rooms.py
+msgid "Internet"
+msgstr "इन्टरनेट"
+
+#: templates/tenancy/form.html
+msgid "Internet &amp; water"
+msgstr "इन्टरनेट र पानी"
+
+#: pyapp/models/rooms.py
+msgid "Internet available"
+msgstr "इन्टरनेट उपलब्ध"
+
+#: pyapp/models/complaints.py
+msgid "Internet down"
+msgstr "इन्टरनेट बन्द"
+
+#: pyapp/views/rooms.py
+msgid "Invalid status."
+msgstr "अमान्य स्थिति।"
+
+#: pyapp/views/billing.py
+msgid "Item added."
+msgstr "सामग्री थपियो।"
+
+#: pyapp/views/billing.py
+msgid "Item removed."
+msgstr "सामग्री हटाइयो।"
+
+#: templates/profile/profile.html
+msgid "JPG, PNG or WEBP, up to 5 MB."
+msgstr "JPG, PNG वा WEBP, ५ MB सम्म।"
+
+#: templates/profile/profile.html
+msgid ""
+"Keep your details up to date so landlords and tenants can trust and reach "
+"you."
+msgstr ""
+"घरधनी र भाडावालले विश्वास गर्न र सम्पर्क गर्न सकून् भनी आफ्ना विवरण "
+"अद्यावधिक राख्नुहोस्।"
+
+#: templates/payments/settings.html
+msgid "Keys are encrypted in the database and never shown again."
+msgstr "की डेटाबेसमा इन्क्रिप्ट गरेर राखिन्छ र फेरि देखाइँदैन।"
+
+#: templates/rooms/list.html
+msgid "Keyword"
+msgstr "शब्द"
+
+#: pyapp/models/billing.py
+msgid "Khalti"
+msgstr "Khalti"
+
+#: pyapp/models/payments.py
+msgid "Khalti ID (for manual transfer)"
+msgstr "Khalti ID (म्यानुअल ट्रान्सफरका लागि)"
+
+#: pyapp/forms/payments.py
+msgid "Khalti live secret key"
+msgstr "Khalti लाइभ सिक्रेट की"
+
+#: templates/payments/settings.html
+msgid "Khalti merchant"
+msgstr "Khalti मर्चेन्ट"
+
+#: pyapp/models/accounts.py
+msgid "Landlord"
+msgstr "घरधनी"
+
+#: pyapp/models/rooms.py
+msgid "Landlord is talking with someone. Others can still message."
+msgstr "घरधनी कसैसँग कुरा गर्दै हुनुहुन्छ। अरूले अझै सन्देश पठाउन सक्छन्।"
+
+#: pyapp/views/billing.py
+msgid "Landlord notified. They will confirm your payment."
+msgstr "घरधनीलाई सूचना गइयो। उहाँले तपाईंको भुक्तानी पुष्टि गर्नुहुनेछ।"
+
+#: templates/landing.html
+msgid "Latest rooms"
+msgstr "पछिल्ला कोठाहरू"
+
+#: pyapp/forms/payments.py
+msgid "Leave blank to keep the saved key. Stored encrypted."
+msgstr "सुरक्षित की राख्न खाली छोड्नुहोस्। इन्क्रिप्ट गरेर राखिन्छ।"
+
+#: templates/payments/settings.html
+msgid "Let tenants pay rent online straight into your own merchant account."
+msgstr "भाडावालले भाडा सिधै तपाईंको मर्चेन्ट खातामा अनलाइन तिर्न सकून्।"
+
+#: templates/auth/password_reset_confirm.html
+msgid "Link expired"
+msgstr "लिङ्कको म्याद सकियो"
+
+#: pyapp/core/context_processors.py
+msgid "Link my room"
+msgstr "मेरो कोठा जोड्नुहोस्"
+
+#: pyapp/views/tenancy.py
+msgid "Link request declined"
+msgstr "जोड्ने अनुरोध अस्वीकृत"
+
+#: templates/tenancy/join.html
+msgid "Link your current room"
+msgstr "आफ्नो हालको कोठा जोड्नुहोस्"
+
+#: pyapp/core/permissions.py
+msgid "Link your current room first to use this feature."
+msgstr "यो सुविधा प्रयोग गर्न पहिले आफ्नो हालको कोठा जोड्नुहोस्।"
+
+#: templates/rooms/list.html
+msgid "List"
+msgstr "सूची"
+
+#: templates/dashboard/landlord.html
+msgid "List your first room"
+msgstr "आफ्नो पहिलो कोठा राख्नुहोस्"
+
+#: templates/rooms/detail.html
+msgid "Listed by"
+msgstr "राख्ने"
+
+#: pyapp/core/context_processors.py
+msgid "Live"
+msgstr "लाइभ"
+
+#: templates/landing.html
+msgid "Live &amp; pay"
+msgstr "बस्नुहोस् र तिर्नुहोस्"
+
+#: templates/tenancy/my_room.html
+msgid "Living here since"
+msgstr "यहाँ बसेको मिति"
+
+#: templates/tenancy/my_room.html
+msgid "Location"
+msgstr "स्थान"
+
+#: templates/landing.html
+msgid "Log in"
+msgstr "लगइन"
+
+#: templates/rooms/detail.html
+msgid "Log in to apply"
+msgstr "आवेदन दिन लगइन गर्नुहोस्"
+
+#: templates/auth/login.html
+msgid "Log in to continue to your dashboard."
+msgstr "ड्यासबोर्डमा जान लगइन गर्नुहोस्।"
+
+#: templates/base.html
+msgid "Log out"
+msgstr "लगआउट"
+
+#: templates/base.html
+msgid "Main navigation"
+msgstr "मुख्य नेभिगेसन"
+
+#: pyapp/models/rooms.py
+msgid "Male only"
+msgstr "पुरुष मात्र"
+
+#: templates/rooms/detail.html
+msgid "Manage"
+msgstr "व्यवस्थापन"
+
+#: templates/dashboard/landlord.html
+msgid "Manage rooms"
+msgstr "कोठा व्यवस्थापन"
+
+#: templates/payments/settings.html
+msgid "Manual payment details"
+msgstr "म्यानुअल भुक्तानी विवरण"
+
+#: pyapp/core/context_processors.py
+msgid "Map"
+msgstr "नक्सा"
+
+#: templates/landing.html
+msgid "Map search"
+msgstr "नक्सा खोज"
+
+#: templates/notifications/list.html
+msgid "Mark all read"
+msgstr "सबै पढिसकियो"
+
+#: templates/rooms/list.html
+msgid "Max rent"
+msgstr "अधिकतम भाडा"
+
+#: templates/profile/profile.html
+msgid "Member since"
+msgstr "सदस्य भएको"
+
+#: templates/chat/thread.html
+msgid "Message"
+msgstr "सन्देश"
+
+#: templates/dashboard/seeker.html
+msgid "Message a landlord from any room."
+msgstr "कुनै पनि कोठाबाट घरधनीलाई सन्देश पठाउनुहोस्।"
+
+#: pyapp/core/context_processors.py
+msgid "Message from "
+msgstr "सन्देश: "
+
+#: templates/rooms/detail.html
+msgid "Message landlord"
+msgstr "घरधनीलाई सन्देश"
+
+#: pyapp/core/context_processors.py
+msgid "Messages"
+msgstr "सन्देशहरू"
+
+#: templates/billing/detail.html
+msgid "Meter"
+msgstr "मिटर"
+
+#: pyapp/models/rentals.py
+msgid "Metered (units x rate)"
+msgstr "मिटरअनुसार (युनिट × दर)"
+
+#: templates/tenancy/form.html
+msgid ""
+"Metered: you enter the meter reading each month and GBMS calculates units × "
+"rate. Fixed: the same amount is added every month."
+msgstr ""
+"मिटरअनुसार: तपाईं हरेक महिना मिटर रिडिङ हाल्नुहुन्छ र GBMS ले युनिट × दर "
+"गणना गर्छ। निश्चित: हरेक महिना उही रकम थपिन्छ।"
+
+#: templates/payments/list.html
+msgid "Method"
+msgstr "तरिका"
+
+#: templates/rooms/list.html
+msgid "Min rent"
+msgstr "न्यूनतम भाडा"
+
+#: templates/payments/settings.html
+msgid "Mode:"
+msgstr "मोड:"
+
+#: pyapp/core/context_processors.py
+msgid "Money"
+msgstr "पैसा"
+
+#: templates/tenancy/detail.html
+msgid "Month"
+msgstr "महिना"
+
+#: templates/landing.html
+msgid ""
+"Monthly bills with rent, electricity and internet, online payment with eSewa"
+" or Khalti, and one-tap complaints."
+msgstr ""
+"भाडा, बिजुली र इन्टरनेटको मासिक बिल, eSewa वा Khalti बाट अनलाइन भुक्तानी, र "
+"एक ट्यापमा गुनासो।"
+
+#: templates/dashboard/tenant.html
+msgid "Monthly breakdown"
+msgstr "मासिक विवरण"
+
+#: templates/tenancy/detail.html
+msgid "Monthly charges"
+msgstr "मासिक शुल्क"
+
+#: pyapp/models/rooms.py
+msgid "Monthly rent"
+msgstr "मासिक भाडा"
+
+#: pyapp/views/tenancy.py
+msgid ""
+"Monthly rent %(monthly_rent)s. Bills, complaints and chat are ready in GBMS."
+msgstr "मासिक भाडा %(monthly_rent)s। बिल, गुनासो र च्याट GBMS मा तयार छन्।"
+
+#: templates/base.html
+msgid "More"
+msgstr "थप"
+
+#: templates/rooms/list.html
+msgid "More filters"
+msgstr "थप फिल्टर"
+
+#: pyapp/forms/rentals.py
+msgid "Move-in date cannot be in the past."
+msgstr "सर्ने मिति बितिसकेको हुन सक्दैन।"
+
+#: templates/dashboard/seeker.html
+msgid "My applications"
+msgstr "मेरा आवेदनहरू"
+
+#: templates/tenancy/my_room.html
+msgid "My bills"
+msgstr "मेरा बिलहरू"
+
+#: templates/tenancy/my_room.html
+msgid "My complaints"
+msgstr "मेरा गुनासाहरू"
+
+#: pyapp/core/context_processors.py
+msgid "My home"
+msgstr "मेरो घर"
+
+#: templates/base.html
+msgid "My profile"
+msgstr "मेरो प्रोफाइल"
+
+#: pyapp/core/context_processors.py
+msgid "My room"
+msgstr "मेरो कोठा"
+
+#: pyapp/core/context_processors.py
+msgid "My rooms"
+msgstr "मेरा कोठाहरू"
+
+#: templates/auth/password_reset_email.txt
+msgid ""
+"Namaste, We received a request to reset your GBMS password. Open this link "
+"within 1 hour:"
+msgstr ""
+"नमस्ते, हामीले तपाईंको GBMS पासवर्ड रिसेट गर्ने अनुरोध पायौं। यो लिङ्क १ "
+"घण्टाभित्र खोल्नुहोस्:"
+
+#: templates/rooms/list.html
+msgid "Near me"
+msgstr "मेरो नजिक"
+
+#: templates/rooms/list.html
+msgid "Nearest first · within %(r)s km of %(l)s"
+msgstr "नजिकैदेखि पहिले · %(l)s बाट %(r)s कि.मी. भित्र"
+
+#: templates/landing.html
+msgid "Nepal's smarter way to rent"
+msgstr "नेपालमा भाडामा बस्ने स्मार्ट तरिका"
+
+#: templates/payments/settings.html
+msgid "Nepal@123"
+msgstr "Nepal@123"
+
+#: templates/notifications/list.html
+msgid "New"
+msgstr "नयाँ"
+
+#: pyapp/views/applications.py
+msgid "New application: %(title)s"
+msgstr "नयाँ आवेदन: %(title)s"
+
+#: templates/auth/password_reset_confirm.html
+msgid "New password"
+msgstr "नयाँ पासवर्ड"
+
+#: pyapp/views/complaints.py
+msgid "New reply: %(title)s"
+msgstr "नयाँ जवाफ: %(title)s"
+
+#: templates/auth/login.html
+msgid "New to GBMS?"
+msgstr "GBMS मा नयाँ हुनुहुन्छ?"
+
+#: pyapp/forms/rooms.py
+msgid "Newest"
+msgstr "सबैभन्दा नयाँ"
+
+#: templates/partials/_pager.html
+msgid "Next"
+msgstr "अर्को"
+
+#: templates/dashboard/tenant.html
+msgid "Next bill is generated on day"
+msgstr "अर्को बिल बन्ने दिन"
+
+#: pyapp/forms/rentals.py
+msgid "No GBMS account with this email. Ask your tenant to register first."
+msgstr "यो इमेलको GBMS खाता छैन। आफ्नो भाडावाललाई पहिले दर्ता गर्न भन्नुहोस्।"
+
+#: pyapp/core/context_processors.py
+msgid "No access"
+msgstr "पहुँच छैन"
+
+#: templates/tenancy/list.html
+msgid "No active tenants"
+msgstr "सक्रिय भाडावाल छैनन्"
+
+#: templates/applications/landlord.html
+msgid "No applications"
+msgstr "आवेदन छैन"
+
+#: templates/applications/mine.html
+msgid "No applications yet"
+msgstr "अहिलेसम्म आवेदन छैन"
+
+#: templates/rooms/detail.html
+msgid "No applications yet."
+msgstr "अहिलेसम्म आवेदन छैन।"
+
+#: templates/billing/list.html
+msgid "No bills here"
+msgstr "यहाँ बिल छैन"
+
+#: templates/tenancy/detail.html
+msgid ""
+"No bills yet. They're created automatically on the due day, or generate one "
+"now."
+msgstr ""
+"अहिलेसम्म बिल छैन। ती भुक्तानी दिनमा आफैँ बन्छन्, वा अहिले बनाउनुहोस्।"
+
+#: templates/complaints/list.html
+msgid "No complaints"
+msgstr "गुनासो छैन"
+
+#: templates/tenancy/detail.html
+msgid "No complaints."
+msgstr "गुनासो छैन।"
+
+#: templates/chat/inbox.html
+msgid "No conversations yet"
+msgstr "अहिलेसम्म कुराकानी छैन"
+
+#: templates/dashboard/landlord.html
+msgid "No conversations yet."
+msgstr "अहिलेसम्म कुराकानी छैन।"
+
+#: pyapp/core/context_processors.py
+msgid "No match. Try a nearby landmark, or tap the map."
+msgstr "मिलेन। नजिकको कुनै चिनारी खोज्नुहोस् वा नक्सामा ट्याप गर्नुहोस्।"
+
+#: templates/chat/inbox.html
+msgid "No messages yet. Say hello!"
+msgstr "अहिलेसम्म सन्देश छैन। नमस्ते भन्नुहोस्!"
+
+#: templates/billing/detail.html
+msgid "No payments recorded yet."
+msgstr "अहिलेसम्म कुनै भुक्तानी दर्ता भएको छैन।"
+
+#: templates/payments/list.html
+msgid "No payments yet"
+msgstr "अहिलेसम्म भुक्तानी छैन"
+
+#: templates/dashboard/tenant.html
+msgid "No problems reported."
+msgstr "कुनै समस्या जनाइएको छैन।"
+
+#: templates/complaints/detail.html
+msgid "No replies yet."
+msgstr "अहिलेसम्म जवाफ छैन।"
+
+#: pyapp/views/tenancy.py
+msgid "No room with this code. Ask your landlord for the correct code."
+msgstr "यो कोडको कोठा छैन। आफ्नो घरधनीसँग सही कोड सोध्नुहोस्।"
+
+#: templates/rooms/list.html
+msgid "No rooms here"
+msgstr "यहाँ कोठा छैन"
+
+#: templates/dashboard/seeker.html
+msgid "No rooms listed yet."
+msgstr "अहिलेसम्म कुनै कोठा राखिएको छैन।"
+
+#: templates/rooms/list.html
+msgid "No rooms match"
+msgstr "कुनै कोठा मिलेन"
+
+#: templates/dashboard/landlord.html
+msgid "No rooms yet."
+msgstr "अहिलेसम्म कोठा छैन।"
+
+#: templates/landing.html
+msgid "No rooms yet. Be the first landlord to list one!"
+msgstr "अहिलेसम्म कोठा छैन। पहिलो घरधनी बनेर राख्नुहोस्!"
+
+#: pyapp/models/complaints.py
+msgid "No water supply"
+msgstr "पानी आएन"
+
+#: pyapp/models/complaints.py
+msgid "Noise / neighbours"
+msgstr "आवाज / छिमेकी"
+
+#: pyapp/models/complaints.py
+msgid "Noise or neighbour disturbance."
+msgstr "आवाज वा छिमेकीको दुःख।"
+
+#: templates/dashboard/landlord.html
+msgid "Nothing needs your attention right now."
+msgstr "अहिले तपाईंको ध्यान चाहिने केही छैन।"
+
+#: templates/rooms/saved.html
+msgid "Nothing saved yet"
+msgstr "अहिलेसम्म केही सुरक्षित गरिएको छैन"
+
+#: templates/base.html
+msgid "Notifications"
+msgstr "सूचनाहरू"
+
+#: templates/dashboard/landlord.html
+msgid "Occupancy"
+msgstr "बसोबास"
+
+#: templates/payments/settings.html
+msgid "Off"
+msgstr "बन्द"
+
+#: templates/payments/settings.html
+msgid "On (development)"
+msgstr "खुला (विकास)"
+
+#: templates/landing.html
+msgid "One place for landlords, room seekers and tenants."
+msgstr "घरधनी, कोठा खोज्ने र भाडावालका लागि एउटै ठाउँ।"
+
+#: templates/landing.html
+msgid "One-tap complaints"
+msgstr "एक ट्यापमा गुनासो"
+
+#: templates/billing/detail.html
+msgid "Online payment attempts"
+msgstr "अनलाइन भुक्तानी प्रयासहरू"
+
+#: templates/billing/detail.html
+msgid ""
+"Online payment isn't enabled by your landlord yet. Pay directly using the "
+"details below, then tap “I have paid”."
+msgstr ""
+"तपाईंको घरधनीले अनलाइन भुक्तानी अझै खोलेका छैनन्। तल दिइएको विवरणबाट सिधै "
+"तिर्नुहोस्, अनि “मैले तिरिसकें” ट्याप गर्नुहोस्।"
+
+#: templates/payments/list.html
+msgid ""
+"Online payments are not enabled yet. Add your eSewa / Khalti merchant keys "
+"so tenants can pay rent directly to you."
+msgstr ""
+"अनलाइन भुक्तानी अझै खुला छैन। भाडावालले तपाईंलाई सिधै तिर्न सकून् भनी आफ्नो "
+"eSewa / Khalti मर्चेन्ट की थप्नुहोस्।"
+
+#: pyapp/core/context_processors.py
+msgid "Online search is unavailable right now. Tap the map instead."
+msgstr "अनलाइन खोज अहिले उपलब्ध छैन। बरु नक्सामा ट्याप गर्नुहोस्।"
+
+#: pyapp/core/validators.py
+msgid "Only JPG, PNG or WEBP images are allowed."
+msgstr "JPG, PNG वा WEBP तस्बिर मात्र अनुमति छ।"
+
+#: pyapp/models/complaints.py
+msgid "Open"
+msgstr "खुला"
+
+#: pyapp/services/notifications.py
+msgid "Open GBMS to view details."
+msgstr "विवरण हेर्न GBMS खोल्नुहोस्।"
+
+#: templates/chat/inbox.html
+msgid "Open any room and tap “Message landlord”."
+msgstr "कुनै कोठा खोलेर “घरधनीलाई सन्देश” ट्याप गर्नुहोस्।"
+
+#: templates/rooms/detail.html
+msgid "Open chat"
+msgstr "च्याट खोल्नुहोस्"
+
+#: templates/dashboard/landlord.html
+msgid "Open complaints"
+msgstr "खुला गुनासाहरू"
+
+#: pyapp/models/rooms.py
+msgid "Open for anyone to apply or message."
+msgstr "जो कोहीले आवेदन वा सन्देश दिन सक्छ।"
+
+#: templates/base.html
+msgid "Open menu"
+msgstr "मेनु खोल्नुहोस्"
+
+#: pyapp/models/billing.py
+msgid "Other"
+msgstr "अन्य"
+
+#: templates/errors/500.html
+msgid "Our side hiccuped. Please try again in a moment."
+msgstr "हाम्रो तर्फबाट समस्या भयो। कृपया केही बेरमा फेरि प्रयास गर्नुहोस्।"
+
+#: templates/tenancy/detail.html
+msgid "Overdue"
+msgstr "म्याद नाघेको"
+
+#: pyapp/services/billing.py
+msgid "Overdue rent: %(name)s"
+msgstr "म्याद नाघेको भाडा: %(name)s"
+
+#: pyapp/services/billing.py
+msgid "Overdue: %(month)s bill"
+msgstr "म्याद नाघेको: %(month)s को बिल"
+
+#: pyapp/core/context_processors.py
+msgid "Overview"
+msgstr "सारांश"
+
+#: templates/partials/_pager.html
+msgid "Page %(n)s of %(t)s"
+msgstr "पृष्ठ %(n)s / %(t)s"
+
+#: templates/errors/404.html
+msgid "Page not found"
+msgstr "पृष्ठ फेला परेन"
+
+#: templates/partials/_pager.html
+msgid "Pages"
+msgstr "पृष्ठहरू"
+
+#: pyapp/models/billing.py
+msgid "Paid"
+msgstr "तिरियो"
+
+#: templates/billing/detail.html
+msgid "Paid another way?"
+msgstr "अर्को तरिकाले तिर्नुभयो?"
+
+#: templates/billing/detail.html
+msgid "Paid in cash or by bank? Let your landlord know and they'll confirm."
+msgstr ""
+"नगद वा बैंकबाट तिर्नुभयो? घरधनीलाई जानकारी दिनुहोस्, उहाँले पुष्टि "
+"गर्नुहुनेछ।"
+
+#: templates/payments/receipt.html
+msgid "Paid to"
+msgstr "प्राप्त गर्ने"
+
+#: pyapp/models/rooms.py
+msgid "Parking"
+msgstr "पार्किङ"
+
+#: templates/billing/list.html
+msgid "Partial"
+msgstr "आंशिक"
+
+#: pyapp/models/billing.py
+msgid "Partially paid"
+msgstr "आंशिक तिरियो"
+
+#: pyapp/forms/accounts.py
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: pyapp/views/profile.py
+msgid "Password changed. Other sessions were kept safe."
+msgstr "पासवर्ड परिवर्तन भयो। अन्य सत्रहरू सुरक्षित राखिए।"
+
+#: templates/auth/password_reset_complete.html
+msgid "Password updated"
+msgstr "पासवर्ड अपडेट भयो"
+
+#: pyapp/forms/accounts.py
+msgid "Passwords do not match."
+msgstr "पासवर्ड मिलेन।"
+
+#: templates/tenancy/list.html
+msgid "Past tenants"
+msgstr "पुराना भाडावाल"
+
+#: templates/payments/demo_gateway.html
+msgid "Pay %(a)s"
+msgstr "%(a)s तिर्नुहोस्"
+
+#: templates/payments/list.html
+msgid "Pay a bill and it will show up here with a receipt."
+msgstr "बिल तिर्नुहोस्, यहाँ रसिदसहित देखिनेछ।"
+
+#: templates/billing/detail.html
+msgid "Pay this bill"
+msgstr "यो बिल तिर्नुहोस्"
+
+#: templates/billing/detail.html
+msgid "Pay with %(l)s"
+msgstr "%(l)s बाट तिर्नुहोस्"
+
+#: templates/billing/detail.html
+msgid "Pay your landlord directly"
+msgstr "घरधनीलाई सिधै तिर्नुहोस्"
+
+#: pyapp/views/payments.py
+msgid "Payment cancelled. You were not charged."
+msgstr "भुक्तानी रद्द भयो। तपाईंसँग पैसा लिइएन।"
+
+#: templates/payments/receipt.html
+msgid "Payment receipt"
+msgstr "भुक्तानी रसिद"
+
+#: pyapp/services/billing.py
+msgid "Payment received"
+msgstr "भुक्तानी प्राप्त भयो"
+
+#: pyapp/views/billing.py
+msgid "Payment recorded."
+msgstr "भुक्तानी दर्ता भयो।"
+
+#: templates/payments/list.html
+msgid "Payment settings"
+msgstr "भुक्तानी सेटिङ"
+
+#: pyapp/views/payments.py
+msgid "Payment settings saved."
+msgstr "भुक्तानी सेटिङ सुरक्षित भयो।"
+
+#: pyapp/services/payments.py
+msgid "Payment successful"
+msgstr "भुक्तानी सफल भयो"
+
+#: pyapp/views/payments.py
+msgid ""
+"Payment successful! Your landlord has been notified and your receipt is "
+"ready."
+msgstr "भुक्तानी सफल भयो! तपाईंको घरधनीलाई सूचना गइयो र रसिद तयार छ।"
+
+#: pyapp/core/context_processors.py
+msgid "Payments"
+msgstr "भुक्तानीहरू"
+
+#: templates/payments/list.html
+msgid "Payments CSV"
+msgstr "भुक्तानी CSV"
+
+#: templates/payments/list.html
+msgid ""
+"Payments appear here when tenants pay online or you record cash/bank "
+"payments."
+msgstr ""
+"भाडावालले अनलाइन तिर्दा वा तपाईंले नगद/बैंक भुक्तानी दर्ता गर्दा यहाँ "
+"देखिन्छ।"
+
+#: templates/payments/redirect.html
+msgid ""
+"Payments are processed by %(gateway)s. GBMS never sees your wallet PIN or "
+"password."
+msgstr ""
+"भुक्तानी %(gateway)s ले प्रशोधन गर्छ। GBMS ले तपाईंको वालेट PIN वा पासवर्ड "
+"कहिल्यै देख्दैन।"
+
+#: pyapp/models/rentals.py
+msgid "Pending"
+msgstr "प्रतीक्षामा"
+
+#: templates/dashboard/seeker.html
+msgid "Pending applications"
+msgstr "प्रतीक्षामा रहेका आवेदन"
+
+#: templates/tenancy/join.html
+msgid "Pending requests"
+msgstr "प्रतीक्षामा रहेका अनुरोध"
+
+#: pyapp/models/rooms.py
+msgid "Pets allowed"
+msgstr "पाल्तु जनावर अनुमति"
+
+#: pyapp/forms/base.py
+msgid "Phone number is required."
+msgstr "फोन नम्बर आवश्यक छ।"
+
+#: templates/base.html
+msgid "Photo"
+msgstr "फोटो"
+
+#: templates/profile/profile.html
+msgid "Photo &amp; basics"
+msgstr "फोटो र आधारभूत विवरण"
+
+#: templates/partials/_problem_modal.html
+msgid "Photo (optional)"
+msgstr "फोटो (ऐच्छिक)"
+
+#: templates/rooms/form.html
+msgid "Photos"
+msgstr "फोटोहरू"
+
+#: pyapp/forms/rooms.py
+msgid "Pick the location on the map (both latitude and longitude)."
+msgstr "नक्सामा स्थान रोज्नुहोस् (अक्षांश र देशान्तर दुवै)।"
+
+#: templates/rooms/form.html
+msgid "Pick the room location"
+msgstr "कोठाको स्थान रोज्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Pin set near "
+msgstr "पिन राखियो, नजिकै: "
+
+#: pyapp/core/context_processors.py
+msgid "Pin set. Drag the pin to fine-tune."
+msgstr "पिन राखियो। मिलाउन पिन तान्नुहोस्।"
+
+#: templates/rooms/list.html
+msgid "Pins show monthly rent"
+msgstr "पिनले मासिक भाडा देखाउँछ"
+
+#: templates/payments/settings.html
+msgid "Platform"
+msgstr "प्लेटफर्म"
+
+#: pyapp/forms/accounts.py
+msgid "Please enter your full name."
+msgstr "कृपया आफ्नो पूरा नाम हाल्नुहोस्।"
+
+#: pyapp/views/rooms.py
+msgid "Please fix the errors below."
+msgstr "कृपया तलका त्रुटि सच्याउनुहोस्।"
+
+#: templates/base.html
+msgid "Please verify your email"
+msgstr "कृपया आफ्नो इमेल प्रमाणित गर्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Please wait..."
+msgstr "कृपया पर्खनुहोस्..."
+
+#: templates/rooms/list.html
+msgid "Popular:"
+msgstr "लोकप्रिय:"
+
+#: pyapp/models/rooms.py
+msgid "Premium"
+msgstr "प्रिमियम"
+
+#: templates/partials/_pager.html
+msgid "Prev"
+msgstr "अघिल्लो"
+
+#: templates/rooms/form.html
+msgid "Price"
+msgstr "मूल्य"
+
+#: templates/rooms/list.html
+msgid "Price category"
+msgstr "मूल्य वर्ग"
+
+#: pyapp/forms/rooms.py
+msgid "Price: high to low"
+msgstr "मूल्य: बढीदेखि कम"
+
+#: pyapp/forms/rooms.py
+msgid "Price: low to high"
+msgstr "मूल्य: कमदेखि बढी"
+
+#: pyapp/views/tenancy.py
+msgid "Pricing updated. Future bills will use the new amounts."
+msgstr "मूल्य अपडेट भयो। भविष्यका बिलमा नयाँ रकम लाग्नेछ।"
+
+#: templates/billing/detail.html
+msgid "Print"
+msgstr "प्रिन्ट"
+
+#: templates/payments/receipt.html
+msgid "Print / Save PDF"
+msgstr "प्रिन्ट / PDF सुरक्षित"
+
+#: templates/complaints/detail.html
+msgid "Problem"
+msgstr "समस्या"
+
+#: templates/complaints/detail.html
+msgid "Problem photo"
+msgstr "समस्याको फोटो"
+
+#: templates/complaints/list.html
+msgid "Problems reported by your tenants."
+msgstr "तपाईंका भाडावालले जनाएका समस्याहरू।"
+
+#: templates/complaints/list.html
+msgid "Problems you reported to your landlord."
+msgstr "तपाईंले घरधनीलाई जनाएका समस्याहरू।"
+
+#: templates/profile/profile.html
+msgid "Profile completeness"
+msgstr "प्रोफाइल पूर्णता"
+
+#: pyapp/views/profile.py
+msgid "Profile updated."
+msgstr "प्रोफाइल अपडेट भयो।"
+
+#: pyapp/core/context_processors.py
+msgid "Properties"
+msgstr "सम्पत्ति"
+
+#: templates/payments/demo_gateway.html
+msgid "Property"
+msgstr "सम्पत्ति"
+
+#: templates/tenancy/my_room.html
+msgid "Public listing"
+msgstr "सार्वजनिक सूची"
+
+#: templates/rooms/form.html
+msgid "Publish room"
+msgstr "कोठा प्रकाशित गर्नुहोस्"
+
+#: templates/tenancy/my_room.html
+msgid "Quick links"
+msgstr "छिटो लिङ्क"
+
+#: templates/base.html
+msgid "Quick navigation"
+msgstr "छिटो नेभिगेसन"
+
+#: templates/billing/list.html
+msgid "Reading"
+msgstr "रिडिङ"
+
+#: templates/landing.html
+msgid "Realtime chat"
+msgstr "तत्काल च्याट"
+
+#: templates/billing/detail.html
+msgid "Receipt"
+msgstr "रसिद"
+
+#: templates/payments/receipt.html
+msgid "Receipt no."
+msgstr "रसिद नं."
+
+#: templates/payments/settings.html
+msgid "Receipts are generated automatically."
+msgstr "रसिद आफैँ बन्छ।"
+
+#: templates/payments/list.html
+msgid "Received"
+msgstr "प्राप्त"
+
+#: templates/payments/receipt.html
+msgid "Received from"
+msgstr "प्राप्त गरेको"
+
+#: templates/dashboard/tenant.html
+msgid "Recent bills"
+msgstr "हालका बिलहरू"
+
+#: templates/dashboard/landlord.html
+msgid "Recent chats"
+msgstr "हालका च्याटहरू"
+
+#: templates/tenancy/detail.html
+msgid "Recent complaints"
+msgstr "हालका गुनासाहरू"
+
+#: templates/payments/list.html
+msgid "Recent online attempts"
+msgstr "हालका अनलाइन प्रयासहरू"
+
+#: pyapp/core/context_processors.py
+msgid "Reconnecting, please try again in a moment."
+msgstr "फेरि जोडिँदै छ, केही बेरमा प्रयास गर्नुहोस्।"
+
+#: pyapp/core/context_processors.py
+msgid "Reconnecting..."
+msgstr "फेरि जोडिँदै..."
+
+#: templates/billing/detail.html
+msgid "Record a payment"
+msgstr "भुक्तानी दर्ता गर्नुहोस्"
+
+#: templates/billing/detail.html
+msgid "Record the payment below once you confirm."
+msgstr "पुष्टि गरेपछि तल भुक्तानी दर्ता गर्नुहोस्।"
+
+#: templates/payments/redirect.html
+msgid "Redirecting to %(gateway)s"
+msgstr "%(gateway)s मा लैजाँदै"
+
+#: templates/payments/list.html
+msgid "Reference"
+msgstr "सन्दर्भ"
+
+#: templates/applications/landlord.html
+msgid "Reject"
+msgstr "अस्वीकार गर्नुहोस्"
+
+#: templates/applications/landlord.html
+msgid "Reject this request?"
+msgstr "यो अनुरोध अस्वीकार गर्ने?"
+
+#: pyapp/models/rentals.py
+msgid "Rejected"
+msgstr "अस्वीकृत"
+
+#: templates/tenancy/detail.html
+msgid "Remove"
+msgstr "हटाउनुहोस्"
+
+#: pyapp/forms/accounts.py
+msgid "Remove current photo"
+msgstr "हालको फोटो हटाउनुहोस्"
+
+#: pyapp/forms/payments.py
+msgid "Remove saved Khalti key"
+msgstr "सुरक्षित Khalti की हटाउनुहोस्"
+
+#: pyapp/forms/payments.py
+msgid "Remove saved eSewa merchant keys"
+msgstr "सुरक्षित eSewa मर्चेन्ट की हटाउनुहोस्"
+
+#: templates/tenancy/detail.html
+msgid "Remove this charge?"
+msgstr "यो शुल्क हटाउने?"
+
+#: templates/billing/detail.html
+msgid "Remove this line from the bill?"
+msgstr "बिलबाट यो पङ्क्ति हटाउने?"
+
+#: pyapp/core/context_processors.py
+msgid "Removed from saved"
+msgstr "सुरक्षितबाट हटाइयो"
+
+#: templates/tenancy/form.html
+msgid "Rent"
+msgstr "भाडा"
+
+#: templates/payments/receipt.html
+msgid "Rent bill"
+msgstr "भाडा बिल"
+
+#: pyapp/services/billing.py
+msgid "Rent bill for %(month)s"
+msgstr "%(month)s को भाडा बिल"
+
+#: templates/tenancy/my_room.html
+msgid "Rent due day"
+msgstr "भाडा तिर्ने दिन"
+
+#: pyapp/services/billing.py
+msgid "Rent due soon (%(month)s)"
+msgstr "भाडा तिर्ने बेला नजिक (%(month)s)"
+
+#: pyapp/services/payments.py
+msgid "Rent received online: %(name)s"
+msgstr "अनलाइन भाडा प्राप्त: %(name)s"
+
+#: pyapp/views/tenancy.py
+msgid "Rent terms updated"
+msgstr "भाडाका सर्त अपडेट भए"
+
+#: templates/dashboard/landlord.html
+msgid "Rent this month"
+msgstr "यो महिनाको भाडा"
+
+#: templates/billing/list.html
+msgid "Rent, electricity and internet across your tenants."
+msgstr "तपाईंका भाडावालहरूको भाडा, बिजुली र इन्टरनेट।"
+
+#: templates/dashboard/tenant.html
+msgid "Report"
+msgstr "जनाउनुहोस्"
+
+#: templates/base.html
+msgid "Report a problem"
+msgstr "समस्या जनाउनुहोस्"
+
+#: templates/complaints/detail.html
+msgid "Reported"
+msgstr "जनाइयो"
+
+#: templates/auth/password_reset_confirm.html
+msgid "Request a new link"
+msgstr "नयाँ लिङ्क माग्नुहोस्"
+
+#: pyapp/views/tenancy.py
+msgid "Request rejected."
+msgstr "अनुरोध अस्वीकार गरियो।"
+
+#: pyapp/views/tenancy.py
+msgid "Request sent. You'll be notified when your landlord approves."
+msgstr "अनुरोध पठाइयो। घरधनीले स्वीकार गरेपछि सूचना पाउनुहुनेछ।"
+
+#: pyapp/core/context_processors.py
+msgid "Requests"
+msgstr "अनुरोधहरू"
+
+#: templates/base.html
+msgid "Resend link"
+msgstr "लिङ्क फेरि पठाउनुहोस्"
+
+#: templates/rooms/list.html
+msgid "Reset"
+msgstr "रिसेट"
+
+#: templates/auth/password_reset.html
+msgid "Reset password"
+msgstr "पासवर्ड रिसेट"
+
+#: templates/rooms/list.html
+msgid "Reset search"
+msgstr "खोज रिसेट"
+
+#: templates/auth/password_reset.html
+msgid "Reset your password"
+msgstr "आफ्नो पासवर्ड रिसेट गर्नुहोस्"
+
+#: pyapp/models/complaints.py
+msgid "Resolved"
+msgstr "समाधान भयो"
+
+#: templates/tenancy/list.html
+msgid "Review"
+msgstr "समीक्षा"
+
+#: templates/dashboard/landlord.html
+msgid "Review them"
+msgstr "हेर्नुहोस्"
+
+#: pyapp/models/accounts.py
+msgid "Room Seeker"
+msgstr "कोठा खोज्ने"
+
+#: pyapp/forms/rentals.py
+msgid "Room code"
+msgstr "कोठा कोड"
+
+#: templates/rooms/detail.html
+msgid "Room code (share with existing tenant)"
+msgstr "कोठा कोड (हालको भाडावाललाई दिनुहोस्)"
+
+#: pyapp/views/rooms.py
+msgid "Room deleted."
+msgstr "कोठा मेटियो।"
+
+#: templates/dashboard/tenant.html
+msgid "Room details"
+msgstr "कोठाको विवरण"
+
+#: templates/tenancy/detail.html
+msgid "Room rent"
+msgstr "कोठा भाडा"
+
+#: templates/auth/register.html
+msgid "Room seeker"
+msgstr "कोठा खोज्ने"
+
+#: templates/dashboard/landlord.html
+msgid "Room status"
+msgstr "कोठाको स्थिति"
+
+#: templates/applications/mine.html
+msgid "Room:"
+msgstr "कोठा:"
+
+#: templates/dashboard/landlord.html
+msgid "Rooms"
+msgstr "कोठाहरू"
+
+#: templates/rooms/form.html
+msgid "Rooms are grouped as Budget, Standard or Premium automatically."
+msgstr "कोठाहरू आफैँ किफायती, स्ट्यान्डर्ड वा प्रिमियममा समूहबद्ध हुन्छन्।"
+
+#: templates/rooms/list.html
+msgid "Rooms map"
+msgstr "कोठाको नक्सा"
+
+#: templates/rooms/saved.html
+msgid "Rooms you've hearted."
+msgstr "तपाईंले मन पराएका कोठा।"
+
+#: pyapp/models/rentals.py
+msgid "Rs per unit"
+msgstr "प्रति युनिट रु."
+
+#: pyapp/core/context_processors.py
+msgid "Rs."
+msgstr "रु."
+
+#: pyapp/models/payments.py
+msgid "Rupees"
+msgstr "रुपैयाँ"
+
+#: templates/payments/settings.html
+msgid "Sandbox test login"
+msgstr "स्यान्डबक्स परीक्षण लगइन"
+
+#: templates/rooms/detail.html
+msgid "Save"
+msgstr "सुरक्षित गर्नुहोस्"
+
+#: templates/tenancy/form.html
+msgid "Save changes"
+msgstr "परिवर्तन सुरक्षित गर्नुहोस्"
+
+#: templates/auth/password_reset_confirm.html
+msgid "Save password"
+msgstr "पासवर्ड सुरक्षित गर्नुहोस्"
+
+#: templates/billing/detail.html
+msgid "Save payment"
+msgstr "भुक्तानी सुरक्षित गर्नुहोस्"
+
+#: templates/profile/profile.html
+msgid "Save profile"
+msgstr "प्रोफाइल सुरक्षित गर्नुहोस्"
+
+#: templates/partials/_room_card.html
+msgid "Save room"
+msgstr "कोठा सुरक्षित गर्नुहोस्"
+
+#: templates/payments/settings.html
+msgid "Save settings"
+msgstr "सेटिङ सुरक्षित गर्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Saved"
+msgstr "सुरक्षित"
+
+#: templates/rooms/saved.html
+msgid "Saved rooms"
+msgstr "सुरक्षित कोठाहरू"
+
+#: pyapp/core/context_processors.py
+msgid "Saved to your list"
+msgstr "तपाईंको सूचीमा सुरक्षित भयो"
+
+#: templates/chat/thread.html
+msgid "Say hello! Messages are delivered instantly."
+msgstr "नमस्ते भन्नुहोस्! सन्देश तुरुन्तै पुग्छ।"
+
+#: templates/landing.html
+msgid "Search"
+msgstr "खोज्नुहोस्"
+
+#: templates/rooms/form.html
+msgid "Search an area or landmark"
+msgstr "क्षेत्र वा चिनारी खोज्नुहोस्"
+
+#: templates/rooms/list.html
+msgid "Search an area or landmark, e.g. Koteshwor"
+msgstr "क्षेत्र वा चिनारी खोज्नुहोस्, जस्तै कोटेश्वर"
+
+#: templates/rooms/form.html
+msgid ""
+"Search an area, tap the map, or use your current location. We fill in the "
+"address for you."
+msgstr ""
+"क्षेत्र खोज्नुहोस्, नक्सामा ट्याप गर्नुहोस् वा हालको स्थान प्रयोग गर्नुहोस्।"
+" ठेगाना हामी आफैँ भर्छौं।"
+
+#: templates/landing.html
+msgid ""
+"Search by area or “near me”, compare Budget, Standard and Premium rooms, and"
+" see them on the map."
+msgstr ""
+"क्षेत्र वा “मेरो नजिक” बाट खोज्नुहोस्, किफायती, स्ट्यान्डर्ड र प्रिमियम कोठा"
+" तुलना गर्नुहोस्, र नक्सामा हेर्नुहोस्।"
+
+#: templates/dashboard/seeker.html
+msgid "Search by area, city or room name"
+msgstr "क्षेत्र, सहर वा कोठाको नामबाट खोज्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Search failed. Check your connection or tap the map."
+msgstr "खोज असफल भयो। इन्टरनेट जाँच्नुहोस् वा नक्सामा ट्याप गर्नुहोस्।"
+
+#: templates/landing.html
+msgid "Search rooms"
+msgstr "कोठा खोज्नुहोस्"
+
+#: templates/base.html
+msgid "Search rooms, areas…"
+msgstr "कोठा, क्षेत्र खोज्नुहोस्…"
+
+#: templates/rooms/list.html
+msgid "Search this area"
+msgstr "यो क्षेत्रमा खोज्नुहोस्"
+
+#: pyapp/core/context_processors.py
+msgid "Searching…"
+msgstr "खोज्दै…"
+
+#: templates/billing/detail.html
+msgid "Secure payment by the gateway. Your bill updates automatically."
+msgstr "गेटवेबाट सुरक्षित भुक्तानी। तपाईंको बिल आफैँ अपडेट हुन्छ।"
+
+#: templates/profile/profile.html
+msgid "Security"
+msgstr "सुरक्षा"
+
+#: pyapp/models/rooms.py
+msgid "Security deposit"
+msgstr "धरौटी"
+
+#: templates/landing.html
+msgid "See all"
+msgstr "सबै हेर्नुहोस्"
+
+#: templates/dashboard/seeker.html
+msgid "See rooms around you"
+msgstr "तपाईंको वरिपरिका कोठा हेर्नुहोस्"
+
+#: templates/chat/thread.html
+msgid "Send"
+msgstr "पठाउनुहोस्"
+
+#: templates/tenancy/join.html
+msgid "Send a request with your room code."
+msgstr "आफ्नो कोठा कोडसहित अनुरोध पठाउनुहोस्।"
+
+#: templates/rooms/detail.html
+msgid "Send application"
+msgstr "आवेदन पठाउनुहोस्"
+
+#: templates/tenancy/join.html
+msgid "Send request"
+msgstr "अनुरोध पठाउनुहोस्"
+
+#: templates/auth/password_reset.html
+msgid "Send reset link"
+msgstr "रिसेट लिङ्क पठाउनुहोस्"
+
+#: templates/partials/_problem_modal.html
+msgid "Send to landlord"
+msgstr "घरधनीलाई पठाउनुहोस्"
+
+#: templates/tenancy/join.html
+msgid "Sent"
+msgstr "पठाइयो"
+
+#: templates/tenancy/list.html
+msgid "Set rent, electricity and internet charges, then track payments."
+msgstr ""
+"भाडा, बिजुली र इन्टरनेट शुल्क तोक्नुहोस्, अनि भुक्तानी ट्र्याक गर्नुहोस्।"
+
+#: pyapp/forms/rentals.py
+msgid "Set the Rs/unit rate for metered electricity."
+msgstr "मिटरअनुसारको बिजुलीको प्रति युनिट दर तोक्नुहोस्।"
+
+#: templates/payments/list.html
+msgid "Set up"
+msgstr "सेटअप"
+
+#: templates/tenancy/form.html
+msgid ""
+"Shared internet? Enter this tenant's share. You can add more charges "
+"(garbage, parking...) after saving."
+msgstr ""
+"साझा इन्टरनेट हो? यो भाडावालको भाग हाल्नुहोस्। सुरक्षित गरेपछि थप शुल्क "
+"(फोहोर, पार्किङ...) थप्न सक्नुहुन्छ।"
+
+#: templates/auth/login.html
+msgid "Show password"
+msgstr "पासवर्ड देखाउनुहोस्"
+
+#: templates/payments/settings.html
+msgid ""
+"Shown to tenants as an alternative (they then tap “I have paid” and you "
+"confirm)."
+msgstr ""
+"विकल्पका रूपमा भाडावाललाई देखाइन्छ (उनीहरूले “मैले तिरिसकें” ट्याप गर्छन् र "
+"तपाईं पुष्टि गर्नुहुन्छ)।"
+
+#: templates/base.html
+msgid "Sign up"
+msgstr "साइन अप"
+
+#: templates/landing.html
+msgid "Sign up free"
+msgstr "निःशुल्क साइन अप"
+
+#: templates/rooms/detail.html
+msgid "Similar rooms"
+msgstr "मिल्दाजुल्दा कोठा"
+
+#: templates/payments/demo_gateway.html
+msgid "Simulate failure"
+msgstr "असफलता परीक्षण"
+
+#: templates/tenancy/list.html
+msgid "Since"
+msgstr "देखि"
+
+#: pyapp/models/rooms.py
+msgid "Single room"
+msgstr "एउटा कोठा"
+
+#: pyapp/models/rooms.py
+msgid "Someone is booking it. Others can only join as a backup."
+msgstr "कसैले बुक गर्दै छन्। अरूले ब्याकअपका रूपमा मात्र जोडिन सक्छन्।"
+
+#: templates/rooms/detail.html
+msgid "Someone is booking this room. You can still message as a backup."
+msgstr ""
+"कसैले यो कोठा बुक गर्दै छन्। तपाईं अझै ब्याकअपका रूपमा सन्देश पठाउन "
+"सक्नुहुन्छ।"
+
+#: pyapp/models/complaints.py
+msgid "Something else"
+msgstr "अरू केही"
+
+#: templates/errors/500.html
+msgid "Something went wrong"
+msgstr "केही गडबड भयो"
+
+#: templates/rooms/list.html
+msgid "Sort by"
+msgstr "क्रमबद्ध गर्नुहोस्"
+
+#: pyapp/models/rooms.py
+msgid "Standard"
+msgstr "स्ट्यान्डर्ड"
+
+#: pyapp/models/payments.py
+msgid "Started"
+msgstr "सुरु भयो"
+
+#: templates/rooms/list.html
+msgid "Status"
+msgstr "स्थिति"
+
+#: pyapp/views/complaints.py
+msgid "Status updated and tenant notified."
+msgstr "स्थिति अपडेट भयो र भाडावाललाई सूचना गइयो।"
+
+#: pyapp/models/rooms.py
+msgid "Students"
+msgstr "विद्यार्थी"
+
+#: templates/rooms/detail.html
+msgid "Suitable for"
+msgstr "उपयुक्त"
+
+#: pyapp/core/context_processors.py
+msgid "Support"
+msgstr "सहयोग"
+
+#: templates/partials/_theme_toggle.html
+msgid "Switch light / dark theme"
+msgstr "उज्यालो / अँध्यारो थिम बदल्नुहोस्"
+
+#: pyapp/models/notifications.py
+msgid "System"
+msgstr "प्रणाली"
+
+#: templates/payments/demo_gateway.html
+msgid "TEST MODE · no real money moves"
+msgstr "परीक्षण मोड · साँचो पैसा सर्दैन"
+
+#: templates/auth/register.html
+msgid "Takes less than a minute. Pick what describes you:"
+msgstr "एक मिनेटभन्दा कम लाग्छ। तपाईंलाई सुहाउने छान्नुहोस्:"
+
+#: templates/payments/redirect.html
+msgid "Taking you to %(gateway)s"
+msgstr "तपाईंलाई %(gateway)s मा लैजाँदै"
+
+#: pyapp/models/complaints.py
+msgid "Tap / toilet / drain"
+msgstr "धारा / शौचालय / ढल"
+
+#: templates/partials/_problem_modal.html
+msgid ""
+"Tap one. Your landlord gets notified instantly and can reply right here."
+msgstr ""
+"एउटा ट्याप गर्नुहोस्। तपाईंको घरधनीलाई तुरुन्तै सूचना जान्छ र यहीँ जवाफ दिन "
+"सक्नुहुन्छ।"
+
+#: templates/dashboard/seeker.html
+msgid "Tap the heart on any room"
+msgstr "कुनै पनि कोठामा मुटु ट्याप गर्नुहोस्"
+
+#: templates/rooms/saved.html
+msgid "Tap the heart on any room to save it here."
+msgstr "यहाँ सुरक्षित गर्न कुनै पनि कोठामा मुटु ट्याप गर्नुहोस्।"
+
+#: templates/rooms/form.html
+msgid "Tap the map to drop a pin. You can drag it to fine-tune."
+msgstr "पिन राख्न नक्सामा ट्याप गर्नुहोस्। मिलाउन पिन तान्न सक्नुहुन्छ।"
+
+#: pyapp/models/complaints.py
+msgid "Tap, toilet or drain needs repair."
+msgstr "धारा, शौचालय वा ढल मर्मत गर्नुपर्छ।"
+
+#: pyapp/models/notifications.py
+msgid "Tenancy"
+msgstr "भाडा सम्झौता"
+
+#: templates/tenancy/my_room.html
+msgid "Tenancy details"
+msgstr "भाडा सम्झौताको विवरण"
+
+#: pyapp/views/tenancy.py
+msgid "Tenancy ended"
+msgstr "भाडा सम्झौता अन्त्य भयो"
+
+#: pyapp/views/tenancy.py
+msgid "Tenancy ended. The room is Available again."
+msgstr "भाडा सम्झौता अन्त्य भयो। कोठा फेरि उपलब्ध छ।"
+
+#: templates/auth/register.html
+msgid "Tenant"
+msgstr "भाडावाल"
+
+#: pyapp/models/accounts.py
+msgid "Tenant (already renting)"
+msgstr "भाडावाल (पहिल्यै भाडामा बस्दै)"
+
+#: pyapp/views/tenancy.py
+msgid ""
+"Tenant added. Room marked Fixed. Bills will be generated automatically each "
+"month."
+msgstr "भाडावाल थपियो। कोठा पक्का भयो। हरेक महिना बिल आफैँ बन्नेछ।"
+
+#: templates/billing/detail.html
+msgid "Tenant says they paid."
+msgstr "भाडावाल भन्छन् उनले तिरिसके।"
+
+#: pyapp/views/tenancy.py
+msgid "Tenant wants to link to your room"
+msgstr "भाडावाल तपाईंको कोठासँग जोडिन चाहन्छन्"
+
+#: pyapp/forms/rentals.py
+msgid "Tenant's registered email"
+msgstr "भाडावालको दर्ता गरिएको इमेल"
+
+#: pyapp/core/context_processors.py
+msgid "Tenants"
+msgstr "भाडावालहरू"
+
+#: pyapp/models/payments.py
+msgid "Test gateway"
+msgstr "परीक्षण गेटवे"
+
+#: pyapp/models/billing.py
+msgid "Test payment"
+msgstr "परीक्षण भुक्तानी"
+
+#: templates/billing/detail.html
+msgid "Test payment (simulated)"
+msgstr "परीक्षण भुक्तानी (नक्कली)"
+
+#: templates/payments/demo_gateway.html
+msgid "Test payment gateway"
+msgstr "परीक्षण भुक्तानी गेटवे"
+
+#: pyapp/views/payments.py
+msgid "That payment method is not available for this landlord."
+msgstr "यो भुक्तानी तरिका यी घरधनीका लागि उपलब्ध छैन।"
+
+#: pyapp/views/tenancy.py
+msgid "That room already has an active tenant."
+msgstr "त्यो कोठामा पहिल्यै सक्रिय भाडावाल छन्।"
+
+#: pyapp/views/payments.py
+msgid "The gateway could not be reached. Try again shortly."
+msgstr "गेटवेसँग सम्पर्क हुन सकेन। केही बेरमा फेरि प्रयास गर्नुहोस्।"
+
+#: pyapp/models/complaints.py
+msgid "The internet is not working."
+msgstr "इन्टरनेट चलिरहेको छैन।"
+
+#: pyapp/views/applications.py
+msgid ""
+"The landlord accepted your application. The room is marked Booked for you."
+msgstr ""
+"घरधनीले तपाईंको आवेदन स्वीकार गर्नुभयो। कोठा तपाईंका लागि बुक गरिएको छ।"
+
+#: pyapp/views/applications.py
+msgid "The landlord declined your application. Keep exploring other rooms!"
+msgstr "घरधनीले तपाईंको आवेदन अस्वीकार गर्नुभयो। अरू कोठा हेर्दै जानुहोस्!"
+
+#: templates/errors/404.html
+msgid "The page you're looking for doesn't exist or was moved."
+msgstr "तपाईंले खोजेको पृष्ठ छैन वा सारिएको छ।"
+
+#: pyapp/views/payments.py
+msgid ""
+"The payment did not go through. If money was deducted it will be confirmed "
+"automatically, or contact your landlord."
+msgstr ""
+"भुक्तानी पूरा भएन। पैसा कटेको भए आफैँ पुष्टि हुनेछ, नत्र घरधनीसँग सम्पर्क "
+"गर्नुहोस्।"
+
+#: pyapp/views/payments.py
+msgid ""
+"The remaining balance is below %(v0)s %(minimum)s. Please pay it directly to"
+" your landlord."
+msgstr ""
+"बाँकी रकम %(v0)s %(minimum)s भन्दा कम छ। कृपया घरधनीलाई सिधै तिर्नुहोस्।"
+
+#: templates/tenancy/form.html
+msgid ""
+"The tenant must already have a GBMS account. The room will be marked Fixed."
+msgstr "भाडावालको GBMS खाता पहिल्यै हुनुपर्छ। कोठा पक्का चिन्ह लाग्नेछ।"
+
+#: pyapp/forms/rentals.py
+msgid "This account is a landlord account, not a tenant."
+msgstr "यो घरधनीको खाता हो, भाडावालको होइन।"
+
+#: pyapp/views/payments.py
+msgid "This bill is already paid."
+msgstr "यो बिल पहिल्यै तिरिसकिएको छ।"
+
+#: templates/billing/detail.html
+msgid "This bill is fully paid. Thank you!"
+msgstr "यो बिल पूरै तिरिएको छ। धन्यवाद!"
+
+#: templates/payments/demo_gateway.html
+msgid ""
+"This built-in gateway lets you try the whole payment flow without merchant "
+"keys. Real eSewa / Khalti are used when keys are configured."
+msgstr ""
+"यो बिल्ट-इन गेटवेले मर्चेन्ट की बिना पूरै भुक्तानी प्रक्रिया प्रयास गर्न "
+"दिन्छ। की सेट गरेपछि साँचो eSewa / Khalti प्रयोग हुन्छ।"
+
+#: templates/partials/_problem_modal.html
+msgid "This is urgent"
+msgstr "यो जरुरी छ"
+
+#: templates/rooms/detail.html
+msgid "This is your current home."
+msgstr "यो तपाईंको हालको घर हो।"
+
+#: templates/rooms/delete.html
+msgid ""
+"This permanently removes the room, its photos, applications and chats. This "
+"cannot be undone."
+msgstr ""
+"यसले कोठा, फोटो, आवेदन र च्याट सधैंका लागि हटाउँछ। यो फिर्ता गर्न सकिँदैन।"
+
+#: pyapp/forms/rentals.py
+msgid "This person already has an active tenancy."
+msgstr "यो व्यक्तिको पहिल्यै सक्रिय भाडा सम्झौता छ।"
+
+#: templates/auth/password_reset_confirm.html
+msgid "This reset link is invalid or was already used."
+msgstr "यो रिसेट लिङ्क अमान्य छ वा पहिल्यै प्रयोग भइसकेको छ।"
+
+#: pyapp/views/tenancy.py
+msgid "This room already has a tenant linked. Contact your landlord."
+msgstr ""
+"यो कोठामा पहिल्यै भाडावाल जोडिएका छन्। आफ्नो घरधनीसँग सम्पर्क गर्नुहोस्।"
+
+#: pyapp/views/rooms.py
+msgid ""
+"This room has an active tenant. End the tenancy before marking it available."
+msgstr ""
+"यो कोठामा सक्रिय भाडावाल छन्। उपलब्ध बनाउनुअघि भाडा सम्झौता अन्त्य "
+"गर्नुहोस्।"
+
+#: pyapp/views/rooms.py
+msgid "This room has an active tenant. End the tenancy first."
+msgstr "यो कोठामा सक्रिय भाडावाल छन्। पहिले भाडा सम्झौता अन्त्य गर्नुहोस्।"
+
+#: pyapp/views/applications.py
+msgid "This room is already fixed with a tenant. Applications are closed."
+msgstr "यो कोठा पहिल्यै भाडावालसँग पक्का भइसकेको छ। आवेदन बन्द छ।"
+
+#: pyapp/views/applications.py
+msgid ""
+"This room is already fixed. Mark it Available first if you want to accept "
+"someone else."
+msgstr ""
+"यो कोठा पहिल्यै पक्का भइसकेको छ। अरू कसैलाई स्वीकार गर्न चाहनुहुन्छ भने "
+"पहिले उपलब्ध बनाउनुहोस्।"
+
+#: pyapp/views/chat.py
+msgid "This room is fixed with a tenant, so messaging is closed."
+msgstr "यो कोठा भाडावालसँग पक्का भएकाले सन्देश बन्द छ।"
+
+#: templates/rooms/detail.html
+msgid ""
+"This room is fixed with a tenant. Applications and messages are closed."
+msgstr "यो कोठा भाडावालसँग पक्का भएको छ। आवेदन र सन्देश बन्द छन्।"
+
+#: pyapp/core/context_processors.py
+msgid "This room is now fixed with another tenant. Messaging is closed."
+msgstr "यो कोठा अब अर्को भाडावालसँग पक्का भयो। सन्देश बन्द छ।"
+
+#: pyapp/views/auth.py
+msgid ""
+"This verification link is invalid or has expired. Log in and request a new "
+"one."
+msgstr ""
+"यो प्रमाणीकरण लिङ्क अमान्य छ वा म्याद सकिएको छ। लगइन गरेर नयाँ माग्नुहोस्।"
+
+#: templates/complaints/detail.html
+msgid "Timeline"
+msgstr "समयरेखा"
+
+#: templates/dashboard/landlord.html
+msgid "To do"
+msgstr "गर्नुपर्ने काम"
+
+#: templates/auth/login.html
+msgid "Too many failed attempts. Please wait %(m)s minutes and try again, or"
+msgstr ""
+"धेरै असफल प्रयास भए। कृपया %(m)s मिनेट पर्खेर फेरि प्रयास गर्नुहोस्, वा"
+
+#: pyapp/views/payments.py
+msgid "Too many payment attempts. Please wait a few minutes."
+msgstr "भुक्तानीका धेरै प्रयास भए। कृपया केही मिनेट पर्खनुहोस्।"
+
+#: pyapp/core/context_processors.py
+msgid "Too many searches. Please wait a moment."
+msgstr "धेरै खोज भए। कृपया केही बेर पर्खनुहोस्।"
+
+#: templates/billing/list.html
+msgid "Total"
+msgstr "जम्मा"
+
+#: templates/dashboard/tenant.html
+msgid "Total bill"
+msgstr "बिलको जम्मा"
+
+#: templates/applications/mine.html
+msgid ""
+"Track every room you applied for. You can delete an application anytime."
+msgstr ""
+"तपाईंले आवेदन दिएका सबै कोठा ट्र्याक गर्नुहोस्। जुनसुकै बेला आवेदन मेट्न "
+"सक्नुहुन्छ।"
+
+#: templates/rooms/list.html
+msgid "Try a bigger distance or move the map."
+msgstr "ठूलो दूरी रोज्नुहोस् वा नक्सा सार्नुहोस्।"
+
+#: templates/rooms/list.html
+msgid "Try a larger distance, a different area or fewer filters."
+msgstr "ठूलो दूरी, अर्को क्षेत्र वा कम फिल्टर प्रयास गर्नुहोस्।"
+
+#: templates/rooms/list.html
+msgid "Type"
+msgstr "प्रकार"
+
+#: templates/chat/thread.html
+msgid "Type a message..."
+msgstr "सन्देश लेख्नुहोस्..."
+
+#: pyapp/views/applications.py
+msgid "Unknown action."
+msgstr "अज्ञात कार्य।"
+
+#: pyapp/models/billing.py
+msgid "Unpaid"
+msgstr "नतिरेको"
+
+#: templates/rooms/form.html
+msgid "Up to"
+msgstr "सम्म"
+
+#: templates/rooms/manage.html
+msgid "Update"
+msgstr "अद्यावधिक"
+
+#: templates/profile/password.html
+msgid "Update password"
+msgstr "पासवर्ड अद्यावधिक गर्नुहोस्"
+
+#: templates/complaints/detail.html
+msgid "Update status"
+msgstr "स्थिति अद्यावधिक गर्नुहोस्"
+
+#: templates/complaints/list.html
+msgid "Urgent"
+msgstr "जरुरी"
+
+#: templates/profile/profile.html
+msgid "Use a strong, unique password."
+msgstr "बलियो र अनौठो पासवर्ड प्रयोग गर्नुहोस्।"
+
+#: templates/rooms/form.html
+msgid "Use my location"
+msgstr "मेरो स्थान प्रयोग गर्नुहोस्"
+
+#: templates/payments/settings.html
+msgid "Use the"
+msgstr "प्रयोग गर्नुहोस्"
+
+#: pyapp/views/auth.py
+msgid "Verification link sent to %(email)s."
+msgstr "%(email)s मा प्रमाणीकरण लिङ्क पठाइयो।"
+
+#: templates/payments/receipt.html
+msgid "Verified with"
+msgstr "प्रमाणित गर्ने:"
+
+#: pyapp/models/payments.py
+msgid "Verifying"
+msgstr "प्रमाणित हुँदै"
+
+#: templates/payments/list.html
+msgid "Via eSewa / Khalti"
+msgstr "eSewa / Khalti मार्फत"
+
+#: templates/dashboard/tenant.html
+msgid "View &amp; pay"
+msgstr "हेर्नुहोस् र तिर्नुहोस्"
+
+#: templates/dashboard/landlord.html
+msgid "View all"
+msgstr "सबै हेर्नुहोस्"
+
+#: templates/payments/receipt.html
+msgid "View bill"
+msgstr "बिल हेर्नुहोस्"
+
+#: templates/tenancy/join.html
+msgid "Waiting"
+msgstr "प्रतीक्षामा"
+
+#: templates/dashboard/seeker.html
+msgid "Waiting for approval:"
+msgstr "स्वीकृतिको प्रतीक्षामा:"
+
+#: templates/tenancy/detail.html
+msgid "Water"
+msgstr "पानी"
+
+#: pyapp/models/complaints.py
+msgid "Water leaking"
+msgstr "पानी चुहिएको"
+
+#: pyapp/views/payments.py
+msgid ""
+"We are still confirming your Khalti payment. Use “Check status” in a moment."
+msgstr ""
+"हामी अझै तपाईंको Khalti भुक्तानी पुष्टि गर्दै छौं। केही बेरमा “स्थिति "
+"जाँच्नुहोस्” प्रयोग गर्नुहोस्।"
+
+#: pyapp/views/payments.py
+msgid ""
+"We could not verify this eSewa payment yet. If money was deducted it will be"
+" confirmed automatically."
+msgstr ""
+"हामी यो eSewa भुक्तानी अझै प्रमाणित गर्न सकेनौं। पैसा कटेको भए आफैँ पुष्टि "
+"हुनेछ।"
+
+#: templates/auth/login.html
+msgid "Welcome back"
+msgstr "फेरि स्वागत छ"
+
+#: pyapp/views/auth.py
+msgid "Welcome to GBMS, %(first_name)s! Let's set up your profile."
+msgstr "GBMS मा स्वागत छ, %(first_name)s! आफ्नो प्रोफाइल सेटअप गरौं।"
+
+#: templates/tenancy/my_room.html
+msgid "What I pay each month"
+msgstr "म हरेक महिना के तिर्छु"
+
+#: templates/rooms/form.html
+msgid "What are you renting out?"
+msgstr "तपाईं के भाडामा दिँदै हुनुहुन्छ?"
+
+#: templates/partials/_problem_modal.html
+msgid "What's the problem?"
+msgstr "के समस्या भयो?"
+
+#: templates/applications/landlord.html
+msgid "When seekers apply for your rooms, they show up here."
+msgstr "कोठा खोज्नेहरूले तपाईंका कोठामा आवेदन दिँदा यहाँ देखिन्छन्।"
+
+#: templates/tenancy/form.html
+msgid "Who &amp; where"
+msgstr "को र कहाँ"
+
+#: templates/rooms/list.html
+msgid "Within %(l)s"
+msgstr "%(l)s भित्र"
+
+#: pyapp/models/rooms.py
+msgid "Working professionals"
+msgstr "काम गर्ने पेसाकर्मी"
+
+#: templates/rooms/delete.html
+msgid "Yes, delete"
+msgstr "हो, मेट्नुहोस्"
+
+#: pyapp/views/tenancy.py
+msgid "You already sent a request for this room."
+msgstr "तपाईंले यो कोठाका लागि पहिल्यै अनुरोध पठाइसक्नुभएको छ।"
+
+#: templates/payments/redirect.html
+msgid "You are paying"
+msgstr "तपाईं तिर्दै हुनुहुन्छ"
+
+#: templates/auth/password_reset_complete.html
+msgid "You can now log in with your new password."
+msgstr "अब तपाईं नयाँ पासवर्डले लगइन गर्न सक्नुहुन्छ।"
+
+#: templates/errors/403.html
+msgid "You don't have permission to open this page."
+msgstr "यो पृष्ठ खोल्ने अनुमति तपाईंसँग छैन।"
+
+#: templates/tenancy/join.html
+msgid "You get monthly bills, reminders, complaints and chat."
+msgstr "तपाईंले मासिक बिल, सम्झना, गुनासो र च्याट पाउनुहुन्छ।"
+
+#: pyapp/views/applications.py
+msgid "You have already applied to this room."
+msgstr "तपाईंले यो कोठामा पहिल्यै आवेदन दिइसक्नुभएको छ।"
+
+#: pyapp/views/auth.py
+msgid "You have been logged out."
+msgstr "तपाईं लगआउट हुनुभयो।"
+
+#: templates/dashboard/seeker.html
+msgid "You haven't applied anywhere yet."
+msgstr "तपाईंले अहिलेसम्म कतै आवेदन दिनुभएको छैन।"
+
+#: templates/billing/detail.html
+msgid "You told your landlord you paid. Waiting for their confirmation."
+msgstr "तपाईंले घरधनीलाई तिरिसकेको भन्नुभयो। उहाँको पुष्टिको प्रतीक्षा गर्दै।"
+
+#: templates/notifications/list.html
+msgid "You're all caught up"
+msgstr "तपाईं सबै कुरामा अद्यावधिक हुनुहुन्छ"
+
+#: templates/dashboard/tenant.html
+msgid "You're all paid up"
+msgstr "तपाईंको सबै भुक्तानी भइसकेको छ"
+
+#: pyapp/views/tenancy.py
+msgid "You're now linked to %(title)s"
+msgstr "तपाईं अब %(title)s सँग जोडिनुभयो"
+
+#: templates/chat/inbox.html
+msgid "You:"
+msgstr "तपाईं:"
+
+#: templates/payments/settings.html
+msgid "Your Khalti key is saved (encrypted)."
+msgstr "तपाईंको Khalti की सुरक्षित छ (इन्क्रिप्टेड)।"
+
+#: templates/payments/settings.html
+msgid "Your account"
+msgstr "तपाईंको खाता"
+
+#: templates/rooms/detail.html
+msgid "Your application:"
+msgstr "तपाईंको आवेदन:"
+
+#: templates/payments/settings.html
+msgid "Your eSewa keys are saved (encrypted)."
+msgstr "तपाईंका eSewa की सुरक्षित छन् (इन्क्रिप्टेड)।"
+
+#: templates/dashboard/tenant.html
+msgid "Your first bill appears on day"
+msgstr "तपाईंको पहिलो बिल देखिने दिन"
+
+#: templates/billing/detail.html
+msgid "Your landlord"
+msgstr "तपाईंका घरधनी"
+
+#: templates/tenancy/join.html
+msgid "Your landlord approves and sets your rent, electricity and internet."
+msgstr "तपाईंका घरधनीले स्वीकार गर्छन् र भाडा, बिजुली र इन्टरनेट तोक्छन्।"
+
+#: pyapp/views/complaints.py
+msgid "Your landlord has been notified right away."
+msgstr "तपाईंका घरधनीलाई तुरुन्तै सूचना गइयो।"
+
+#: pyapp/views/complaints.py
+msgid "Your landlord updated the status to %(v0)s."
+msgstr "तपाईंका घरधनीले स्थिति %(v0)s मा अपडेट गर्नुभयो।"
+
+#: pyapp/views/tenancy.py
+msgid "Your landlord updated your rent details."
+msgstr "तपाईंका घरधनीले तपाईंको भाडाको विवरण अपडेट गर्नुभयो।"
+
+#: templates/billing/list.html
+msgid "Your monthly rent bills and payment history."
+msgstr "तपाईंका मासिक भाडा बिल र भुक्तानी इतिहास।"
+
+#: templates/payments/list.html
+msgid "Your payment history and receipts."
+msgstr "तपाईंको भुक्तानी इतिहास र रसिदहरू।"
+
+#: pyapp/views/payments.py
+msgid ""
+"Your payment is being verified. This page updates once the gateway confirms "
+"it."
+msgstr ""
+"तपाईंको भुक्तानी प्रमाणित हुँदै छ। गेटवेले पुष्टि गरेपछि यो पृष्ठ अपडेट "
+"हुन्छ।"
+
+#: pyapp/views/tenancy.py
+msgid "Your request for %(title)s was declined."
+msgstr "%(title)s का लागि तपाईंको अनुरोध अस्वीकृत भयो।"
+
+#: templates/dashboard/landlord.html
+msgid "Your rooms"
+msgstr "तपाईंका कोठाहरू"
+
+#: pyapp/views/tenancy.py
+msgid "Your tenancy at %(title)s was closed by the landlord."
+msgstr "%(title)s को तपाईंको भाडा सम्झौता घरधनीले बन्द गर्नुभयो।"
+
+#: templates/dashboard/seeker.html
+msgid "accepted"
+msgstr "स्वीकृत"
+
+#: templates/dashboard/landlord.html
+msgid "active tenant"
+msgstr "सक्रिय भाडावाल"
+
+#: templates/landing.html
+msgid "active tenants"
+msgstr "सक्रिय भाडावालहरू"
+
+#: templates/tenancy/join.html
+msgid "ago"
+msgstr "अघि"
+
+#: templates/complaints/detail.html
+msgid "ago by"
+msgstr "अघि, जनाउने:"
+
+#: templates/applications/landlord.html
+msgid "applied for"
+msgstr "को लागि आवेदन दिनुभयो:"
+
+#: templates/tenancy/list.html
+msgid "asked to link to your rooms."
+msgstr "ले तपाईंका कोठासँग जोडिने अनुरोध गर्नुभयो।"
+
+#: templates/dashboard/landlord.html
+msgid "available now"
+msgstr "अहिले उपलब्ध"
+
+#: templates/billing/detail.html
+msgid "bill"
+msgstr "बिल"
+
+#: templates/payments/list.html
+msgid "bill ·"
+msgstr "बिल ·"
+
+#: templates/billing/detail.html
+msgid "due"
+msgstr "म्याद"
+
+#: pyapp/models/billing.py
+msgid "eSewa"
+msgstr "eSewa"
+
+#: pyapp/models/payments.py
+msgid "eSewa ID (for manual transfer)"
+msgstr "eSewa ID (म्यानुअल ट्रान्सफरका लागि)"
+
+#: templates/payments/settings.html
+msgid "eSewa merchant"
+msgstr "eSewa मर्चेन्ट"
+
+#: pyapp/models/payments.py
+msgid "eSewa merchant (product) code"
+msgstr "eSewa मर्चेन्ट (प्रोडक्ट) कोड"
+
+#: pyapp/forms/payments.py
+msgid "eSewa secret key"
+msgstr "eSewa सिक्रेट की"
+
+#: templates/payments/settings.html
+msgid "eSewa test wallet: ID"
+msgstr "eSewa परीक्षण वालेट: ID"
+
+#: templates/tenancy/list.html
+msgid "existing tenant"
+msgstr "हालका भाडावाल"
+
+#: templates/payments/redirect.html
+msgid "for rent. Please don't close this page."
+msgstr "भाडाका लागि। कृपया यो पृष्ठ बन्द नगर्नुहोस्।"
+
+#: templates/payments/settings.html
+msgid "from your Khalti merchant dashboard (the sandbox key in test mode)."
+msgstr "तपाईंको Khalti मर्चेन्ट ड्यासबोर्डबाट (परीक्षण मोडमा स्यान्डबक्स की)।"
+
+#: pyapp/core/context_processors.py
+msgid "km away"
+msgstr "कि.मी. टाढा"
+
+#: templates/payments/settings.html
+msgid "live secret key"
+msgstr "लाइभ सिक्रेट की"
+
+#: templates/dashboard/landlord.html
+msgid "more"
+msgstr "थप"
+
+#: templates/dashboard/landlord.html
+msgid "of %(e)s expected"
+msgstr "%(e)s अपेक्षित मध्ये"
+
+#: templates/tenancy/list.html
+msgid "of every month"
+msgstr "हरेक महिनाको"
+
+#: templates/dashboard/tenant.html
+msgid "of the month (about"
+msgstr "महिनाको (करिब"
+
+#: templates/dashboard/tenant.html
+msgid "open"
+msgstr "खुला"
+
+#: templates/dashboard/tenant.html
+msgid "overdue"
+msgstr "म्याद नाघेको"
+
+#: templates/payments/list.html
+msgid "paid"
+msgstr "तिरियो"
+
+#: templates/tenancy/my_room.html
+msgid "per unit"
+msgstr "प्रति युनिट"
+
+#: templates/rooms/form.html
+msgid "photos (JPG, PNG, WEBP · 5 MB each). The first one is the cover."
+msgstr "फोटो (JPG, PNG, WEBP · प्रत्येक ५ MB)। पहिलो फोटो कभर हुन्छ।"
+
+#: templates/payments/list.html
+msgid "received"
+msgstr "प्राप्त"
+
+#: templates/payments/demo_gateway.html
+msgid "rent"
+msgstr "भाडा"
+
+#: templates/dashboard/tenant.html
+msgid "rent · due"
+msgstr "भाडा · म्याद"
+
+#: templates/auth/login.html
+msgid "reset your password"
+msgstr "आफ्नो पासवर्ड रिसेट गर्नुहोस्"
+
+#: templates/landing.html
+msgid "rooms listed ·"
+msgstr "कोठा सूचीकृत ·"
+
+#: templates/payments/list.html
+msgid "this month"
+msgstr "यो महिना"
+
+#: templates/rooms/list.html
+msgid "to"
+msgstr "देखि"
+
+#: templates/base.html
+msgid "to secure your account."
+msgstr "आफ्नो खाता सुरक्षित गर्न।"
+
+#: pyapp/core/context_processors.py
+msgid "typing..."
+msgstr "टाइप गर्दै..."
+
+#: templates/billing/detail.html
+msgid "units ×"
+msgstr "युनिट ×"
+
+#: templates/rooms/list.html
+msgid "up to"
+msgstr "सम्म"
+
+#: templates/payments/list.html
+msgid "via"
+msgstr "मार्फत"
+
+#: templates/rooms/detail.html
+msgid "views"
+msgstr "हेराइ"
+
+#: templates/rooms/list.html
+msgid "within %(r)s km of %(l)s"
+msgstr "%(l)s बाट %(r)s कि.मी. भित्र"
+
+#: templates/landing.html
+msgid "© GBMS — Gharbhanda Management System"
+msgstr "© GBMS — घरभाडा व्यवस्थापन प्रणाली"
+
+#: templates/rooms/manage.html
+msgid "· Code"
+msgstr "· कोड"
+
+#: templates/base_bare.html
+msgid "· GBMS"
+msgstr "· GBMS"
+
+#: templates/applications/mine.html
+msgid "· applied"
+msgstr "· आवेदन"
+
+#: templates/billing/detail.html
+msgid "· due"
+msgstr "· म्याद"
+
+#: templates/tenancy/detail.html
+msgid "· needs meter reading"
+msgstr "· मिटर रिडिङ चाहिन्छ"
+
+#: templates/billing/detail.html
+msgid "· ref"
+msgstr "· सन्दर्भ"
+
+#: templates/complaints/detail.html
+msgid "· reported"
+msgstr "· जनाइयो"
+
+#: templates/tenancy/detail.html
+msgid "· tenant says paid"
+msgstr "· भाडावाल भन्छन् तिरिसके"
+
+#: templates/applications/landlord.html
+msgid "· wants to move in"
+msgstr "· सर्न चाहन्छन्"
+
+#: pyapp/views/rooms.py
+msgid "“%(title)s” is now %(v1)s."
+msgstr "“%(title)s” अब %(v1)s छ।"
+
+#: pyapp/views/billing.py
+msgid "“%(v0)s” was added to your bill."
+msgstr "“%(v0)s” तपाईंको बिलमा थपियो।"
+
+#: pyapp/views/dashboard.py
+msgid "%(amount)s unpaid · %(room)s"
+msgstr "%(amount)s नतिरेको · %(room)s"
+
+#: pyapp/views/dashboard.py
+msgid "%(name)s wants to link"
+msgstr "%(name)s जोडिन चाहन्छन्"
+
+#: templates/auth/_art.html
+msgid "Browse rooms on the map and chat with landlords directly."
+msgstr "नक्सामा कोठा हेर्नुहोस् र घरधनीसँग सिधै च्याट गर्नुहोस्।"
+
+#: pyapp/views/dashboard.py
+msgid "Enter meter reading · %(name)s"
+msgstr "मिटर रिडिङ हाल्नुहोस् · %(name)s"
+
+#: templates/landing.html
+msgid ""
+"Find rooms, chat with landlords, track rent and electricity bills and report"
+" problems, all inside GBMS."
+msgstr ""
+"कोठा खोज्नुहोस्, घरधनीसँग च्याट गर्नुहोस्, भाडा र बिजुलीको बिल ट्र्याक "
+"गर्नुहोस् र समस्या जनाउनुहोस्, सबै GBMS भित्रै।"
+
+#: templates/auth/_art.html
+msgid "From finding a room to paying rent, everything in one place."
+msgstr "कोठा खोज्नेदेखि भाडा तिर्नेसम्म, सबै एकै ठाउँमा।"
+
+#: templates/landing.html
+msgid "Landlords and tenants talk without leaving the app."
+msgstr "घरधनी र भाडावाल एप नछाडी कुरा गर्छन्।"
+
+#: pyapp/views/dashboard.py
+msgid "New application: %(name)s"
+msgstr "नयाँ आवेदन: %(name)s"
+
+#: templates/auth/_art.html
+msgid ""
+"Rent, electricity and internet bills tracked automatically, with monthly "
+"reminders."
+msgstr "भाडा, बिजुली र इन्टरनेटको बिल आफैँ ट्र्याक हुन्छ, मासिक सम्झनासहित।"
+
+#: templates/landing.html
+msgid "Rent, electricity and internet with reminders."
+msgstr "भाडा, बिजुली र इन्टरनेट, सम्झनासहित।"
+
+#: templates/landing.html
+msgid "Renting made <em>simple</em> and safe."
+msgstr "भाडामा बस्न <em>सजिलो</em> र सुरक्षित।"
+
+#: templates/landing.html
+msgid "Rooms near your office or college."
+msgstr "तपाईंको कार्यालय वा कलेज नजिकका कोठा।"
+
+#: pyapp/models/complaints.py
+msgid "There is no water supply."
+msgstr "पानी आएको छैन।"
+
+#: pyapp/models/complaints.py
+msgid "Water is leaking and needs fixing."
+msgstr "पानी चुहिएको छ र मर्मत गर्नुपर्छ।"
+
+#: templates/auth/_art.html
+msgid "Water leaking? Report it to your landlord in one tap."
+msgstr "पानी चुहिएको छ? एक ट्यापमै घरधनीलाई जनाउनुहोस्।"
+
+#: templates/landing.html
+msgid "Water leaking? Your landlord knows instantly."
+msgstr "पानी चुहिएको छ? तपाईंको घरधनीलाई तुरुन्तै थाहा हुन्छ।"
+
+#: pyapp/views/applications.py
+msgid "Could not send application:"
+msgstr "आवेदन पठाउन सकिएन:"
+
+#: pyapp/views/complaints.py
+msgid "Could not send:"
+msgstr "पठाउन सकिएन:"
+
+#: pyapp/views/auth.py
+msgid ""
+"Namaste %(name)s,\n"
+"\n"
+"Confirm your email to secure your account:\n"
+"%(link)s\n"
+"\n"
+"The link works for 3 days."
+msgstr ""
+"नमस्ते %(name)s,\n"
+"\n"
+"आफ्नो खाता सुरक्षित गर्न इमेल प्रमाणित गर्नुहोस्:\n"
+"%(link)s\n"
+"\n"
+"यो लिङ्क ३ दिन चल्छ।"
+
+#: pyapp/services/payments.py
+msgid "Paid online via %(label)s"
+msgstr "%(label)s मार्फत अनलाइन तिरियो"
+
+#: pyapp/views/complaints.py
+msgid "Please check this problem."
+msgstr "कृपया यो समस्या हेर्नुहोस्।"
+
+#: pyapp/views/auth.py
+msgid "Verify your GBMS email"
+msgstr "आफ्नो GBMS इमेल प्रमाणित गर्नुहोस्"
+
+#: templates/rooms/list.html
+msgid "%(c)s room"
+msgid_plural "%(c)s rooms"
+msgstr[0] "%(c)s कोठा"
+msgstr[1] "%(c)s कोठा"
+
+#: pyapp/views/rooms.py
+msgid "%(n)s km"
+msgstr "%(n)s कि.मी."
+
+#: templates/partials/_room_card.html
+msgid "bath"
+msgstr "बाथरूम"
+
+#: templates/partials/_room_card.html
+msgid "bed"
+msgstr "बेड"

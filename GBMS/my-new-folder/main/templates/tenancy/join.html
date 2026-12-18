@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Link my room' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Link your current room' %}</h1><p>{% trans 'Already renting? Connect with your landlord on GBMS.' %}</p></div></div>
+<div class="grid g2"><div class="card"><h3>{% trans 'Enter room code' %}</h3><p class="muted small">{% trans 'Ask your landlord for the 6-character code shown on their room page.' %}</p>
+  <form method="post" novalidate>{% csrf_token %}{% include "partials/_form_errors.html" %}{% include "partials/_field.html" with f=form.code %}{% include "partials/_field.html" with f=form.message %}<button class="btn btn-block" type="submit">{% trans 'Send request' %}</button></form></div>
+  <div class="stack"><div class="card"><h3>{% trans 'How it works' %}</h3><ol class="muted" style="padding-left:1.1rem;line-height:1.8"><li>{% trans 'Send a request with your room code.' %}</li><li>{% trans 'Your landlord approves and sets your rent, electricity and internet.' %}</li><li>{% trans 'You get monthly bills, reminders, complaints and chat.' %}</li></ol></div>
+  {% if pending %}<div class="card"><h3>{% trans 'Pending requests' %}</h3>{% for r in pending %}<div class="item"><div class="grow"><div class="t">{{ r.room.title }}</div><div class="s">{% trans 'Sent' %} {{ r.created_at|timesince }} {% trans 'ago' %}</div></div><span class="badge b-pending">{% trans 'Waiting' %}</span></div>{% endfor %}</div>{% endif %}</div></div>
+{% endblock %}

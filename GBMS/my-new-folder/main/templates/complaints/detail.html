@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'complaints' %}"><i class="bi bi-arrow-left"></i> {% trans 'All complaints' %}</a></p>
+<div class="page-head"><div class="row" style="flex-wrap:nowrap"><span class="ico ico-orange" style="width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem"><i class="bi {{ c.icon }}"></i></span><div><h1>{{ c.title }} {% if c.urgent %}<span class="badge b-urgent">{% trans 'Urgent' %}</span>{% endif %}</h1><p>{{ c.room.title }} {% trans '· reported' %} {{ c.created_at|timesince }} {% trans 'ago by' %} {{ c.tenant|name }}</p></div></div><span class="badge b-{{ c.status }}" style="font-size:.9rem">{{ c.get_status_display }}</span></div>
+<div class="split"><div class="stack">
+  <div class="card"><h3>{% trans 'Problem' %}</h3><p style="white-space:pre-line">{{ c.description }}</p>{% if c.photo %}<img src="{{ c.photo.url }}" alt="{% trans 'Problem photo' %}" data-zoom="{{ c.photo.url }}" style="max-height:260px;border-radius:12px;cursor:zoom-in">{% endif %}</div>
+  <div class="card"><h3>{% trans 'Conversation' %}</h3>
+    {% for m in thread %}<div class="thread-msg {% if m.author_id == user.id %}mine{% endif %}"><div class="small bold">{{ m.author|name }} <span class="muted" style="font-weight:400">· {{ m.created_at|timesince }} {% trans 'ago' %}</span></div><div style="white-space:pre-line">{{ m.body }}</div></div>{% empty %}<div class="empty small">{% trans 'No replies yet.' %}</div>{% endfor %}
+    <form method="post" action="{% url 'complaint_reply' c.pk %}" data-multi class="mt">{% csrf_token %}{{ reply_form.body }}<button class="btn mt" type="submit"><i class="bi bi-send"></i> {% trans 'Send' %}</button></form></div>
+</div><div class="stack">
+  {% if as_landlord %}<div class="card"><h3>{% trans 'Update status' %}</h3><form method="post" action="{% url 'complaint_status' c.pk %}">{% csrf_token %}<div class="status-set" style="grid-template-columns:1fr">{% for key, label in status_choices %}<button type="submit" name="status" value="{{ key }}" class="{% if c.status == key %}on{% endif %}" data-keep>{{ label }}</button>{% endfor %}</div></form>
+    <div class="row mt">{% if c.tenant|phone %}<a class="btn btn-ghost btn-sm grow" href="tel:{{ c.tenant|phone }}"><i class="bi bi-telephone"></i> {% trans 'Call' %}</a>{% endif %}<a class="btn btn-soft btn-sm grow" href="{% url 'chat_start_with' c.room.pk c.tenant.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a></div></div>
+  {% else %}<div class="card"><h3>{% trans 'Landlord' %}</h3><div class="row">{% include "partials/_avatar.html" with u=c.landlord cls="avatar-sm" %}<div class="grow t">{{ c.landlord|name }}</div>{% if c.landlord|phone %}<a class="btn btn-ghost btn-sm" href="tel:{{ c.landlord|phone }}"><i class="bi bi-telephone"></i></a>{% endif %}</div></div>{% endif %}
+  <div class="card"><h3>{% trans 'Timeline' %}</h3><div class="timeline"><p class="small"><b>{% trans 'Reported' %}</b><br>{{ c.created_at|date:"d M Y, H:i" }}</p>{% if c.resolved_at %}<p class="small"><b>{% trans 'Resolved' %}</b><br>{{ c.resolved_at|date:"d M Y, H:i" }}</p>{% endif %}</div></div>
+</div></div>
+{% endblock %}

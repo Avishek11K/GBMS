@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Messages' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Messages' %}</h1><p>{% trans 'Chat with landlords and tenants without leaving GBMS.' %}</p></div></div>
+{% if items %}<div class="card" style="padding:.3rem 1rem">{% for i in items %}
+  <a class="item" href="{% url 'chat_thread' i.conv.pk %}">{% include "partials/_avatar.html" with u=i.other cls="" %}
+    <div class="grow"><div class="row between"><span class="t">{{ i.other|name }}</span><span class="tiny muted">{{ i.conv.last_message_at|timesince }} {% trans 'ago' %}</span></div>
+      <div class="s">{{ i.conv.room.title }}</div>
+      <div class="s" style="{% if i.unread %}color:var(--ink);font-weight:600{% endif %}">{% if i.last %}{% if i.last.sender_id == user.id %}{% trans 'You:' %} {% endif %}{{ i.last.body|truncatechars:70 }}{% else %}{% trans 'No messages yet. Say hello!' %}{% endif %}</div></div>
+    {% if i.unread %}<span class="count" style="background:var(--accent);color:#fff;border-radius:99px;padding:.05rem .55rem;font-size:.75rem;font-weight:700">{{ i.unread }}</span>{% endif %}</a>
+{% endfor %}</div>
+{% else %}<div class="card empty"><i class="bi bi-chat-dots"></i><h3>{% trans 'No conversations yet' %}</h3><p>{% if is_landlord %}{% trans 'Chats start when a seeker messages you or applies.' %}{% else %}{% trans 'Open any room and tap “Message landlord”.' %}{% endif %}</p>{% if not is_landlord %}<a class="btn" href="{% url 'room_list' %}">{% trans 'Find rooms' %}</a>{% endif %}</div>{% endif %}
+{% endblock %}

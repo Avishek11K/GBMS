@@ -1,0 +1,16 @@
+{% extends "base_bare.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Test gateway' %}{% endblock %}
+{% block body %}
+<div class="gw-page"><div class="card gw-card" style="padding:2rem">
+  <span class="test-ribbon">{% trans 'TEST MODE · no real money moves' %}</span>
+  <h2 class="mt">{% trans 'Test payment gateway' %}</h2>
+  <p class="muted small">{% trans 'This built-in gateway lets you try the whole payment flow without merchant keys. Real eSewa / Khalti are used when keys are configured.' %}</p>
+  <div class="card soft mb" style="text-align:left"><dl class="kv"><dt>{% trans 'For' %}</dt><dd>{{ bill.month|date:"F Y" }} {% trans 'rent' %}</dd><dt>{% trans 'Property' %}</dt><dd>{{ bill.tenancy.room.title }}</dd><dt>{% trans 'Amount' %}</dt><dd style="font-size:1.2rem">{{ op.amount|money }}</dd></dl></div>
+  <form method="post" class="stack-sm">{% csrf_token %}
+    <button class="btn btn-lg btn-block" type="submit" name="action" value="pay" data-keep><i class="bi bi-check2-circle"></i> {% blocktrans with a=op.amount|money %}Pay {{ a }}{% endblocktrans %}</button>
+    <button class="btn btn-secondary btn-block" type="submit" name="action" value="fail" data-keep>{% trans 'Simulate failure' %}</button>
+    <button class="btn btn-secondary btn-block" type="submit" name="action" value="cancel" data-keep>{% trans 'Cancel' %}</button>
+  </form>
+</div></div>
+{% endblock %}

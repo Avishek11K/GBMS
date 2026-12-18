@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Tenants' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Tenants' %}</h1><p>{% trans 'Set rent, electricity and internet charges, then track payments.' %}</p></div><a class="btn btn-accent" href="{% url 'tenant_add' %}"><i class="bi bi-person-plus"></i> {% trans 'Add tenant' %}</a></div>
+{% if requests %}<div class="alert"><i class="bi bi-key"></i> {{ requests|length }} {% trans 'existing tenant' %}{{ requests|length|pluralize }} {% trans 'asked to link to your rooms.' %} <a href="{% url 'landlord_applications' %}"><b>{% trans 'Review' %}</b></a></div>{% endif %}
+{% if active %}<div class="grid g2">{% for t in active %}
+  <a class="card" href="{% url 'tenant_detail' t.pk %}" style="color:inherit;text-decoration:none">
+    <div class="row" style="flex-wrap:nowrap">{% include "partials/_avatar.html" with u=t.tenant cls="" %}<div class="grow"><div class="bold">{{ t.tenant|name }}</div><div class="small muted">{{ t.room.title }}</div></div><span class="badge b-paid">{% trans 'Active' %}</span></div>
+    <div class="divider"></div>
+    <dl class="kv"><dt>{% trans 'Monthly rent' %}</dt><dd>{{ t.monthly_rent|money }}</dd><dt>{% trans 'Fixed monthly total' %}</dt><dd>{{ t.fixed_monthly_total|money }}</dd><dt>{% trans 'Due day' %}</dt><dd>{{ t.due_day }} {% trans 'of every month' %}</dd><dt>{% trans 'Since' %}</dt><dd>{{ t.start_date|date:"d M Y" }}</dd></dl></a>{% endfor %}</div>
+{% else %}<div class="card empty"><i class="bi bi-people"></i><h3>{% trans 'No active tenants' %}</h3><p>{% trans 'Add a tenant to start tracking rent, electricity and internet.' %}</p><a class="btn" href="{% url 'tenant_add' %}">{% trans 'Add tenant' %}</a></div>{% endif %}
+{% if past %}<h3 class="mt2">{% trans 'Past tenants' %}</h3><div class="card" style="padding:.3rem 1rem">{% for t in past %}<a class="item" href="{% url 'tenant_detail' t.pk %}"><div class="grow"><div class="t">{{ t.tenant|name }}</div><div class="s">{{ t.room.title }} · {{ t.start_date|date:"M Y" }} – {{ t.end_date|date:"M Y" }}</div></div><i class="bi bi-chevron-right"></i></a>{% endfor %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'My applications' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'My applications' %}</h1><p>{% trans 'Track every room you applied for. You can delete an application anytime.' %}</p></div><a class="btn" href="{% url 'room_list' %}"><i class="bi bi-search"></i> {% trans 'Find more rooms' %}</a></div>
+{% if applications %}<div class="stack">{% for a in applications %}
+  <div class="card"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">
+    {% if a.room.cover %}<img src="{{ a.room.cover.image.url }}" alt="" style="width:110px;height:84px;object-fit:cover;border-radius:12px;flex:none">{% endif %}
+    <div class="grow"><div class="row between"><h3 style="margin:0"><a href="{{ a.room.get_absolute_url }}">{{ a.room.title }}</a></h3><span class="badge b-{{ a.status }}">{{ a.get_status_display }}</span></div>
+      <div class="muted small">{{ a.room.price|money }}{% trans '/month ·' %} {{ a.room.address }} {% trans '· applied' %} {{ a.created_at|timesince }} {% trans 'ago' %}</div>
+      <div class="row mt"><span class="badge b-{{ a.room.status }}">{% trans 'Room:' %} {{ a.room.get_status_display }}</span>
+        {% if a.room.status != 'fixed' %}<a class="btn btn-soft btn-sm" href="{% url 'chat_start' a.room.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% endif %}
+        <form method="post" action="{% url 'application_delete' a.pk %}" data-confirm="{% trans 'Delete this application?' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-sm" type="submit"><i class="bi bi-trash"></i> {% trans 'Delete' %}</button></form></div></div></div></div>
+{% endfor %}</div>
+{% else %}<div class="card empty"><i class="bi bi-file-earmark-person"></i><h3>{% trans 'No applications yet' %}</h3><p>{% trans 'Find a room and tap “Apply”.' %}</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Page not found' %}{% endblock %}
+{% block body %}
+<div class="err-page"><div><div class="code">404</div><h1>{% trans 'Page not found' %}</h1><p class="muted">{% trans "The page you're looking for doesn't exist or was moved." %}</p>
+<a class="btn" href="/"><i class="bi bi-house-door"></i> {% trans 'Back to home' %}</a></div></div>
+{% endblock %}

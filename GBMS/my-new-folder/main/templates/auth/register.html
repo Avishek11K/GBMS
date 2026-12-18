@@ -1,0 +1,33 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Create account' %}{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  {% include "auth/_art.html" %}
+  <div class="auth-form"><div class="auth-tools">{% include "partials/_lang_switch.html" %}{% include "partials/_theme_toggle.html" %}</div><div class="auth-card">
+    <h1>{% trans 'Create your account' %}</h1><p class="muted">{% trans 'Takes less than a minute. Pick what describes you:' %}</p>
+    {% include "partials/_form_errors.html" %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="field">
+        <div class="role-pick" role="radiogroup" aria-label="{% trans 'I am a' %}">
+          <label><input type="radio" name="role" value="roomseeker" {% if form.role.value == 'roomseeker' or not form.role.value %}checked{% endif %}><span class="opt"><i class="bi bi-search-heart"></i><div><b>{% trans 'Room seeker' %}</b><span>{% trans "I'm looking for a room" %}</span></div></span></label>
+          <label><input type="radio" name="role" value="tenant" {% if form.role.value == 'tenant' %}checked{% endif %}><span class="opt"><i class="bi bi-person-check"></i><div><b>{% trans 'Tenant' %}</b><span>{% trans 'I already rent a room' %}</span></div></span></label>
+          <label><input type="radio" name="role" value="landlord" {% if form.role.value == 'landlord' %}checked{% endif %}><span class="opt"><i class="bi bi-building"></i><div><b>{% trans 'Landlord' %}</b><span>{% trans 'I rent out rooms' %}</span></div></span></label>
+        </div>{{ form.role.errors }}
+      </div>
+      {% include "partials/_field.html" with f=form.full_name %}
+      <div class="form-grid">
+        {% include "partials/_field.html" with f=form.email %}
+        {% include "partials/_field.html" with f=form.phone %}
+      </div>
+      <div class="field"><label for="id_password1">{% trans 'Password' %}</label>
+        <div class="pw">{{ form.password1 }}<button type="button" data-toggle-password="id_password1" aria-label="{% trans 'Show password' %}"><i class="bi bi-eye"></i></button></div>
+        <div class="help">{% trans 'At least 8 characters. Avoid common passwords.' %}</div>{{ form.password1.errors }}</div>
+      {% include "partials/_field.html" with f=form.password2 %}
+      <button class="btn btn-block btn-lg" type="submit">{% trans 'Create account' %} <i class="bi bi-arrow-right"></i></button>
+    </form>
+    <p class="center muted mt2">{% trans 'Already have an account?' %} <a href="{% url 'login' %}"><b>{% trans 'Log in' %}</b></a></p>
+  </div></div>
+</div>
+{% endblock %}

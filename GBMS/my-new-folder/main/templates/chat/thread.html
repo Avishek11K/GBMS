@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags static %}
+{% block title %}{% blocktrans with n=other|name %}Chat with {{ n }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="chat-box" id="chat" data-me="{{ user.pk }}" data-conv="{{ conv.pk }}" data-can-send="{% if can_send %}1{% else %}0{% endif %}">
+  <div class="chat-head">
+    <a class="icon-btn" href="{% url 'inbox' %}" aria-label="{% trans 'Back' %}"><i class="bi bi-arrow-left"></i></a>
+    {% include "partials/_avatar.html" with u=other cls="" %}
+    <div class="grow"><div>{{ other|name }}</div><div class="small muted"><a href="{{ conv.room.get_absolute_url }}">{{ conv.room.title }}</a></div></div>
+    <span class="conn" id="conn">{% trans 'Connecting...' %}</span>
+    {% if other|phone %}<a class="btn btn-soft btn-sm" href="tel:{{ other|phone }}" aria-label="{% trans 'Call' %}"><i class="bi bi-telephone-fill"></i> <span class="hide-sm">{% trans 'Call' %}</span></a>{% endif %}
+  </div>
+  <div class="chat-log" id="chat-log" aria-live="polite">
+    {% for m in messages_list %}
+      <div class="bubble{% if m.sender_id == user.id %} me{% endif %}" data-id="{{ m.pk }}"><span>{{ m.body }}</span>
+        <span class="ts">{{ m.created_at|date:"d M, H:i" }}{% if m.sender_id == user.id %}<i class="bi {% if m.read_at %}bi-check2-all tick read{% else %}bi-check2 tick{% endif %}"></i>{% endif %}</span></div>
+    {% empty %}<div class="empty" id="empty-hint"><i class="bi bi-chat-heart"></i>{% trans 'Say hello! Messages are delivered instantly.' %}</div>{% endfor %}
+  </div>
+  <div class="typing" id="typing"></div>
+  {% if can_send %}
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <textarea id="chat-input" rows="1" maxlength="2000" placeholder="{% trans 'Type a message...' %}" aria-label="{% trans 'Message' %}" data-autogrow></textarea>
+    <button class="btn" type="submit" data-keep aria-label="{% trans 'Send' %}"><i class="bi bi-send-fill"></i></button>
+  </form>
+  {% else %}<div class="alert alert-bad" style="margin:.7rem"><i class="bi bi-lock-fill"></i> {% trans 'This room is now fixed with another tenant. Messaging is closed.' %}</div>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/chat.js' %}" defer></script>{% endblock %}

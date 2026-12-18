@@ -1,0 +1,66 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% load static gbms_tags %}
+{% block body %}
+{% if user.is_authenticated %}
+<div class="shell">
+  <aside class="side" id="side" aria-label="{% trans 'Main navigation' %}">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>GBMS<small>Gharbhanda</small></span></a>
+    <nav class="nav">
+      {% for it in nav %}{% ifchanged it.group %}<div class="nav-label">{{ it.group }}</div>{% endifchanged %}
+      <a href="{{ it.href }}" class="{% if it.active %}active{% endif %}" {% if it.active %}aria-current="page"{% endif %}><i class="bi {{ it.icon }}"></i><span>{{ it.label }}</span>{% if it.badge %}<span class="count">{{ it.badge }}</span>{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <div class="side-foot">
+      <a class="me" href="{% url 'profile' %}">{% include "partials/_avatar.html" with u=user cls="avatar-sm" %}<span class="who"><b>{{ user|name }}</b><span>{{ profile.get_role_display }}</span></span></a>
+      <form method="post" action="{% url 'logout' %}" class="nav">{% csrf_token %}<button type="submit" data-keep><i class="bi bi-box-arrow-right"></i><span>{% trans 'Log out' %}</span></button></form>
+    </div>
+  </aside>
+  <div class="scrim"></div>
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" type="button" data-nav-toggle aria-label="{% trans 'Open menu' %}"><i class="bi bi-list"></i></button>
+      {% if not is_landlord %}<form class="top-search" method="get" action="{% url 'room_list' %}"><i class="bi bi-search"></i><input type="search" name="q" placeholder="{% trans 'Search rooms, areas…' %}" aria-label="{% trans 'Search rooms' %}"></form>{% endif %}
+      <span class="spacer"></span>
+      {% include "partials/_lang_switch.html" %}{% include "partials/_theme_toggle.html" %}
+      <a class="icon-btn" href="{% url 'inbox' %}" aria-label="{% trans 'Messages' %}"><i class="bi bi-chat-dots"></i><span class="dot {% if not chat_unread %}hidden{% endif %}" data-badge="chat">{{ chat_unread }}</span></a>
+      <a class="icon-btn" href="{% url 'notifications' %}" aria-label="{% trans 'Notifications' %}"><i class="bi bi-bell"></i><span class="dot {% if not notif_unread %}hidden{% endif %}" data-badge="notif">{{ notif_unread }}</span></a>
+      <div class="dropdown">
+        <button class="icon-btn" type="button" data-dropdown aria-label="{% trans 'Account menu' %}">{% include "partials/_avatar.html" with u=user cls="avatar-sm" %}</button>
+        <div class="menu">
+          <div class="who"><b>{{ user|name }}</b><div class="small muted">{{ user.email }}</div></div><hr>
+          <a href="{% url 'profile' %}"><i class="bi bi-person"></i> {% trans 'My profile' %}</a>
+          <a href="{% url 'password_change' %}"><i class="bi bi-shield-lock"></i> {% trans 'Change password' %}</a>
+          <hr>
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" data-keep><i class="bi bi-box-arrow-right"></i> {% trans 'Log out' %}</button></form>
+        </div>
+      </div>
+    </header>
+    <main class="content{% if wide %} wide{% endif %}">
+      {% if email_unverified %}<div class="alert alert-warn no-print"><i class="bi bi-envelope-exclamation"></i><span class="grow">{% trans 'Please verify your email' %} <b>{{ user.email }}</b> {% trans 'to secure your account.' %}</span>
+        <form method="post" action="{% url 'resend_verification' %}">{% csrf_token %}<input type="hidden" name="back" value="{{ request.path }}"><button class="btn btn-sm btn-secondary" type="submit">{% trans 'Resend link' %}</button></form></div>{% endif %}
+{% else %}
+<header class="pub-top">
+  <a class="brand" href="{% url 'landing' %}"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>GBMS<small>Gharbhanda</small></span></a>
+  <div class="row">{% include "partials/_lang_switch.html" %}{% include "partials/_theme_toggle.html" %}<a class="btn btn-secondary btn-sm" href="{% url 'login' %}">{% trans 'Log in' %}</a><a class="btn btn-sm" href="{% url 'register' %}">{% trans 'Sign up' %}</a></div>
+</header>
+<main class="container pub-main">
+{% endif %}
+{% block content %}{% endblock %}
+{% if user.is_authenticated %}
+    </main>
+  </div>
+  <nav class="bottom" aria-label="{% trans 'Quick navigation' %}">
+    {% for it in nav %}{% if it.primary %}<a href="{{ it.href }}" class="{% if it.active %}active{% endif %}"><i class="bi {{ it.icon }}"></i>{{ it.label }}{% if it.badge %}<span class="dot">{{ it.badge }}</span>{% endif %}</a>{% endif %}{% endfor %}
+    <a href="#" data-nav-toggle><i class="bi bi-grid-3x3-gap"></i>{% trans 'More' %}</a>
+  </nav>
+  {% if has_tenancy %}
+    <button class="btn btn-accent fab" type="button" data-modal-open="problem-modal"><i class="bi bi-exclamation-triangle-fill"></i> {% trans 'Report a problem' %}</button>
+    {% include "partials/_problem_modal.html" %}
+  {% endif %}
+</div>
+{% else %}
+</main>
+{% endif %}
+<div class="lightbox" id="lightbox" role="dialog" aria-label="{% trans 'Photo' %}"><img src="" alt=""></div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Payment settings' %}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'payments' %}"><i class="bi bi-arrow-left"></i> {% trans 'Payments' %}</a></p>
+<div class="page-head"><div><h1>{% trans 'Payment settings' %}</h1><p>{% trans 'Let tenants pay rent online straight into your own merchant account.' %}</p></div></div>
+<div class="split"><form method="post" class="stack" novalidate>{% csrf_token %}{% include "partials/_form_errors.html" %}
+  <div class="card"><h3>{% trans 'eSewa merchant' %}</h3>
+    <p class="muted small">{% trans 'From your eSewa merchant portal. Tenants pay with the eSewa app; money settles to your merchant account.' %}</p>
+    <div class="form-grid">{% include "partials/_field.html" with f=form.esewa_merchant_code %}{% include "partials/_field.html" with f=form.esewa_secret %}</div>
+    {% if esewa_own %}<div class="alert alert-ok"><i class="bi bi-check-circle"></i> {% trans 'Your eSewa keys are saved (encrypted).' %}</div>{% include "partials/_field.html" with f=form.clear_esewa %}{% endif %}</div>
+  <div class="card"><h3>{% trans 'Khalti merchant' %}</h3>
+    <p class="muted small">{% trans 'Use the' %} <b>{% trans 'live secret key' %}</b> {% trans 'from your Khalti merchant dashboard (the sandbox key in test mode).' %}</p>
+    {% include "partials/_field.html" with f=form.khalti_secret %}
+    {% if khalti_own %}<div class="alert alert-ok"><i class="bi bi-check-circle"></i> {% trans 'Your Khalti key is saved (encrypted).' %}</div>{% include "partials/_field.html" with f=form.clear_khalti %}{% endif %}</div>
+  <div class="card"><h3>{% trans 'Manual payment details' %}</h3>
+    <p class="muted small">{% trans 'Shown to tenants as an alternative (they then tap “I have paid” and you confirm).' %}</p>
+    <div class="form-grid">{% include "partials/_field.html" with f=form.esewa_id %}{% include "partials/_field.html" with f=form.khalti_id %}</div>{% include "partials/_field.html" with f=form.bank_details %}</div>
+  <div><button class="btn btn-lg" type="submit"><i class="bi bi-check2-circle"></i> {% trans 'Save settings' %}</button></div></form>
+<div class="stack">
+  <div class="card"><h3>{% trans 'Status' %}</h3>
+    <div class="stack">
+      <div class="row between"><span>eSewa</span>{% if esewa_own %}<span class="badge b-paid">{% trans 'Your account' %}</span>{% elif gateways_keys.esewa %}<span class="badge b-info">{% trans 'Platform' %} {{ mode }}</span>{% else %}<span class="badge">{% trans 'Off' %}</span>{% endif %}</div>
+      <div class="row between"><span>{% trans 'Test gateway' %}</span>{% if simulator %}<span class="badge b-info">{% trans 'On (development)' %}</span>{% else %}<span class="badge">{% trans 'Off' %}</span>{% endif %}</div>
+      <div class="row between"><span>Khalti</span>{% if khalti_own %}<span class="badge b-paid">{% trans 'Your account' %}</span>{% elif gateways_keys.khalti %}<span class="badge b-info">{% trans 'Platform' %} {{ mode }}</span>{% else %}<span class="badge">{% trans 'Off' %}</span>{% endif %}</div></div>
+    <p class="small muted mt">{% trans 'Mode:' %} <b>{{ mode }}</b>{% if mode == 'sandbox' %} {% trans '(test payments only, no real money)' %}{% endif %}</p></div>
+  {% if mode == 'sandbox' %}<div class="card"><h3>{% trans 'Sandbox test login' %}</h3><p class="small muted">{% trans 'eSewa test wallet: ID' %} <b>9806800001</b> {% trans '(up to 9806800005), password' %} <b>{% trans 'Nepal@123' %}</b>{% trans ', MPIN' %} <b>1122</b>{% trans ', OTP' %} <b>123456</b>.</p></div>{% endif %}
+  <div class="card"><h3>{% trans 'How it stays safe' %}</h3><ul class="small muted" style="padding-left:1.1rem;line-height:1.7"><li>{% trans 'Keys are encrypted in the database and never shown again.' %}</li><li>{% trans 'Every payment is verified with eSewa/Khalti before a bill is marked paid.' %}</li><li>{% trans 'Receipts are generated automatically.' %}</li></ul></div>
+</div></div>
+{% endblock %}

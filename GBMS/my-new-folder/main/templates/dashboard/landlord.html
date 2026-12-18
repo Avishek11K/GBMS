@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Dashboard' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Dashboard' %}</h1><p>{% trans "Here's what's happening with your properties." %}</p></div>
+  <div class="row"><a class="btn btn-secondary" href="{% url 'tenant_add' %}"><i class="bi bi-person-plus"></i> {% trans 'Add tenant' %}</a><a class="btn" href="{% url 'room_create' %}"><i class="bi bi-plus-lg"></i> {% trans 'Add room' %}</a></div></div>
+
+{% if no_rooms %}
+<div class="card mb" style="text-align:center;padding:2.5rem 1rem"><div class="ico ico-teal" style="margin:0 auto 1rem;width:56px;height:56px;font-size:1.5rem"><i class="bi bi-house-add"></i></div><h2>{% trans 'List your first room' %}</h2><p class="muted">{% trans 'Add photos, price and a map pin. Room seekers nearby will find it right away.' %}</p><a class="btn btn-lg" href="{% url 'room_create' %}">{% trans 'Add your first room' %}</a></div>
+{% endif %}
+
+<div class="grid g4 mb">
+  <div class="card kpi"><span class="kpi-label"><i class="bi bi-houses"></i> {% trans 'Rooms' %}</span><span class="kpi-value">{{ total_rooms }}</span><span class="kpi-sub">{{ by_status.available }} {% trans 'available now' %}</span></div>
+  <div class="card kpi"><span class="kpi-label"><i class="bi bi-people"></i> {% trans 'Occupancy' %}</span><span class="kpi-value">{{ occupancy }}%</span><span class="kpi-sub">{{ occupied }} {% trans 'active tenant' %}{{ occupied|pluralize }}</span></div>
+  <div class="card kpi"><span class="kpi-label"><i class="bi bi-cash-coin"></i> {% trans 'Rent this month' %}</span><span class="kpi-value">{{ collected|money }}</span>
+    <div class="progress mt-sm"><span style="width:{{ collect_pct }}%"></span></div><span class="kpi-sub">{% blocktrans with e=expected|money %}of {{ e }} expected{% endblocktrans %}</span></div>
+  <div class="card kpi"><span class="kpi-label"><i class="bi bi-tools"></i> {% trans 'Open complaints' %}</span><span class="kpi-value">{{ open_complaints }}</span><span class="kpi-sub">{% if open_complaints %}<a href="{% url 'complaints' %}">{% trans 'Review them' %}</a>{% else %}{% trans 'All good' %}{% endif %}</span></div>
+</div>
+
+<div class="split">
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><h3>{% trans 'To do' %}</h3>{% if todo_more %}<span class="muted small">+{{ todo_more }} {% trans 'more' %}</span>{% endif %}</div>
+      <div class="list">
+      {% for i in todo %}<a class="item" href="{{ i.href }}"><span class="ico ico-{{ i.tone }}"><i class="bi {{ i.icon }}"></i></span><div class="grow"><div class="t">{{ i.title }}{% if i.badge == 'urgent' %} <span class="badge b-urgent">{% trans 'Urgent' %}</span>{% elif i.badge == 'overdue' %} <span class="badge b-overdue">{% trans 'Overdue' %}</span>{% endif %}</div><div class="s">{{ i.sub }}</div></div><i class="bi bi-chevron-right go"></i></a>
+      {% empty %}<div class="empty" style="padding:1.5rem"><i class="bi bi-check2-circle"></i><h3>{% trans "You're all caught up" %}</h3><span>{% trans 'Nothing needs your attention right now.' %}</span></div>{% endfor %}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{% trans 'Room status' %}</h3><a class="small" href="{% url 'my_rooms' %}">{% trans 'Manage rooms' %}</a></div>
+      {% if total_rooms %}<div class="stackbar mb">{% for label, key, n, pct in status_bar %}{% if n %}<span style="width:{{ pct }}%;background:{% if key == 'available' %}var(--ok){% elif key == 'discuss' %}#f79009{% elif key == 'booked' %}var(--info){% else %}#98a2b3{% endif %}"></span>{% endif %}{% endfor %}</div>{% endif %}
+      <div class="row" style="gap:1.5rem">{% for label, key, n, pct in status_bar %}<span class="row small" style="gap:.4rem"><span class="badge b-{{ key }}">{{ label }}</span><b>{{ n }}</b></span>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card mini-rooms">
+      <div class="card-head"><h3>{% trans 'Your rooms' %}</h3><a class="small" href="{% url 'my_rooms' %}">{% trans 'View all' %}</a></div>
+      <div class="list">{% for r in recent_rooms %}<a class="item" href="{{ r.get_absolute_url }}">{% if r.cover %}<img class="thumb-sm" src="{{ r.cover.image.url }}" alt="">{% else %}<span class="thumb-sm"><i class="bi bi-house-door"></i></span>{% endif %}
+        <div class="grow"><div class="t truncate">{{ r.title }}</div><div class="s">{{ r.price|money }}{% trans '/mo' %}</div></div><span class="badge b-{{ r.status }}">{{ r.get_status_display }}</span></a>
+      {% empty %}<div class="empty small" style="padding:1rem">{% trans 'No rooms yet.' %}</div>{% endfor %}</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{% trans 'Recent chats' %}</h3><a class="small" href="{% url 'inbox' %}">{% trans 'Inbox' %}</a></div>
+      <div class="list">{% for c in conversations %}<a class="item" href="{% url 'chat_thread' c.pk %}">{% include "partials/_avatar.html" with u=c.renter cls="avatar-sm" %}<div class="grow"><div class="t">{{ c.renter|name }}</div><div class="s truncate">{{ c.room.title }}</div></div></a>
+      {% empty %}<div class="empty small" style="padding:1rem">{% trans 'No conversations yet.' %}</div>{% endfor %}</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

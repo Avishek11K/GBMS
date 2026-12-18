@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags static %}
+{% block title %}{% trans 'My room' %}{% endblock %}
+{% block head %}{% if map_rooms %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ room.title }}</h1><p><i class="bi bi-geo-alt"></i> {{ room.address }}</p></div><a class="btn btn-ghost" href="{{ room.get_absolute_url }}">{% trans 'Public listing' %}</a></div>
+<div class="split"><div class="stack">
+  <div class="card"><h3>{% trans 'Tenancy details' %}</h3><dl class="kv"><dt>{% trans 'Living here since' %}</dt><dd>{{ t.start_date|date:"d M Y" }}</dd><dt>{% trans 'Rent due day' %}</dt><dd>{{ t.due_day }} {% trans 'of every month' %}</dd><dt>{% trans 'Security deposit' %}</dt><dd>{{ t.security_deposit|money }}</dd><dt>{% trans 'Room code' %}</dt><dd>{{ room.code }}</dd></dl></div>
+  <div class="card"><h3>{% trans 'What I pay each month' %}</h3>
+    <dl class="kv"><dt>{% trans 'Room rent' %}</dt><dd>{{ t.monthly_rent|money }}</dd>{% if t.internet_fee %}<dt>{% trans 'Internet' %}</dt><dd>{{ t.internet_fee|money }}</dd>{% endif %}{% if t.water_fee %}<dt>{% trans 'Water' %}</dt><dd>{{ t.water_fee|money }}</dd>{% endif %}
+      <dt>{% trans 'Electricity' %}</dt><dd>{% if t.electricity_mode == 'metered' %}{{ t.electricity_rate }} {% trans 'per unit' %}{% elif t.electricity_mode == 'fixed' %}{{ t.electricity_fixed|money }}{% else %}{% trans 'Included in rent' %}{% endif %}</dd>
+      {% for c in charges %}<dt>{{ c.name }}</dt><dd>{{ c.amount|money }}</dd>{% endfor %}<dt class="bold">{% trans 'Fixed total' %}</dt><dd>{{ t.fixed_monthly_total|money }}</dd></dl></div>
+  {% if map_rooms %}<div class="card"><h3>{% trans 'Location' %}</h3><div id="map" class="map map-sm" data-mode="detail"></div>{{ map_rooms|json_script:"map-data" }}</div>{% endif %}
+</div><div class="stack">
+  <div class="card"><h3>{% trans 'Landlord' %}</h3><div class="row">{% include "partials/_avatar.html" with u=landlord cls="" %}<div><div class="bold">{{ landlord|name }}</div><div class="small muted">{{ landlord|phone }}</div></div></div>
+    <div class="row mt">{% if conversation %}<a class="btn grow" href="{% url 'chat_thread' conversation.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% else %}<a class="btn grow" href="{% url 'chat_start' room.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% endif %}{% if landlord|phone %}<a class="btn btn-ghost grow" href="tel:{{ landlord|phone }}"><i class="bi bi-telephone"></i> {% trans 'Call' %}</a>{% endif %}</div></div>
+  <div class="card"><h3>{% trans 'Quick links' %}</h3><div class="stack"><a class="btn btn-soft btn-block" href="{% url 'bills' %}"><i class="bi bi-receipt"></i> {% trans 'My bills' %}</a><a class="btn btn-soft btn-block" href="{% url 'complaints' %}"><i class="bi bi-tools"></i> {% trans 'My complaints' %}</a></div></div>
+</div></div>
+{% endblock %}
+{% block scripts %}{% if map_rooms %}{% include "partials/_map_scripts.html" %}{% endif %}{% endblock %}

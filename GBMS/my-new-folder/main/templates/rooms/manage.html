@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'My rooms' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'My rooms' %}</h1><p>{% trans 'Add, edit and update the status of your listings.' %}</p></div><a class="btn btn-accent" href="{% url 'room_create' %}"><i class="bi bi-plus-lg"></i> {% trans 'Add room' %}</a></div>
+<div class="tabs">
+  <a class="tab {% if not active_status %}active{% endif %}" href="{% url 'my_rooms' %}">{% trans 'All' %}</a>
+  {% for key, label in status_choices %}<a class="tab {% if active_status == key %}active{% endif %}" href="?status={{ key }}">{{ label }} <small>{% if key == 'available' %}{{ counts.available }}{% elif key == 'discuss' %}{{ counts.discuss }}{% elif key == 'booked' %}{{ counts.booked }}{% else %}{{ counts.fixed }}{% endif %}</small></a>{% endfor %}
+</div>
+{% if rooms %}
+<div class="stack">
+{% for r in rooms %}
+  <div class="card"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">
+    <a href="{{ r.get_absolute_url }}" style="flex:none">{% if r.cover %}<img src="{{ r.cover.image.url }}" alt="" style="width:120px;height:90px;object-fit:cover;border-radius:12px">{% else %}<div style="width:120px;height:90px;border-radius:12px;background:var(--brand-50);display:grid;place-items:center;color:var(--brand);font-size:2rem"><i class="bi bi-house-door"></i></div>{% endif %}</a>
+    <div class="grow">
+      <div class="row between"><h3 style="margin:0"><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></h3><span class="badge b-{{ r.status }}">{{ r.get_status_display }}</span></div>
+      <div class="muted small"><i class="bi bi-geo-alt"></i> {{ r.address }} {% trans '· Code' %} <b>{{ r.code }}</b></div>
+      <div class="bold" style="color:var(--brand)">{{ r.price|money }} {% trans '/ month' %} <span class="badge b-{{ r.price_category }}">{{ r.price_category_label }}</span></div>
+      <div class="row mt">
+        <form class="row" method="post" action="{% url 'room_status' r.pk %}" data-multi>{% csrf_token %}
+          <select class="input" name="status" aria-label="{% trans 'Status' %}" style="width:auto;padding:.4rem .6rem">{% for key, label in status_choices %}<option value="{{ key }}" {% if r.status == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          <button class="btn btn-soft btn-sm" type="submit">{% trans 'Update' %}</button></form>
+        <a class="btn btn-ghost btn-sm" href="{% url 'room_edit' r.pk %}"><i class="bi bi-pencil"></i> {% trans 'Edit' %}</a>
+        <a class="btn btn-danger-soft btn-sm" href="{% url 'room_delete' r.pk %}"><i class="bi bi-trash"></i></a>
+      </div></div></div></div>
+{% endfor %}
+</div>
+{% else %}<div class="card empty"><i class="bi bi-house-add"></i><h3>{% trans 'No rooms here' %}</h3><p>{% trans 'Add a room with photos, price and a map pin.' %}</p><a class="btn" href="{% url 'room_create' %}">{% trans 'Add room' %}</a></div>{% endif %}
+{% endblock %}

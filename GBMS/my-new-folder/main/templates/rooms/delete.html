@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Delete room' %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:520px;margin:2rem auto;text-align:center">
+  <h1><i class="bi bi-trash3" style="color:var(--bad)"></i></h1><h2>{% trans 'Delete “' %}{{ room.title }}”?</h2>
+  {% if has_tenant %}<div class="alert alert-bad">{% trans 'This room has an active tenant. End the tenancy first.' %}</div>
+  {% else %}<p class="muted">{% trans 'This permanently removes the room, its photos, applications and chats. This cannot be undone.' %}</p>{% endif %}
+  <div class="row" style="justify-content:center">
+    {% if not has_tenant %}<form method="post">{% csrf_token %}<button class="btn btn-danger" type="submit">{% trans 'Yes, delete' %}</button></form>{% endif %}
+    <a class="btn btn-ghost" href="{{ room.get_absolute_url }}">{% trans 'Cancel' %}</a></div></div>
+{% endblock %}
