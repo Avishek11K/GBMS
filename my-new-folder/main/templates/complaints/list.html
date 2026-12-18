@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Complaints' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Complaints' %}</h1><p>{% if is_landlord_view %}{% trans 'Problems reported by your tenants.' %}{% else %}{% trans 'Problems you reported to your landlord.' %}{% endif %}</p></div>
+  {% if not is_landlord_view and has_tenancy %}<button class="btn btn-accent" type="button" data-modal-open="problem-modal"><i class="bi bi-plus-lg"></i> {% trans 'Report a problem' %}</button>{% endif %}</div>
+<div class="tabs"><a class="tab {% if not status %}active{% endif %}" href="{% url 'complaints' %}">{% trans 'All' %}</a><a class="tab {% if status == 'open' %}active{% endif %}" href="?status=open">{% trans 'Open' %}</a><a class="tab {% if status == 'in_progress' %}active{% endif %}" href="?status=in_progress">{% trans 'In progress' %}</a><a class="tab {% if status == 'resolved' %}active{% endif %}" href="?status=resolved">{% trans 'Resolved' %}</a></div>
+{% for c in complaints %}<a class="card mb" href="{% url 'complaint_detail' c.pk %}" style="display:block;color:inherit;text-decoration:none"><div class="row" style="flex-wrap:nowrap"><span class="ico ico-orange" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex:none"><i class="bi {{ c.icon }}"></i></span>
+  <div class="grow"><div class="bold">{{ c.title }} {% if c.urgent %}<span class="badge b-urgent">{% trans 'Urgent' %}</span>{% endif %}</div><div class="small muted">{% if is_landlord_view %}{{ c.tenancy.tenant|name }} · {% endif %}{{ c.tenancy.room.title }} · {{ c.created_at|timesince }} {% trans 'ago' %}</div><div class="small">{{ c.description|truncatechars:90 }}</div></div><span class="badge b-{{ c.status }}">{{ c.get_status_display }}</span></div></a>
+{% empty %}<div class="card empty"><i class="bi bi-emoji-smile"></i><h3>{% trans 'No complaints' %}</h3><p>{% trans 'Everything is running smoothly.' %}</p></div>{% endfor %}
+{% endblock %}

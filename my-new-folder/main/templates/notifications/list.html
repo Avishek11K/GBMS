@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Notifications' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Notifications' %}</h1><p>{% trans 'Bills, complaints, applications and updates.' %}</p></div>
+  <form method="post" action="{% url 'notifications_read_all' %}">{% csrf_token %}<button class="btn btn-soft" type="submit"><i class="bi bi-check2-all"></i> {% trans 'Mark all read' %}</button></form></div>
+{% if page.object_list %}<div class="card" style="padding:0;overflow:hidden">{% for n in page.object_list %}
+<a class="notif {% if not n.is_read %}unread{% endif %}" href="{% url 'notification_go' n.pk %}"><span class="ico"><i class="bi {{ n.icon }}"></i></span><div class="grow"><div class="bold">{{ n.title }}</div><div class="small muted">{{ n.body }}</div><div class="tiny muted">{{ n.created_at|timesince }} {% trans 'ago' %}</div></div>{% if not n.is_read %}<span class="badge b-booked">{% trans 'New' %}</span>{% endif %}</a>{% endfor %}</div>
+{% include "partials/_pager.html" %}
+{% else %}<div class="card empty"><i class="bi bi-bell-slash"></i><h3>{% trans "You're all caught up" %}</h3></div>{% endif %}
+{% endblock %}

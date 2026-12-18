@@ -1,0 +1,23 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% block title %}{% trans 'Log in' %}{% endblock %}
+{% block body %}
+<div class="auth-wrap">
+  {% include "auth/_art.html" %}
+  <div class="auth-form"><div class="auth-tools">{% include "partials/_lang_switch.html" %}{% include "partials/_theme_toggle.html" %}</div><div class="auth-card">
+    <a class="brand hide-lg" href="{% url 'landing' %}" style="padding-left:0"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>GBMS</span></a>
+    <h1 class="mt">{% trans 'Welcome back' %}</h1><p class="muted">{% trans 'Log in to continue to your dashboard.' %}</p>
+    {% if locked %}<div class="alert alert-bad"><i class="bi bi-shield-exclamation"></i> {% blocktrans with m=lock_minutes %}Too many failed attempts. Please wait {{ m }} minutes and try again, or{% endblocktrans %} <a href="{% url 'password_reset' %}">{% trans 'reset your password' %}</a>.</div>{% endif %}
+    {% include "partials/_form_errors.html" %}
+    <form method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+      {% include "partials/_field.html" with f=form.identifier %}
+      <div class="field"><label for="id_password">{% trans 'Password' %}</label>
+        <div class="pw">{{ form.password }}<button type="button" data-toggle-password="id_password" aria-label="{% trans 'Show password' %}"><i class="bi bi-eye"></i></button></div>{{ form.password.errors }}</div>
+      <div class="row between mb"><span></span><a class="small" href="{% url 'password_reset' %}">{% trans 'Forgot password?' %}</a></div>
+      <button class="btn btn-block btn-lg" type="submit">{% trans 'Log in' %} <i class="bi bi-arrow-right"></i></button>
+    </form>
+    <p class="center muted mt2">{% trans 'New to GBMS?' %} <a href="{% url 'register' %}"><b>{% trans 'Create an account' %}</b></a></p>
+  </div></div>
+</div>
+{% endblock %}

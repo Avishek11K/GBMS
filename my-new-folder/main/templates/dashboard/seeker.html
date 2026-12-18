@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Dashboard' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Hello,' %} {{ user.first_name|default:user.username }}</h1><p>{% trans 'Find a room near where you work or study.' %}</p></div></div>
+
+{% if is_tenant_role %}
+<div class="card hero-due mb"><div><h2>{% trans 'Already renting? Link your room' %}</h2><div class="small muted mt-sm">{% trans "Enter your landlord's room code to get bills, reminders, complaints and chat." %}</div>{% for r in join_pending %}<div class="small mt-sm">{% trans 'Waiting for approval:' %} <b>{{ r.room.title }}</b></div>{% endfor %}</div><a class="btn btn-white" href="{% url 'join_room' %}">{% trans 'Link my room' %}</a></div>
+{% endif %}
+
+<div class="card mb">
+  <form method="get" action="{% url 'room_list' %}" class="search-hero" style="box-shadow:none;max-width:none;margin:0"><i class="bi bi-search"></i><input type="search" name="q" placeholder="{% trans 'Search by area, city or room name' %}" aria-label="{% trans 'Search rooms' %}"><button class="btn" type="submit">{% trans 'Search' %}</button></form>
+  <div class="areas mt"><span class="muted small" style="align-self:center">{% trans 'Popular:' %}</span>{% for a in areas %}<a class="chip" href="{{ a.href }}"><i class="bi bi-geo-alt"></i> {{ a.name }}</a>{% endfor %}</div>
+</div>
+
+<div class="grid g3 mb">
+  <a class="card kpi" href="{% url 'my_applications' %}" style="color:inherit;text-decoration:none"><span class="kpi-label">{% trans 'Pending applications' %}</span><span class="kpi-value">{{ app_counts.pending }}</span><span class="kpi-sub">{{ app_counts.accepted }} {% trans 'accepted' %}</span></a>
+  <a class="card kpi" href="{% url 'saved_rooms' %}" style="color:inherit;text-decoration:none"><span class="kpi-label">{% trans 'Saved rooms' %}</span><span class="kpi-value">{{ saved_count }}</span><span class="kpi-sub">{% trans 'Tap the heart on any room' %}</span></a>
+  <a class="card kpi" href="{% url 'room_list' %}?view=map" style="color:inherit;text-decoration:none"><span class="kpi-label">{% trans 'Explore on the map' %}</span><span class="kpi-value"><i class="bi bi-map"></i></span><span class="kpi-sub">{% trans 'See rooms around you' %}</span></a>
+</div>
+
+<div class="split">
+  <div><div class="card-head"><h3>{% trans 'Fresh listings' %}</h3><a class="small" href="{% url 'room_list' %}">{% trans 'Browse all' %}</a></div>
+    <div class="rooms" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">{% for r in latest %}{% include "partials/_room_card.html" %}{% empty %}<div class="card empty" style="grid-column:1/-1">{% trans 'No rooms listed yet.' %}</div>{% endfor %}</div></div>
+  <div class="stack">
+    <div class="card"><div class="card-head"><h3>{% trans 'My applications' %}</h3><a class="small" href="{% url 'my_applications' %}">{% trans 'All' %}</a></div>
+      <div class="list">{% for a in applications %}<a class="item" href="{{ a.room.get_absolute_url }}"><div class="grow"><div class="t truncate">{{ a.room.title }}</div><div class="s">{{ a.created_at|timesince }} {% trans 'ago' %}</div></div><span class="badge b-{{ a.status }}">{{ a.get_status_display }}</span></a>
+      {% empty %}<div class="empty small" style="padding:1rem">{% trans "You haven't applied anywhere yet." %}</div>{% endfor %}</div></div>
+    <div class="card"><div class="card-head"><h3>{% trans 'Chats' %}</h3><a class="small" href="{% url 'inbox' %}">{% trans 'Inbox' %}</a></div>
+      <div class="list">{% for c in conversations %}<a class="item" href="{% url 'chat_thread' c.pk %}">{% include "partials/_avatar.html" with u=c.landlord cls="avatar-sm" %}<div class="grow"><div class="t">{{ c.landlord|name }}</div><div class="s truncate">{{ c.room.title }}</div></div></a>
+      {% empty %}<div class="empty small" style="padding:1rem">{% trans 'Message a landlord from any room.' %}</div>{% endfor %}</div></div>
+  </div>
+</div>
+{% endblock %}

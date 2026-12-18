@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% if adding %}{% trans 'Add tenant' %}{% else %}{% trans 'Edit pricing' %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if adding %}{% trans 'Add a tenant' %}{% else %}{% trans 'Edit rent &amp; charges' %}{% endif %}</h1><p>{% if adding %}{% trans 'The tenant must already have a GBMS account. The room will be marked Fixed.' %}{% else %}{{ t.tenant|name }} · {{ t.room.title }}{% endif %}</p></div></div>
+<form method="post" novalidate><div class="stack">{% csrf_token %}{% include "partials/_form_errors.html" %}
+  {% if adding %}<div class="card"><h3>{% trans 'Who &amp; where' %}</h3><div class="form-grid">{% include "partials/_field.html" with f=form.room %}{% include "partials/_field.html" with f=form.tenant_email %}</div></div>{% endif %}
+  <div class="card"><h3>{% trans 'Rent' %}</h3><div class="form-grid">
+    {% include "partials/_field.html" with f=form.start_date %}{% include "partials/_field.html" with f=form.due_day %}
+    {% include "partials/_field.html" with f=form.monthly_rent %}{% include "partials/_field.html" with f=form.security_deposit %}</div></div>
+  <div class="card"><h3>{% trans 'Electricity' %}</h3><div class="form-grid">
+    {% include "partials/_field.html" with f=form.electricity_mode %}{% include "partials/_field.html" with f=form.electricity_rate %}
+    {% include "partials/_field.html" with f=form.electricity_fixed %}{% include "partials/_field.html" with f=form.last_meter_reading %}</div>
+    <p class="help">{% trans 'Metered: you enter the meter reading each month and GBMS calculates units × rate. Fixed: the same amount is added every month.' %}</p></div>
+  <div class="card"><h3>{% trans 'Internet &amp; water' %}</h3><div class="form-grid">{% include "partials/_field.html" with f=form.internet_fee %}{% include "partials/_field.html" with f=form.water_fee %}</div>
+    <p class="help">{% trans "Shared internet? Enter this tenant's share. You can add more charges (garbage, parking...) after saving." %}</p>{% include "partials/_field.html" with f=form.notes %}</div>
+  <div class="row"><button class="btn btn-lg" type="submit">{% if adding %}{% trans 'Add tenant' %}{% else %}{% trans 'Save changes' %}{% endif %}</button><a class="btn btn-ghost btn-lg" href="{% if adding %}{% url 'tenants_list' %}{% else %}{% url 'tenant_detail' t.pk %}{% endif %}">{% trans 'Cancel' %}</a></div>
+</div></form>
+{% endblock %}

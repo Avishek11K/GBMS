@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if page.has_other_pages %}
+<nav class="pager" aria-label="{% trans 'Pages' %}">
+  {% if page.has_previous %}<a class="btn btn-ghost btn-sm" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.previous_page_number }}"><i class="bi bi-chevron-left"></i> {% trans 'Prev' %}</a>{% endif %}
+  <span class="chip">{% blocktrans with n=page.number t=page.paginator.num_pages %}Page {{ n }} of {{ t }}{% endblocktrans %}</span>
+  {% if page.has_next %}<a class="btn btn-ghost btn-sm" href="?{% if qs %}{{ qs }}&{% endif %}page={{ page.next_page_number }}">{% trans 'Next' %} <i class="bi bi-chevron-right"></i></a>{% endif %}
+</nav>
+{% endif %}

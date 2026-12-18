@@ -1,0 +1,15 @@
+{% load i18n %}
+{% load gbms_tags %}
+<article class="room{% if r.status == 'fixed' %} locked{% endif %}">
+  <div class="ph">
+    {% if r.cover %}<img src="{{ r.cover.image.url }}" alt="" loading="lazy">{% else %}<i class="bi bi-house-door"></i>{% endif %}
+    <span class="badge b-{{ r.status }}">{{ r.get_status_display }}</span>
+    {% if user.is_authenticated and not is_landlord %}<button class="fav {% if r.pk in favs %}on{% endif %}" type="button" data-fav="{% url 'favorite_toggle' r.pk %}" aria-label="{% trans 'Save room' %}"><i class="bi {% if r.pk in favs %}bi-heart-fill{% else %}bi-heart{% endif %}"></i></button>{% endif %}
+  </div>
+  <div class="body">
+    <div class="price">{{ r.price|money }} <small>{% trans '/ month' %}</small></div>
+    <h3><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></h3>
+    <div class="meta"><span class="truncate"><i class="bi bi-geo-alt"></i> {{ r.address }}</span>{% if r.distance_km is not None %}<span class="dist">{{ r.distance_km|floatformat:1 }} {% trans 'km away' %}</span>{% endif %}</div>
+    <div class="meta"><span>{{ r.get_room_type_display }}</span><span>·</span><span>{{ r.bedrooms }} {% trans 'bed' %}</span><span>·</span><span>{{ r.bathrooms }} {% trans 'bath' %}</span><span class="badge b-{{ r.price_category }}" style="margin-left:auto">{{ r.price_category_label }}</span></div>
+  </div>
+</article>

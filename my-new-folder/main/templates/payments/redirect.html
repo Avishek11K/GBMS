@@ -1,0 +1,14 @@
+{% extends "base_bare.html" %}{% load i18n %}
+{% load static gbms_tags %}
+{% block title %}{% blocktrans %}Redirecting to {{ gateway }}{% endblocktrans %}{% endblock %}
+{% block body %}
+<div class="auth-form" style="min-height:100vh"><div class="auth-card card center">
+  <h1><i class="bi bi-shield-lock" style="color:var(--brand)"></i></h1>
+  <h2>{% blocktrans %}Taking you to {{ gateway }}{% endblocktrans %}…</h2>
+  <p class="muted">{% trans 'You are paying' %} <b>{{ op.amount|money }}</b> {% trans "for rent. Please don't close this page." %}</p>
+  <form id="gw-form" method="post" action="{{ action }}">{% for k, v in fields.items %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+    <button class="btn btn-lg btn-block" type="submit" data-keep>{% blocktrans %}Continue to {{ gateway }}{% endblocktrans %} <i class="bi bi-arrow-right"></i></button></form>
+  <p class="small muted mt">{% blocktrans %}Payments are processed by {{ gateway }}. GBMS never sees your wallet PIN or password.{% endblocktrans %}</p>
+</div></div>
+<script src="{% static 'js/autosubmit.js' %}"></script>
+{% endblock %}

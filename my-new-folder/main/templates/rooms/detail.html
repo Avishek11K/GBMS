@@ -1,0 +1,91 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags static %}
+{% block title %}{{ room.title }}{% endblock %}
+{% block head %}{% if map_rooms %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'room_list' %}"><i class="bi bi-arrow-left"></i> {% trans 'Back to rooms' %}</a></p>
+<div class="gallery {% if images|length < 2 %}single{% elif images|length == 2 %}two{% endif %}">
+  {% if images %}{% for img in images|slice:":3" %}<img {% if forloop.first %}class="g-main"{% endif %} src="{{ img.image.url }}" data-zoom="{{ img.image.url }}" alt="Photo {{ forloop.counter }} of {{ room.title }}">{% endfor %}
+  {% else %}<div class="g-empty"><i class="bi bi-image"></i></div>{% endif %}
+</div>
+{% if images|length > 3 %}<div class="row mt">{% for img in images|slice:"3:" %}<img src="{{ img.image.url }}" data-zoom="{{ img.image.url }}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:10px;cursor:zoom-in">{% endfor %}</div>{% endif %}
+
+<div class="split mt2">
+  <div class="stack">
+    <div class="card">
+      <div class="row"><span class="badge b-{{ room.status }}">{{ room.get_status_display }}</span><span class="badge b-{{ room.price_category }}">{{ room.price_category_label }}</span><span class="chip">{{ room.get_room_type_display }}</span>{% if is_owner %}<span class="chip"><i class="bi bi-eye"></i> {{ room.views }} {% trans 'views' %}</span>{% endif %}</div>
+      <h1 class="mt">{{ room.title }}</h1>
+      <p class="muted"><i class="bi bi-geo-alt"></i> {{ room.address }}{% if room.city %}, {{ room.city }}{% endif %}</p>
+      <div class="divider"></div>
+      <h3>{% trans 'About this place' %}</h3><p style="white-space:pre-line">{{ room.description }}</p>
+      <div class="grid g3 mt">
+        <div><div class="muted small">{% trans 'Bedrooms' %}</div><b>{{ room.bedrooms }}</b></div><div><div class="muted small">{% trans 'Bathrooms' %}</div><b>{{ room.bathrooms }}</b></div>
+        <div><div class="muted small">{% trans 'Floor' %}</div><b>{{ room.floor|default:"-" }}</b></div>
+        <div><div class="muted small">{% trans 'Suitable for' %}</div><b>{{ room.get_preferred_tenant_display }}</b></div>
+        <div><div class="muted small">{% trans 'Deposit' %}</div><b>{{ room.deposit|money }}</b></div>
+        <div><div class="muted small">{% trans 'Available from' %}</div><b>{{ room.available_from|date:"d M Y"|default:"Now" }}</b></div>
+      </div>
+      {% if room.amenities %}<div class="row mt">{% for label, icon in room.amenities %}<span class="chip"><i class="bi {{ icon }}"></i> {{ label }}</span>{% endfor %}</div>{% endif %}
+    </div>
+    {% if map_rooms %}<div class="card"><h3>{% trans 'Location' %}</h3><div id="map" class="map" data-mode="detail"></div>{{ map_rooms|json_script:"map-data" }}
+      <a class="small" target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/directions?to={{ room.latitude }}%2C{{ room.longitude }}"><i class="bi bi-signpost-split"></i> {% trans 'Get directions' %}</a></div>{% endif %}
+
+    {% if is_owner %}
+    <div class="card"><div class="card-head"><h3>{% trans 'Applications (' %}{{ applications|length }})</h3><a class="small" href="{% url 'landlord_applications' %}">{% trans 'Manage' %}</a></div>
+      {% for a in applications %}<div class="item">{% include "partials/_avatar.html" with u=a.seeker cls="avatar-sm" %}<div class="grow"><div class="t">{{ a.seeker|name }}</div><div class="s">{{ a.message|default:"No message"|truncatechars:80 }}</div></div><span class="badge b-{{ a.status }}">{{ a.get_status_display }}</span>
+        <a class="btn btn-ghost btn-sm" href="{% url 'chat_start_with' room.pk a.seeker.pk %}"><i class="bi bi-chat-dots"></i></a></div>
+      {% empty %}<div class="empty small">{% trans 'No applications yet.' %}</div>{% endfor %}</div>
+    {% endif %}
+    {% if similar %}<div><h3 class="mb">{% trans 'Similar rooms' %}</h3><div class="rooms">{% for r in similar %}{% include "partials/_room_card.html" %}{% endfor %}</div></div>{% endif %}
+  </div>
+
+  <aside class="stack" style="position:sticky;top:80px">
+    <div class="card">
+      <div class="price-big">{{ room.price|money }} <small>{% trans '/ month' %}</small></div>
+      <div class="status-help mt"><b>{{ room.get_status_display }}:</b> {{ room.status_help }}</div>
+      {% if is_owner %}
+        <h3 class="mt">{% trans 'Change status' %}</h3>
+        <form method="post" action="{% url 'room_status' room.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+          <div class="status-set">{% for key, label in status_choices %}<button type="submit" name="status" value="{{ key }}" class="{% if room.status == key %}on{% endif %}" data-keep>{{ label }}</button>{% endfor %}</div></form>
+        <div class="row mt"><a class="btn btn-soft grow" href="{% url 'room_edit' room.pk %}"><i class="bi bi-pencil"></i> {% trans 'Edit' %}</a><a class="btn btn-danger-soft grow" href="{% url 'room_delete' room.pk %}"><i class="bi bi-trash"></i> {% trans 'Delete' %}</a></div>
+        <div class="divider"></div>
+        <div class="row between"><span class="muted small">{% trans 'Room code (share with existing tenant)' %}</span><button class="btn btn-ghost btn-sm" type="button" data-copy="{{ room.code }}"><b>{{ room.code }}</b> <i class="bi bi-clipboard"></i></button></div>
+        {% if tenancy %}<div class="divider"></div><div class="small muted">{% trans 'Current tenant' %}</div><a class="item" href="{% url 'tenant_detail' tenancy.pk %}">{% include "partials/_avatar.html" with u=tenancy.tenant cls="avatar-sm" %}<div class="grow t">{{ tenancy.tenant|name }}</div><i class="bi bi-chevron-right"></i></a>
+        {% elif room.status != 'fixed' %}<a class="btn btn-block mt" href="{% url 'tenant_add' %}?room={{ room.pk }}"><i class="bi bi-person-plus"></i> {% trans 'Assign a tenant' %}</a>{% endif %}
+      {% elif user.is_authenticated and is_renter %}
+        {% if is_my_room %}<div class="alert alert-ok mt"><i class="bi bi-house-check"></i> {% trans 'This is your current home.' %}</div><a class="btn btn-block" href="{% url 'tenant_room' %}">{% trans 'Go to my room' %}</a>
+        {% elif room.status == 'fixed' %}<div class="alert alert-bad mt"><i class="bi bi-lock-fill"></i> {% trans 'This room is fixed with a tenant. Applications and messages are closed.' %}</div>
+        {% else %}
+          {% if room.status == 'booked' %}<div class="alert alert-warn mt">{% trans 'Someone is booking this room. You can still message as a backup.' %}</div>{% endif %}
+          {% if application %}
+            <div class="alert alert-ok mt">{% trans 'Your application:' %} <span class="badge b-{{ application.status }}">{{ application.get_status_display }}</span></div>
+            <form method="post" action="{% url 'application_delete' application.pk %}" data-confirm="{% trans 'Delete your application for this room?' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-block btn-sm" type="submit"><i class="bi bi-trash"></i> {% trans 'Delete application' %}</button></form>
+          {% else %}
+            <button class="btn btn-accent btn-block btn-lg mt" type="button" data-modal-open="apply-modal"><i class="bi bi-send"></i> {% trans 'Apply for this room' %}</button>
+          {% endif %}
+          <a class="btn btn-block mt" href="{% url 'chat_start' room.pk %}"><i class="bi bi-chat-dots"></i> {% if conversation %}{% trans 'Open chat' %}{% else %}{% trans 'Message landlord' %}{% endif %}</a>
+        {% endif %}
+        <div class="row mt">
+          <button class="btn btn-ghost grow {% if is_fav %}on{% endif %}" type="button" data-fav="{% url 'favorite_toggle' room.pk %}"><i class="bi {% if is_fav %}bi-heart-fill{% else %}bi-heart{% endif %}"></i> {% trans 'Save' %}</button>
+          {% if room.landlord|phone and room.status != 'fixed' %}<a class="btn btn-ghost grow" href="tel:{{ room.landlord|phone }}"><i class="bi bi-telephone"></i> {% trans 'Call' %}</a>{% endif %}
+        </div>
+      {% elif not user.is_authenticated %}
+        <a class="btn btn-accent btn-block btn-lg mt" href="{% url 'login' %}?next={{ request.path }}">{% trans 'Log in to apply' %}</a>
+        <a class="btn btn-ghost btn-block mt" href="{% url 'register' %}">{% trans 'Create free account' %}</a>
+      {% endif %}
+    </div>
+    <div class="card"><h3>{% trans 'Listed by' %}</h3>
+      <div class="row">{% include "partials/_avatar.html" with u=room.landlord cls="" %}<div><div class="bold">{{ room.landlord|name }}</div><div class="small muted">{% trans 'Landlord' %}{% if user.is_authenticated and room.landlord|phone %} · {{ room.landlord|phone }}{% endif %}</div></div></div></div>
+  </aside>
+</div>
+
+{% if user.is_authenticated and is_renter and not application and room.can_receive_requests and not is_my_room %}
+<div class="modal" id="apply-modal" role="dialog" aria-modal="true" aria-labelledby="apply-title"><div class="modal-box">
+  <div class="modal-head"><h2 id="apply-title">{% blocktrans with t=room.title|truncatechars:30 %}Apply for {{ t }}{% endblocktrans %}</h2><button class="icon-btn" type="button" data-modal-close aria-label="{% trans 'Close' %}"><i class="bi bi-x-lg"></i></button></div>
+  <form method="post" action="{% url 'apply' room.pk %}">{% csrf_token %}
+    {% include "partials/_field.html" with f=apply_form.message %}{% include "partials/_field.html" with f=apply_form.move_in_date %}
+    <button class="btn btn-accent btn-block" type="submit"><i class="bi bi-send"></i> {% trans 'Send application' %}</button>
+    <p class="help center">{% trans 'A chat with the landlord opens automatically.' %}</p></form></div></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if map_rooms %}{% include "partials/_map_scripts.html" %}{% endif %}{% endblock %}

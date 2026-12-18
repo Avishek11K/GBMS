@@ -1,0 +1,10 @@
+{% load i18n %}
+{% load gbms_tags %}
+<article class="room-row{% if r.status == 'fixed' %} locked{% endif %}">
+  {% if r.cover %}<img class="thumb-sm" src="{{ r.cover.image.url }}" alt="" loading="lazy">{% else %}<span class="thumb-sm"><i class="bi bi-house-door"></i></span>{% endif %}
+  <div class="grow">
+    <div class="row between nowrap"><div class="bold">{{ r.price|money }}<span class="muted small"> {% trans '/mo' %}</span></div><span class="badge b-{{ r.status }}">{{ r.get_status_display }}</span></div>
+    <h3><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></h3>
+    <div class="small muted truncate"><i class="bi bi-geo-alt"></i> {{ r.address }}{% if r.distance_km is not None %} · <span style="color:var(--brand);font-weight:650">{{ r.distance_km|floatformat:1 }} km</span>{% endif %}</div>
+  </div>
+</article>

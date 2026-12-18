@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'My profile' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'My profile' %}</h1><p>{% trans 'Keep your details up to date so landlords and tenants can trust and reach you.' %}</p></div></div>
+<div class="split"><form method="post" enctype="multipart/form-data" novalidate class="stack" data-multi>{% csrf_token %}{% include "partials/_form_errors.html" %}
+  <div class="card"><h3>{% trans 'Photo &amp; basics' %}</h3>
+    <div class="photo-edit mb"><div id="avatar-preview">{% include "partials/_avatar.html" with u=user cls="avatar-lg" %}</div>
+      <div class="grow"><input class="file" type="file" name="photo" id="id_photo" accept="image/png,image/jpeg,image/webp" data-avatar="#avatar-preview"><div class="help">{% trans 'JPG, PNG or WEBP, up to 5 MB.' %}</div>{{ form.photo.errors }}{% if profile_obj.photo %}<div class="check-row mt">{{ form.remove_photo }}<label for="id_remove_photo">{% trans 'Remove current photo' %}</label></div>{% endif %}</div></div>
+    <div class="form-grid">{% include "partials/_field.html" with f=form.full_name %}<div class="field"><label>{% trans 'Email (login)' %}</label><input class="input" value="{{ user.email }}" disabled></div>{% include "partials/_field.html" with f=form.phone %}{% include "partials/_field.html" with f=form.occupation %}</div>
+    {% include "partials/_field.html" with f=form.address %}{% include "partials/_field.html" with f=form.bio %}</div>
+  <div class="card"><h3>{% trans 'Emergency contact' %}</h3><div class="form-grid">{% include "partials/_field.html" with f=form.emergency_name %}{% include "partials/_field.html" with f=form.emergency_phone %}</div></div>
+  <div><button class="btn btn-lg" type="submit"><i class="bi bi-check2-circle"></i> {% trans 'Save profile' %}</button></div></form>
+  <div class="stack"><div class="card center"><div class="row" style="justify-content:center">{% include "partials/_avatar.html" with u=user cls="avatar-lg" %}</div><h3 class="mt" style="display:block">{{ user|name }}</h3><span class="badge b-info">{{ profile_obj.get_role_display }}</span>
+    <div class="mt"><div class="row between small"><span>{% trans 'Profile completeness' %}</span><b>{{ profile_obj.completeness }}%</b></div><div class="progress mt"><span style="width:{{ profile_obj.completeness }}%"></span></div></div>
+    <p class="small muted mt">{% trans 'Member since' %} {{ user.date_joined|date:"M Y" }}</p></div>
+    <div class="card"><h3>{% trans 'Security' %}</h3><p class="small muted">{% trans 'Use a strong, unique password.' %}</p><a class="btn btn-soft btn-block" href="{% url 'password_change' %}">{% trans 'Change password' %}</a></div></div></div>
+{% endblock %}

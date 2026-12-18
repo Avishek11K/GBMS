@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Receipt' %} {{ p.receipt_no }}{% endblock %}
+{% block content %}
+<div class="page-head no-print"><div><h1>{% trans 'Receipt' %}</h1></div><div class="row"><button class="btn" type="button" data-print><i class="bi bi-printer"></i> {% trans 'Print / Save PDF' %}</button><a class="btn btn-ghost" href="{% url 'bill_detail' bill.pk %}">{% trans 'View bill' %}</a></div></div>
+<div class="card" style="max-width:640px;margin:0 auto;padding:1.8rem">
+  <div class="row between"><div class="brand" style="padding:0"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>GBMS<small>{% trans 'Payment receipt' %}</small></span></div><span class="badge b-paid" style="font-size:.9rem">PAID</span></div>
+  <div class="divider"></div>
+  <dl class="kv"><dt>{% trans 'Receipt no.' %}</dt><dd>{{ p.receipt_no }}</dd><dt>{% trans 'Date' %}</dt><dd>{{ p.paid_on|date:"d M Y" }}</dd><dt>{% trans 'Received from' %}</dt><dd>{{ t.tenant|name }}</dd><dt>{% trans 'Paid to' %}</dt><dd>{{ t.room.landlord|name }}</dd>
+    <dt>{% trans 'Property' %}</dt><dd>{{ t.room.title }}</dd><dt>{% trans 'For' %}</dt><dd>{% trans 'Rent bill' %} {{ bill.month|date:"F Y" }}</dd><dt>{% trans 'Method' %}</dt><dd>{{ p.get_method_display }}</dd>{% if p.reference %}<dt>{% trans 'Reference' %}</dt><dd>{{ p.reference }}</dd>{% endif %}</dl>
+  <div class="divider"></div>
+  <div class="row between"><span class="muted">{% trans 'Amount paid' %}</span><span class="bill-total">{{ p.amount|money }}</span></div>
+  <div class="row between small muted"><span>{% trans 'Bill total' %} {{ bill.total|money }}</span><span>{% if bill.status == 'paid' %}{% trans 'Bill fully paid' %}{% else %}{% trans 'Balance' %} {{ bill.balance|money }}{% endif %}</span></div>
+  <p class="tiny muted mt">{% trans 'Computer-generated receipt from GBMS.' %} {% if p.is_online %}{% trans 'Verified with' %} {{ p.get_method_display }}.{% endif %}</p>
+</div>
+{% endblock %}

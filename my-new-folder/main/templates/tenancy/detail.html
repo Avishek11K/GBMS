@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{{ t.tenant|name }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'tenants_list' %}"><i class="bi bi-arrow-left"></i> {% trans 'All tenants' %}</a></p>
+<div class="page-head"><div class="row" style="flex-wrap:nowrap">{% include "partials/_avatar.html" with u=t.tenant cls="avatar-lg" %}<div><h1>{{ t.tenant|name }}</h1><p>{{ t.room.title }} · {% if t.is_active %}<span class="badge b-paid">{% trans 'Active' %}</span>{% else %}<span class="badge">{% trans 'Ended' %} {{ t.end_date|date:"d M Y" }}</span>{% endif %}</p></div></div>
+  <div class="row">{% if conversation %}<a class="btn btn-soft" href="{% url 'chat_thread' conversation.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% else %}<a class="btn btn-soft" href="{% url 'chat_start_with' t.room.pk t.tenant.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% endif %}
+    {% if t.tenant|phone %}<a class="btn btn-ghost" href="tel:{{ t.tenant|phone }}"><i class="bi bi-telephone"></i> {{ t.tenant|phone }}</a>{% endif %}</div></div>
+<div class="split">
+  <div class="stack">
+    <div class="card"><div class="card-head"><h3>{% trans 'Bills' %}</h3>
+      {% if t.is_active %}<form class="row" method="post" action="{% url 'generate_bill' t.pk %}" data-multi>{% csrf_token %}<input class="input" type="month" name="month" value="{{ this_month }}" style="width:auto;padding:.35rem .6rem" aria-label="{% trans 'Month' %}"><button class="btn btn-soft btn-sm" type="submit">{% trans 'Generate bill' %}</button></form>{% endif %}</div>
+      {% for b in bills %}<a class="item" href="{% url 'bill_detail' b.pk %}"><div class="grow"><div class="t">{{ b.month|date:"F Y" }}</div><div class="s">{% trans 'Due' %} {{ b.due_date|date:"d M" }}{% if b.needs_reading %} {% trans '· needs meter reading' %}{% endif %}{% if b.payment_claimed %} {% trans '· tenant says paid' %}{% endif %}</div></div><div class="right"><div class="bold">{{ b.total|money }}</div><span class="badge b-{% if b.is_overdue %}overdue{% else %}{{ b.status }}{% endif %}">{% if b.is_overdue %}{% trans 'Overdue' %}{% else %}{{ b.get_status_display }}{% endif %}</span></div></a>
+      {% empty %}<div class="empty small">{% trans "No bills yet. They're created automatically on the due day, or generate one now." %}</div>{% endfor %}</div>
+    <div class="card"><div class="card-head"><h3>{% trans 'Recent complaints' %}</h3></div>
+      {% for c in complaints %}<a class="item" href="{% url 'complaint_detail' c.pk %}"><i class="bi {{ c.icon }}" style="font-size:1.3rem;color:var(--accent)"></i><div class="grow"><div class="t">{{ c.title }}</div><div class="s">{{ c.created_at|timesince }} {% trans 'ago' %}</div></div><span class="badge b-{{ c.status }}">{{ c.get_status_display }}</span></a>{% empty %}<div class="empty small">{% trans 'No complaints.' %}</div>{% endfor %}</div>
+  </div>
+  <div class="stack">
+    <div class="card"><div class="card-head"><h3>{% trans 'Monthly charges' %}</h3>{% if t.is_active %}<a class="btn btn-soft btn-sm" href="{% url 'tenant_edit' t.pk %}"><i class="bi bi-pencil"></i> {% trans 'Edit' %}</a>{% endif %}</div>
+      <dl class="kv"><dt>{% trans 'Room rent' %}</dt><dd>{{ t.monthly_rent|money }}</dd><dt>{% trans 'Internet' %}</dt><dd>{{ t.internet_fee|money }}</dd><dt>{% trans 'Water' %}</dt><dd>{{ t.water_fee|money }}</dd>
+        <dt>{% trans 'Electricity' %}</dt><dd>{% if t.electricity_mode == 'metered' %}{{ t.electricity_rate }} {% trans '/ unit' %}{% elif t.electricity_mode == 'fixed' %}{{ t.electricity_fixed|money }}{% else %}{% trans 'Included' %}{% endif %}</dd>
+        {% for c in charges %}<dt>{{ c.name }}</dt><dd>{{ c.amount|money }}{% if t.is_active %} <form style="display:inline" method="post" action="{% url 'charge_delete' t.pk c.pk %}" data-confirm="{% trans 'Remove this charge?' %}">{% csrf_token %}<button class="btn-danger-soft" style="border:0;border-radius:8px;cursor:pointer;padding:0 .35rem" type="submit" aria-label="{% trans 'Remove' %}"><i class="bi bi-x"></i></button></form>{% endif %}</dd>{% endfor %}
+        <dt class="bold">{% trans 'Fixed total' %}</dt><dd>{{ t.fixed_monthly_total|money }}</dd></dl>
+      {% if t.electricity_mode == 'metered' %}<p class="help">{% trans '+ electricity by meter (last reading' %} {{ t.last_meter_reading }}).</p>{% endif %}
+      {% if t.is_active %}<div class="divider"></div><form method="post" action="{% url 'charge_add' t.pk %}" data-multi>{% csrf_token %}<div class="label">{% trans 'Add a charge' %}</div>
+        <div class="row" style="flex-wrap:nowrap">{{ charge_form.name }}{{ charge_form.amount }}</div><button class="btn btn-soft btn-sm mt" type="submit"><i class="bi bi-plus"></i> {% trans 'Add' %}</button></form>{% endif %}</div>
+    <div class="card"><h3>{% trans 'Tenancy' %}</h3><dl class="kv"><dt>{% trans 'Since' %}</dt><dd>{{ t.start_date|date:"d M Y" }}</dd><dt>{% trans 'Due day' %}</dt><dd>{{ t.due_day }}</dd><dt>{% trans 'Deposit' %}</dt><dd>{{ t.security_deposit|money }}</dd><dt>{% trans 'Email' %}</dt><dd>{{ t.tenant.email }}</dd></dl>
+      {% if t.notes %}<p class="small muted">{{ t.notes }}</p>{% endif %}
+      {% if t.is_active %}<form method="post" action="{% url 'tenant_end' t.pk %}" data-confirm="{% trans 'End this tenancy? The room becomes Available again.' %}"><input type="hidden" name="x" value="1">{% csrf_token %}<button class="btn btn-danger-soft btn-block mt" type="submit"><i class="bi bi-door-closed"></i> {% trans 'End tenancy' %}</button></form>{% endif %}</div>
+  </div>
+</div>
+{% endblock %}

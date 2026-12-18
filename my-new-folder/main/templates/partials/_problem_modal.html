@@ -1,0 +1,23 @@
+{% load i18n %}
+<div class="modal" id="problem-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="pm-title">{% trans "What's the problem?" %}</h2><button class="icon-btn" type="button" data-modal-close aria-label="{% trans 'Close' %}"><i class="bi bi-x-lg"></i></button></div>
+    <p class="muted small">{% trans 'Tap one. Your landlord gets notified instantly and can reply right here.' %}</p>
+    <form method="post" action="{% url 'complaint_create' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="hidden" name="back" value="{{ request.path }}">
+      <input type="hidden" name="category" id="pm-category" value="other">
+      <div class="quick-grid">
+        {% for key, label, icon, preset in QUICK_PROBLEMS %}
+        <button type="button" class="quick" data-category="{{ key }}" data-preset="{{ preset }}"><i class="bi {{ icon }}"></i>{{ label }}</button>
+        {% endfor %}
+      </div>
+      <div id="pm-step2" class="hidden">
+        <div class="field"><label for="pm-description">{% trans 'Details (edit if you like)' %}</label><textarea class="input" id="pm-description" name="description" rows="3" maxlength="1000"></textarea></div>
+        <div class="field"><label class="check-row"><input type="checkbox" class="check" name="urgent"> <span>{% trans 'This is urgent' %}</span></label></div>
+        <div class="field"><label for="pm-photo">{% trans 'Photo (optional)' %}</label><input class="file" type="file" id="pm-photo" name="photo" accept="image/*"></div>
+      </div>
+      <button class="btn btn-accent btn-block btn-lg" type="submit" id="pm-send" disabled data-keep><i class="bi bi-send-fill"></i> {% trans 'Send to landlord' %}</button>
+    </form>
+  </div>
+</div>

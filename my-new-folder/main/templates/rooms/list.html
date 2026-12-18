@@ -1,0 +1,62 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags static %}
+{% block title %}{% trans 'Find rooms' %}{% endblock %}
+{% block head %}{% if view_mode == "map" %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Find a room' %}</h1><p>{% blocktrans count c=total %}{{ c }} room{% plural %}{{ c }} rooms{% endblocktrans %}{% if near %} {% blocktrans with r=near.radius l=near.label %}within {{ r }} km of {{ l }}{% endblocktrans %}{% endif %}</p></div>
+  <div class="seg"><a class="{% if view_mode == 'grid' %}active{% endif %}" href="?{% if querystring %}{{ querystring }}&{% endif %}view=grid"><i class="bi bi-grid"></i> {% trans 'List' %}</a><a class="{% if view_mode == 'map' %}active{% endif %}" href="?{% if querystring %}{{ querystring }}&{% endif %}view=map"><i class="bi bi-geo-alt"></i> {% trans 'Map' %}</a></div></div>
+
+<form id="loc-form" class="card mb" method="get">
+  <input type="hidden" name="view" value="{{ view_mode }}"><input type="hidden" name="category" value="{{ active_category }}">
+  <input type="hidden" name="lat" id="id_lat" value="{{ near.lat|default:'' }}"><input type="hidden" name="lng" id="id_lng" value="{{ near.lng|default:'' }}"><input type="hidden" name="near" id="id_near" value="{{ near.label|default:'' }}">
+  <div class="locbar">
+    <div class="locfield"><i class="bi bi-geo-alt"></i><input class="input" id="loc-input" type="search" autocomplete="off" placeholder="{% trans 'Search an area or landmark, e.g. Koteshwor' %}" value="{% if near and near.label != 'My location' and near.label != 'Map area' %}{{ near.label }}{% endif %}" aria-label="{% trans 'Location' %}"><div class="suggest" id="loc-suggest" role="listbox"></div></div>
+    <select class="input" name="radius" aria-label="{% trans 'Distance' %}">{% for v, l in radius_choices %}<option value="{{ v }}" {% if v == radius_value %}selected{% endif %}>{% blocktrans with l=l %}Within {{ l }}{% endblocktrans %}</option>{% endfor %}</select>
+    <button class="btn btn-secondary" type="button" id="loc-me"><i class="bi bi-crosshair"></i> {% trans 'Near me' %}</button>
+    <button class="btn" type="button" id="loc-search"><i class="bi bi-search"></i> {% trans 'Search' %}</button>
+  </div>
+  <div class="areas mt"><span class="muted small" style="align-self:center">{% trans 'Popular:' %}</span>{% for a in popular %}<a class="chip {% if a.active %}on{% endif %}" href="{{ a.href }}"><i class="bi bi-geo-alt"></i> {{ a.name }}</a>{% endfor %}</div>
+  <details class="filter-panel" {% if form.q.value or form.min_price.value or form.max_price.value or form.status.value or form.room_type.value %}open{% endif %}>
+    <summary class="bold small" style="cursor:pointer"><i class="bi bi-sliders"></i> {% trans 'More filters' %}</summary>
+    <div class="form-grid mt" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="field"><label for="id_q">{% trans 'Keyword' %}</label>{{ form.q }}</div>
+      <div class="field"><label for="id_min_price">{% trans 'Min rent' %}</label>{{ form.min_price }}</div>
+      <div class="field"><label for="id_max_price">{% trans 'Max rent' %}</label>{{ form.max_price }}</div>
+      <div class="field"><label for="id_room_type">{% trans 'Type' %}</label>{{ form.room_type }}</div>
+      <div class="field"><label for="id_status">{% trans 'Status' %}</label>{{ form.status }}</div>
+      <div class="field"><label for="id_sort">{% trans 'Sort by' %}</label>{{ form.sort }}</div>
+    </div>
+    <div class="toggle-grid">
+      {% for f in form %}{% if f.name == 'wifi' or f.name == 'furnished' or f.name == 'parking' or f.name == 'attached_bathroom' or f.name == 'hide_fixed' %}<div class="toggle">{{ f }}<label for="{{ f.id_for_label }}">{{ f.label }}</label></div>{% endif %}{% endfor %}
+    </div>
+    <div class="row mt"><button class="btn" type="submit">{% trans 'Apply filters' %}</button><a class="btn btn-secondary" href="{% url 'room_list' %}">{% trans 'Reset' %}</a></div>
+  </details>
+</form>
+
+<div class="tabs" role="tablist" aria-label="{% trans 'Price category' %}">
+  {% with base=cat_querystring %}
+  <a class="tab {% if not active_category %}active{% endif %}" href="?{{ base }}">{% trans 'All prices' %}</a>
+  <a class="tab {% if active_category == 'budget' %}active{% endif %}" href="?{% if base %}{{ base }}&{% endif %}category=budget">{% trans 'Budget' %}<small>{% trans 'up to' %} {{ budget_max|money }}</small></a>
+  <a class="tab {% if active_category == 'standard' %}active{% endif %}" href="?{% if base %}{{ base }}&{% endif %}category=standard">{% trans 'Standard' %}<small>{% trans 'to' %} {{ standard_max|money }}</small></a>
+  <a class="tab {% if active_category == 'premium' %}active{% endif %}" href="?{% if base %}{{ base }}&{% endif %}category=premium">{% trans 'Premium' %}<small>{{ standard_max|money }}+</small></a>
+  {% endwith %}
+</div>
+
+{% if near %}<div class="near-banner"><i class="bi bi-geo-alt-fill"></i> {% blocktrans with r=near.radius l=near.label %}Nearest first · within {{ r }} km of {{ l }}{% endblocktrans %}<a href="{{ clear_near }}">{% trans 'Clear location' %}</a></div>{% endif %}
+
+{% if view_mode == "map" %}
+  <div class="explore">
+    <div class="results">
+      {% for r in page.object_list %}{% include "partials/_room_row.html" %}{% empty %}<div class="card empty"><i class="bi bi-search"></i><h3>{% trans 'No rooms here' %}</h3><p>{% trans 'Try a bigger distance or move the map.' %}</p>{% if near %}<a class="btn btn-secondary" href="{{ clear_near }}">{% trans 'Clear location' %}</a>{% endif %}</div>{% endfor %}
+      {% include "partials/_pager.html" with qs=querystring %}
+    </div>
+    <div class="mapcol"><div class="mapwrap"><button class="btn btn-secondary btn-sm map-search-area" id="map-search-area" type="button"><i class="bi bi-arrow-repeat"></i> {% trans 'Search this area' %}</button><div id="map" class="map-tall" data-mode="browse" role="application" aria-label="{% trans 'Rooms map' %}"></div></div>
+      <div class="row small muted mt-sm"><span class="badge b-available">{% trans 'Available' %}</span><span class="badge b-discuss">{% trans 'Discuss' %}</span><span class="badge b-booked">{% trans 'Booked' %}</span><span class="badge b-fixed">{% trans 'Fixed' %}</span><span>{% trans 'Pins show monthly rent' %}</span></div></div>
+  </div>
+  {{ map_rooms|json_script:"map-data" }}{% if near %}{{ near|json_script:"map-center" }}{% endif %}
+{% else %}
+  {% if page.object_list %}<div class="rooms">{% for r in page.object_list %}{% include "partials/_room_card.html" %}{% endfor %}</div>{% include "partials/_pager.html" with qs=querystring %}
+  {% else %}<div class="card empty"><i class="bi bi-search"></i><h3>{% trans 'No rooms match' %}</h3><p>{% trans 'Try a larger distance, a different area or fewer filters.' %}</p><a class="btn btn-secondary" href="{% url 'room_list' %}">{% trans 'Reset search' %}</a></div>{% endif %}
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if view_mode == "map" %}{% include "partials/_map_scripts.html" %}{% else %}<script src="{% static 'js/geo.js' %}" defer></script>{% endif %}<script src="{% static 'js/nearby.js' %}" defer></script>{% endblock %}

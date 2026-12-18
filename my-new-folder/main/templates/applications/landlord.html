@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Requests' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Requests' %}</h1><p>{% trans 'Applications from room seekers and existing tenants wanting to link.' %}</p></div></div>
+{% if requests %}
+<div class="card mb"><h3>{% trans 'Existing tenants asking to link' %}</h3>
+  {% for r in requests %}<div class="item">{% include "partials/_avatar.html" with u=r.user cls="avatar-sm" %}<div class="grow"><div class="t">{{ r.user|name }}</div><div class="s">{{ r.room.title }}{% if r.message %} · “{{ r.message }}”{% endif %}</div></div>
+    <form method="post" action="{% url 'join_request_action' r.pk 'approve' %}">{% csrf_token %}<button class="btn btn-sm" type="submit">{% trans 'Approve &amp; set rent' %}</button></form>
+    <form method="post" action="{% url 'join_request_action' r.pk 'reject' %}" data-confirm="{% trans 'Reject this request?' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-sm" type="submit">{% trans 'Reject' %}</button></form></div>{% endfor %}</div>
+{% endif %}
+<div class="tabs"><a class="tab {% if not status %}active{% endif %}" href="{% url 'landlord_applications' %}">{% trans 'All' %}</a><a class="tab {% if status == 'pending' %}active{% endif %}" href="?status=pending">{% trans 'Pending' %}</a><a class="tab {% if status == 'accepted' %}active{% endif %}" href="?status=accepted">{% trans 'Accepted' %}</a><a class="tab {% if status == 'declined' %}active{% endif %}" href="?status=declined">{% trans 'Declined' %}</a></div>
+{% for a in applications %}
+<div class="card mb"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">{% include "partials/_avatar.html" with u=a.seeker cls="" %}
+  <div class="grow"><div class="row between"><div><b>{{ a.seeker|name }}</b> <span class="muted small">{% trans 'applied for' %}</span> <a href="{{ a.room.get_absolute_url }}"><b>{{ a.room.title }}</b></a></div><span class="badge b-{{ a.status }}">{{ a.get_status_display }}</span></div>
+    <div class="small muted">{{ a.created_at|timesince }} {% trans 'ago' %}{% if a.move_in_date %} {% trans '· wants to move in' %} {{ a.move_in_date|date:"d M Y" }}{% endif %}{% if a.seeker.profile.occupation %} · {{ a.seeker.profile.occupation }}{% endif %}</div>
+    {% if a.message %}<p class="mt" style="margin-bottom:0">“{{ a.message }}”</p>{% endif %}
+    <div class="row mt">
+      <a class="btn btn-soft btn-sm" href="{% url 'chat_start_with' a.room.pk a.seeker.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>
+      {% if a.seeker|phone %}<a class="btn btn-ghost btn-sm" href="tel:{{ a.seeker|phone }}"><i class="bi bi-telephone"></i> {% trans 'Call' %}</a>{% endif %}
+      {% if a.status == 'pending' %}
+        <form method="post" action="{% url 'application_action' a.pk 'accept' %}">{% csrf_token %}<button class="btn btn-sm" type="submit"><i class="bi bi-check2"></i> {% trans 'Accept (mark Booked)' %}</button></form>
+        <form method="post" action="{% url 'application_action' a.pk 'decline' %}" data-confirm="{% trans 'Decline this application?' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-sm" type="submit">{% trans 'Decline' %}</button></form>
+      {% elif a.status == 'accepted' and a.room.status != 'fixed' %}<a class="btn btn-accent btn-sm" href="{% url 'tenant_add' %}?room={{ a.room.pk }}&email={{ a.seeker.email }}"><i class="bi bi-person-plus"></i> {% trans 'Add as tenant (Fix room)' %}</a>{% endif %}
+    </div></div></div></div>
+{% empty %}<div class="card empty"><i class="bi bi-inbox"></i><h3>{% trans 'No applications' %}</h3><p>{% trans 'When seekers apply for your rooms, they show up here.' %}</p></div>{% endfor %}
+{% endblock %}

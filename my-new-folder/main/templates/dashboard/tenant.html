@@ -1,0 +1,43 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'My home' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Hello,' %} {{ user.first_name|default:user.username }}</h1><p>{{ room.title }} · {{ room.address }}</p></div><a class="btn btn-secondary" href="{% url 'tenant_room' %}">{% trans 'Room details' %}</a></div>
+
+{% if current_bill %}
+<div class="card hero-due mb">
+  <div><div class="small muted">{{ current_bill.month|date:"F Y" }} {% trans 'rent · due' %} {{ current_bill.due_date|date:"d M Y" }}{% if current_bill.is_overdue %} · <b>{% trans 'overdue' %}</b>{% endif %}</div>
+    <div class="big">{{ current_bill.balance|money }}</div>
+    <div class="small muted">{% if current_bill.needs_reading %}{% trans 'Electricity will be added after your landlord enters the meter reading.' %}{% else %}{% trans 'Total bill' %} {{ current_bill.total|money }}{% endif %}</div></div>
+  <a class="btn btn-white btn-lg" href="{% url 'bill_detail' current_bill.pk %}">{% trans 'View &amp; pay' %} <i class="bi bi-arrow-right"></i></a>
+</div>
+{% else %}
+<div class="card mb row" style="gap:1rem"><span class="ico ico-green" style="width:48px;height:48px;font-size:1.3rem"><i class="bi bi-check2-circle"></i></span><div><div class="bold">{% trans "You're all paid up" %}</div><div class="muted small">{% trans 'Next bill is generated on day' %} {{ tenancy.due_day }} {% trans 'of the month (about' %} {{ tenancy.fixed_monthly_total|money }}).</div></div></div>
+{% endif %}
+
+<div class="split">
+  <div class="stack">
+    <div class="card">
+      <div class="card-head"><h3>{% trans 'Recent bills' %}</h3><a class="small" href="{% url 'bills' %}">{% trans 'All bills' %}</a></div>
+      <div class="list">{% for b in recent_bills %}<a class="item" href="{% url 'bill_detail' b.pk %}"><div class="grow"><div class="t">{{ b.month|date:"F Y" }}</div><div class="s">{% trans 'Due' %} {{ b.due_date|date:"d M" }}</div></div><div class="right"><div class="bold">{{ b.total|money }}</div><span class="badge b-{% if b.is_overdue %}overdue{% else %}{{ b.status }}{% endif %}">{% if b.is_overdue %}{% trans 'Overdue' %}{% else %}{{ b.get_status_display }}{% endif %}</span></div></a>
+      {% empty %}<div class="empty small" style="padding:1rem">{% trans 'Your first bill appears on day' %} {{ tenancy.due_day }}.</div>{% endfor %}</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{% trans 'My complaints' %}</h3><div class="row"><span class="muted small">{{ open_count }} {% trans 'open' %}</span><button class="btn btn-secondary btn-sm" type="button" data-modal-open="problem-modal">{% trans 'Report' %}</button></div></div>
+      <div class="list">{% for c in complaints %}<a class="item" href="{% url 'complaint_detail' c.pk %}"><span class="ico ico-orange"><i class="bi {{ c.icon }}"></i></span><div class="grow"><div class="t">{{ c.title }}</div><div class="s">{{ c.created_at|timesince }} {% trans 'ago' %}</div></div><span class="badge b-{{ c.status }}">{{ c.get_status_display }}</span></a>
+      {% empty %}<div class="empty small" style="padding:1rem">{% trans 'No problems reported.' %}</div>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="card"><h3 class="mb">{% trans 'Your landlord' %}</h3>
+      <div class="row nowrap">{% include "partials/_avatar.html" with u=landlord cls="" %}<div class="grow"><div class="bold">{{ landlord|name }}</div><div class="small muted">{{ landlord|phone }}</div></div></div>
+      <div class="row mt">{% if conversation %}<a class="btn btn-sm grow" href="{% url 'chat_thread' conversation.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% else %}<a class="btn btn-sm grow" href="{% url 'chat_start' room.pk %}"><i class="bi bi-chat-dots"></i> {% trans 'Chat' %}</a>{% endif %}
+        {% if landlord|phone %}<a class="btn btn-secondary btn-sm grow" href="tel:{{ landlord|phone }}"><i class="bi bi-telephone"></i> {% trans 'Call' %}</a>{% endif %}</div></div>
+    <div class="card"><h3 class="mb">{% trans 'Monthly breakdown' %}</h3>
+      <dl class="kv"><dt>{% trans 'Room rent' %}</dt><dd>{{ tenancy.monthly_rent|money }}</dd>
+        {% if tenancy.internet_fee %}<dt>{% trans 'Internet' %}</dt><dd>{{ tenancy.internet_fee|money }}</dd>{% endif %}{% if tenancy.water_fee %}<dt>{% trans 'Water' %}</dt><dd>{{ tenancy.water_fee|money }}</dd>{% endif %}
+        <dt>{% trans 'Electricity' %}</dt><dd>{% if tenancy.electricity_mode == 'metered' %}{{ tenancy.electricity_rate }}{% trans '/unit' %}{% elif tenancy.electricity_mode == 'fixed' %}{{ tenancy.electricity_fixed|money }}{% else %}{% trans 'Included' %}{% endif %}</dd>
+        {% for c in tenancy.charges.all %}{% if c.is_active %}<dt>{{ c.name }}</dt><dd>{{ c.amount|money }}</dd>{% endif %}{% endfor %}</dl></div>
+  </div>
+</div>
+{% endblock %}

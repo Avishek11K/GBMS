@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Bills' %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% trans 'Bills' %}</h1><p>{% if is_landlord_view %}{% trans 'Rent, electricity and internet across your tenants.' %}{% else %}{% trans 'Your monthly rent bills and payment history.' %}{% endif %}</p></div></div>
+<div class="tabs">
+  <a class="tab {% if not status %}active{% endif %}" href="{% url 'bills' %}">{% trans 'All' %}</a>
+  <a class="tab {% if status == 'unpaid' %}active{% endif %}" href="?status=unpaid">{% trans 'Unpaid' %}</a>
+  <a class="tab {% if status == 'partial' %}active{% endif %}" href="?status=partial">{% trans 'Partial' %}</a>
+  <a class="tab {% if status == 'overdue' %}active{% endif %}" href="?status=overdue">{% trans 'Overdue' %}</a>
+  <a class="tab {% if status == 'paid' %}active{% endif %}" href="?status=paid">{% trans 'Paid' %}</a>
+</div>
+{% if is_landlord_view and tenancies %}<form class="row mb" method="get"><input type="hidden" name="status" value="{{ status }}"><select class="input" name="tenancy" style="width:auto" aria-label="{% trans 'Tenant' %}"><option value="">{% trans 'All tenants' %}</option>{% for t in tenancies %}<option value="{{ t.pk }}" {% if active_tenancy_id == t.pk|stringformat:"s" %}selected{% endif %}>{{ t.tenant|name }}</option>{% endfor %}</select><button class="btn btn-soft btn-sm" type="submit">{% trans 'Filter' %}</button></form>{% endif %}
+{% if bills %}<div class="table-wrap"><table class="stack-sm"><thead><tr><th>{% trans 'Month' %}</th>{% if is_landlord_view %}<th>{% trans 'Tenant' %}</th>{% endif %}<th>{% trans 'Due' %}</th><th>{% trans 'Total' %}</th><th>{% trans 'Paid' %}</th><th>{% trans 'Status' %}</th><th></th></tr></thead><tbody>
+{% for b in bills %}<tr><td data-l="Month"><b>{{ b.month|date:"F Y" }}</b></td>{% if is_landlord_view %}<td data-l="Tenant">{{ b.tenancy.tenant|name }}<div class="tiny muted">{{ b.tenancy.room.title }}</div></td>{% endif %}
+<td data-l="Due">{{ b.due_date|date:"d M Y" }}</td><td data-l="Total">{{ b.total|money }}</td><td data-l="Paid">{{ b.paid_amount|money }}</td>
+<td data-l="Status"><span class="badge b-{% if b.is_overdue %}overdue{% else %}{{ b.status }}{% endif %}">{% if b.is_overdue %}{% trans 'Overdue' %}{% else %}{{ b.get_status_display }}{% endif %}</span>{% if b.needs_reading and is_landlord_view %} <span class="badge b-info">{% trans 'Reading' %}</span>{% endif %}{% if b.payment_claimed %} <span class="badge b-pending">{% trans 'Claimed' %}</span>{% endif %}</td>
+<td><a class="btn btn-soft btn-sm" href="{% url 'bill_detail' b.pk %}">{% trans 'Open' %}</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="card empty"><i class="bi bi-receipt-cutoff"></i><h3>{% trans 'No bills here' %}</h3><p>{% trans "Bills are created automatically on each tenant's due day." %}</p></div>{% endif %}
+{% endblock %}

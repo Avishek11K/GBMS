@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags static %}
+{% block title %}{% if editing %}{% trans 'Edit room' %}{% else %}{% trans 'Add room' %}{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{% if editing %}{% trans 'Edit room' %}{% else %}{% trans 'Add a room' %}{% endif %}</h1><p>{% trans 'Clear photos, an exact map pin and a good description get more applications.' %}</p></div></div>
+<form method="post" enctype="multipart/form-data" novalidate data-multi class="card">
+  {% csrf_token %}{% include "partials/_form_errors.html" %}
+
+  <section class="form-section"><header><h3>{% trans 'Basics' %}</h3><p>{% trans 'What are you renting out?' %}</p></header>
+    <div>{% include "partials/_field.html" with f=form.title %}{% include "partials/_field.html" with f=form.description %}
+      <div class="form-grid">{% include "partials/_field.html" with f=form.room_type %}{% include "partials/_field.html" with f=form.status %}</div></div></section>
+
+  <section class="form-section"><header><h3>{% trans 'Location' %}</h3><p>{% trans 'Search an area, tap the map, or use your current location. We fill in the address for you.' %}</p></header>
+    <div>
+      <div class="map-tools">
+        <div class="locfield"><i class="bi bi-search"></i><input class="input" id="map-search" type="search" placeholder="{% trans 'Search an area or landmark' %}" autocomplete="off"><div class="suggest" id="map-suggest"></div></div>
+        <button class="btn btn-secondary" id="map-search-btn" type="button">{% trans 'Search' %}</button>
+        <button class="btn btn-secondary" id="locate-me" type="button"><i class="bi bi-crosshair"></i> {% trans 'Use my location' %}</button>
+      </div>
+      <div id="map" class="map" data-mode="picker" role="application" aria-label="{% trans 'Pick the room location' %}"></div>
+      <div class="map-hint" id="map-status"><i class="bi bi-info-circle"></i> {% trans 'Tap the map to drop a pin. You can drag it to fine-tune.' %}</div>
+      {{ form.latitude }}{{ form.longitude }}
+      {% if form.latitude.errors or form.longitude.errors %}<ul class="errorlist"><li>{% trans 'Drop a pin on the map to set the room location.' %}</li></ul>{% endif %}
+      <div class="form-grid mt">{% include "partials/_field.html" with f=form.address %}{% include "partials/_field.html" with f=form.city %}</div></div></section>
+
+  <section class="form-section"><header><h3>{% trans 'Price' %}</h3><p>{% trans 'Rooms are grouped as Budget, Standard or Premium automatically.' %}</p></header>
+    <div class="form-grid">{% include "partials/_field.html" with f=form.price %}{% include "partials/_field.html" with f=form.deposit %}</div></section>
+
+  <section class="form-section"><header><h3>{% trans 'Details' %}</h3><p>{% trans 'Help seekers filter and compare.' %}</p></header>
+    <div><div class="form-grid">{% include "partials/_field.html" with f=form.bedrooms %}{% include "partials/_field.html" with f=form.bathrooms %}{% include "partials/_field.html" with f=form.floor %}{% include "partials/_field.html" with f=form.preferred_tenant %}{% include "partials/_field.html" with f=form.available_from %}</div>
+      <div class="label">{% trans 'Amenities' %}</div>
+      <div class="toggle-grid">{% for f in form %}{% if f.name == 'furnished' or f.name == 'attached_bathroom' or f.name == 'wifi' or f.name == 'water_24h' or f.name == 'parking' or f.name == 'balcony' or f.name == 'pets_allowed' %}<div class="toggle">{{ f }}<label for="{{ f.id_for_label }}">{{ f.label }}</label></div>{% endif %}{% endfor %}</div></div></section>
+
+  <section class="form-section"><header><h3>{% trans 'Photos' %}</h3><p>{% trans 'Up to' %} {{ max_images }} {% trans 'photos (JPG, PNG, WEBP · 5 MB each). The first one is the cover.' %}</p></header>
+    <div>
+      {% if editing and images %}<div class="thumbs mb">{% for img in images %}<div class="thumb"><img src="{{ img.image.url }}" alt="">{% if img.is_cover %}<span class="badge b-available cover-tag">{% trans 'Cover' %}</span>{% endif %}
+        <div class="tools">{% if not img.is_cover %}<button class="btn-soft" type="submit" form="img-cover-{{ img.pk }}" data-keep>{% trans 'Cover' %}</button>{% endif %}<button class="btn-danger-soft" type="submit" form="img-del-{{ img.pk }}" data-keep>{% trans 'Delete' %}</button></div></div>{% endfor %}</div>{% endif %}
+      <input class="file" type="file" name="images" accept="image/png,image/jpeg,image/webp" multiple data-preview="#img-preview"><div class="thumbs mt" id="img-preview"></div></div></section>
+
+  <div class="form-actions"><button class="btn btn-lg" type="submit">{% if editing %}{% trans 'Save changes' %}{% else %}{% trans 'Publish room' %}{% endif %}</button><a class="btn btn-secondary btn-lg" href="{% url 'my_rooms' %}">{% trans 'Cancel' %}</a></div>
+</form>
+{% if editing %}{% for img in images %}
+<form id="img-del-{{ img.pk }}" method="post" action="{% url 'image_delete' room.pk img.pk %}" data-confirm="{% trans 'Delete this photo?' %}">{% csrf_token %}</form>
+<form id="img-cover-{{ img.pk }}" method="post" action="{% url 'image_cover' room.pk img.pk %}">{% csrf_token %}</form>
+{% endfor %}{% endif %}
+{% endblock %}
+{% block scripts %}{% include "partials/_map_scripts.html" %}{% endblock %}

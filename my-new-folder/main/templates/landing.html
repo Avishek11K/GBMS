@@ -1,0 +1,49 @@
+{% extends "base_bare.html" %}
+{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Find and manage rental homes' %}{% endblock %}
+{% block body %}
+<header class="pub-top">
+  <a class="brand" href="{% url 'landing' %}"><span class="brand-mark"><i class="bi bi-house-heart-fill"></i></span><span>GBMS<small>Gharbhanda</small></span></a>
+  <div class="row">
+    {% include "partials/_lang_switch.html" %}{% include "partials/_theme_toggle.html" %}
+    <a class="btn btn-ghost btn-sm" href="{% url 'room_list' %}">{% trans 'Browse rooms' %}</a>
+    {% if user.is_authenticated %}<a class="btn btn-sm" href="{% url 'dashboard' %}">{% trans 'Dashboard' %}</a>
+    {% else %}<a class="btn btn-ghost btn-sm" href="{% url 'login' %}">{% trans 'Log in' %}</a><a class="btn btn-sm" href="{% url 'register' %}">{% trans 'Sign up free' %}</a>{% endif %}
+  </div>
+</header>
+<section class="hero"><div class="container hero-grid">
+  <div>
+    <span class="chip"><i class="bi bi-stars"></i> {% trans "Nepal's smarter way to rent" %}</span>
+    <h1 class="mt">{% blocktrans %}Renting made <em>simple</em> and safe.{% endblocktrans %}</h1>
+    <p class="lead">{% trans 'Find rooms, chat with landlords, track rent and electricity bills and report problems, all inside GBMS.' %}</p>
+    <form class="search-hero" method="get" action="{% url 'room_list' %}"><i class="bi bi-search" style="align-self:center;margin-left:.6rem;color:var(--muted)"></i>
+      <input type="search" name="q" placeholder="{% trans 'Area, city or room name (e.g. Koteshwor)' %}" aria-label="{% trans 'Search rooms' %}"><button class="btn" type="submit">{% trans 'Search' %}</button></form>
+    <div class="row mt2">
+      <a class="btn btn-accent" href="{% url 'register' %}?role=roomseeker"><i class="bi bi-search-heart"></i> {% trans 'I need a room' %}</a>
+      <a class="btn btn-ghost" href="{% url 'register' %}?role=landlord"><i class="bi bi-building"></i> {% trans "I'm a landlord" %}</a>
+    </div>
+    <p class="small muted mt">{{ stats.rooms }} {% trans 'rooms listed ·' %} {{ stats.tenants }} {% trans 'active tenants' %}</p>
+  </div>
+  <div class="card" style="padding:1.5rem"><div class="feature-list">
+    <div class="f"><span class="ico ico-teal"><i class="bi bi-chat-dots-fill"></i></span><div><b>{% trans 'Realtime chat' %}</b><span>{% trans 'Landlords and tenants talk without leaving the app.' %}</span></div></div>
+    <div class="f"><span class="ico ico-orange"><i class="bi bi-receipt"></i></span><div><b>{% trans 'Auto monthly bills' %}</b><span>{% trans 'Rent, electricity and internet with reminders.' %}</span></div></div>
+    <div class="f"><span class="ico ico-blue"><i class="bi bi-geo-alt-fill"></i></span><div><b>{% trans 'Map search' %}</b><span>{% trans 'Rooms near your office or college.' %}</span></div></div>
+    <div class="f"><span class="ico ico-red"><i class="bi bi-tools"></i></span><div><b>{% trans 'One-tap complaints' %}</b><span>{% trans 'Water leaking? Your landlord knows instantly.' %}</span></div></div>
+  </div></div>
+</div></section>
+<section class="container" style="padding:2.5rem 1rem">
+  <div class="page-head"><div><h2>{% trans 'Latest rooms' %}</h2><p>{% trans 'Freshly listed by landlords near you.' %}</p></div><a class="btn btn-soft" href="{% url 'room_list' %}">{% trans 'See all' %} <i class="bi bi-arrow-right"></i></a></div>
+  {% if rooms %}<div class="rooms">{% for r in rooms %}{% include "partials/_room_card.html" %}{% endfor %}</div>
+  {% else %}<div class="card empty"><i class="bi bi-house-add"></i>{% trans 'No rooms yet. Be the first landlord to list one!' %}</div>{% endif %}
+</section>
+<section class="container" style="padding:1rem 1.25rem 4rem">
+  <div class="page-head"><div><h2>{% trans 'How GBMS works' %}</h2><p>{% trans 'One place for landlords, room seekers and tenants.' %}</p></div></div>
+  <div class="how">
+    <div class="card step"><div class="n">1</div><h3>{% trans 'Find' %}</h3><p class="muted small" style="margin:0">{% trans 'Search by area or “near me”, compare Budget, Standard and Premium rooms, and see them on the map.' %}</p></div>
+    <div class="card step"><div class="n">2</div><h3>{% trans 'Apply &amp; chat' %}</h3><p class="muted small" style="margin:0">{% trans "Apply in one tap and chat with the landlord inside GBMS. A room that is Fixed can't be booked by anyone else." %}</p></div>
+    <div class="card step"><div class="n">3</div><h3>{% trans 'Live &amp; pay' %}</h3><p class="muted small" style="margin:0">{% trans 'Monthly bills with rent, electricity and internet, online payment with eSewa or Khalti, and one-tap complaints.' %}</p></div>
+  </div>
+</section>
+<footer class="foot">{% trans '© GBMS — Gharbhanda Management System' %}</footer>
+{% endblock %}

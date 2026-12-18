@@ -1,0 +1,58 @@
+{% extends "base.html" %}{% load i18n %}
+{% load gbms_tags %}
+{% block title %}{% trans 'Bill' %} {{ bill.month|date:"F Y" }}{% endblock %}
+{% block content %}
+<a class="crumb no-print" href="{% url 'bills' %}"><i class="bi bi-arrow-left"></i> {% trans 'All bills' %}</a>
+<div class="page-head"><div><h1>{{ bill.month|date:"F Y" }} {% trans 'bill' %}</h1><p>{{ t.room.title }} · {{ t.tenant|name }} {% trans '· due' %} {{ bill.due_date|date:"d M Y" }}</p></div>
+  <div class="row no-print"><span class="badge b-{% if bill.is_overdue %}overdue{% else %}{{ bill.status }}{% endif %}" style="font-size:.85rem;padding:.25rem .8rem">{% if bill.is_overdue %}{% trans 'Overdue' %}{% else %}{{ bill.get_status_display }}{% endif %}</span><button class="btn btn-secondary btn-sm" type="button" data-print><i class="bi bi-printer"></i> {% trans 'Print' %}</button></div></div>
+
+<div class="split">
+<div class="stack">
+  <div class="card">
+    <div class="card-head"><h3>{% trans 'Breakdown' %}</h3><span class="bill-total">{{ bill.balance|money }}<span class="muted small" style="font-weight:500"> {% trans 'due' %}</span></span></div>
+    <div class="table-wrap" style="border:0"><table><tbody>
+      {% for i in items %}<tr><td>{{ i.label }}</td><td class="right">{{ i.amount|money }}</td>{% if as_landlord %}<td class="no-print" style="width:44px"><form method="post" action="{% url 'bill_item_delete' bill.pk i.pk %}" data-confirm="{% trans 'Remove this line from the bill?' %}">{% csrf_token %}<button class="btn btn-danger-soft btn-sm" style="height:26px;padding:0 .5rem" type="submit" aria-label="{% trans 'Remove' %}"><i class="bi bi-x"></i></button></form></td>{% endif %}</tr>{% endfor %}
+      {% if bill.needs_reading %}<tr><td colspan="{% if as_landlord %}3{% else %}2{% endif %}" class="muted">{% trans 'Electricity: waiting for the meter reading.' %}</td></tr>{% endif %}
+      <tr class="total-row"><td>{% trans 'Total' %}</td><td class="right">{{ bill.total|money }}</td>{% if as_landlord %}<td></td>{% endif %}</tr>
+      <tr><td class="muted">{% trans 'Paid' %}</td><td class="right">{{ bill.paid_amount|money }}</td>{% if as_landlord %}<td></td>{% endif %}</tr></tbody></table></div>
+    {% if bill.units is not None %}<p class="small muted mt-sm" style="margin-bottom:0">{% trans 'Meter' %} {{ bill.prev_reading }} → {{ bill.curr_reading }} = {{ bill.units }} {% trans 'units ×' %} {{ t.electricity_rate }}</p>{% endif %}
+  </div>
+  <div class="card"><div class="card-head"><h3>{% trans 'Payments' %}</h3></div>
+    <div class="list">{% for p in payments %}<div class="item"><span class="ico {% if p.is_online %}ico-violet{% else %}ico-gray{% endif %}"><i class="bi {% if p.is_online %}bi-phone{% else %}bi-cash{% endif %}"></i></span><div class="grow"><div class="t">{{ p.amount|money }} <span class="badge">{{ p.get_method_display }}</span></div><div class="s">{{ p.paid_on|date:"d M Y" }}{% if p.reference %} {% trans '· ref' %} {{ p.reference }}{% endif %}</div></div><a class="btn btn-secondary btn-sm no-print" href="{% url 'receipt' p.pk %}">{% trans 'Receipt' %}</a></div>
+    {% empty %}<div class="empty small" style="padding:1rem">{% trans 'No payments recorded yet.' %}</div>{% endfor %}</div></div>
+  {% if online_ops %}<div class="card no-print"><div class="card-head"><h3>{% trans 'Online payment attempts' %}</h3></div><div class="list">{% for o in online_ops %}<div class="item"><div class="grow"><div class="t">{{ o.amount|money }} · {{ o.get_gateway_display }}</div><div class="s">{{ o.created_at|timesince }} {% trans 'ago' %}</div></div><span class="badge b-{{ o.status }}">{{ o.get_status_display }}</span>{% if o.is_open and o.gateway != 'demo' %}<form method="post" action="{% url 'payment_check' o.pk %}" data-multi>{% csrf_token %}<button class="btn btn-secondary btn-sm" type="submit">{% trans 'Check status' %}</button></form>{% endif %}</div>{% endfor %}</div></div>{% endif %}
+</div>
+
+<div class="stack no-print">
+{% if as_landlord %}
+  {% if bill.payment_claimed %}<div class="alert alert-warn"><i class="bi bi-exclamation-circle"></i><div><b>{% trans 'Tenant says they paid.' %}</b> {{ bill.claim_note }}<br>{% trans 'Record the payment below once you confirm.' %}</div></div>{% endif %}
+  {% if bill.needs_reading or t.electricity_mode == 'metered' %}<div class="card"><h3>{% trans 'Electricity meter' %}</h3>
+    <form method="post" action="{% url 'bill_reading' bill.pk %}" data-multi>{% csrf_token %}<div class="field"><label for="id_curr_reading">{% trans 'Current reading (previous:' %} {{ bill.prev_reading|default:t.last_meter_reading }})</label>{{ meter_form.curr_reading }}</div><button class="btn btn-block" type="submit">{% trans 'Calculate &amp; notify tenant' %}</button></form></div>{% endif %}
+  {% if bill.status != 'paid' %}<div class="card"><h3>{% trans 'Record a payment' %}</h3>
+    <form method="post" action="{% url 'bill_payment' bill.pk %}" data-multi>{% csrf_token %}{% include "partials/_field.html" with f=payment_form.amount %}<div class="form-grid">{% include "partials/_field.html" with f=payment_form.method %}{% include "partials/_field.html" with f=payment_form.paid_on %}</div>{% include "partials/_field.html" with f=payment_form.note %}<button class="btn btn-block" type="submit">{% trans 'Save payment' %}</button></form></div>{% endif %}
+  <details class="card"><summary class="bold" style="cursor:pointer">{% trans 'Add an extra item' %}</summary>
+    <form method="post" action="{% url 'bill_item_add' bill.pk %}" data-multi class="mt">{% csrf_token %}{% include "partials/_field.html" with f=item_form.label %}{% include "partials/_field.html" with f=item_form.amount %}<button class="btn btn-secondary btn-block" type="submit">{% trans 'Add to bill' %}</button></form></details>
+{% else %}
+  {% if bill.status != 'paid' %}
+  <div class="card"><h3>{% trans 'Pay this bill' %}</h3>
+    {% if gateways %}
+    <form method="post" action="{% url 'pay_start' bill.pk %}" data-multi>{% csrf_token %}
+      <label class="label" for="pay-amount">{% trans 'Amount' %}</label>
+      <div class="amount-input"><span>Rs.</span><input id="pay-amount" name="amount" type="number" inputmode="numeric" min="{{ min_online }}" max="{{ bill.balance }}" step="1" value="{{ bill.balance }}" required></div>
+      <div class="help mb">{% trans 'Balance' %} {{ bill.balance|money }}{% trans '. You can pay part of it now.' %}</div>
+      <div class="stack-sm">{% for g in gateways %}<button class="pay-btn pay-{{ g.key }}" type="submit" name="gateway" value="{{ g.key }}" data-keep>{% if g.key == 'demo' %}<i class="bi bi-bug"></i> {% trans 'Test payment (simulated)' %}{% else %}<i class="bi bi-lock-fill"></i> {% blocktrans with l=g.label %}Pay with {{ l }}{% endblocktrans %}{% endif %}</button>{% endfor %}</div>
+      <p class="help center mt-sm" style="margin-bottom:0">{% trans 'Secure payment by the gateway. Your bill updates automatically.' %}</p>
+    </form>
+    {% else %}<p class="muted small" style="margin-bottom:0">{% trans "Online payment isn't enabled by your landlord yet. Pay directly using the details below, then tap “I have paid”." %}</p>{% endif %}
+  </div>
+  {% if pay_settings and pay_settings.has_manual_details %}<div class="card"><h3>{% trans 'Pay your landlord directly' %}</h3><dl class="kv">{% if pay_settings.esewa_id %}<dt>eSewa</dt><dd>{{ pay_settings.esewa_id }}</dd>{% endif %}{% if pay_settings.khalti_id %}<dt>Khalti</dt><dd>{{ pay_settings.khalti_id }}</dd>{% endif %}</dl>{% if pay_settings.bank_details %}<p class="small mt-sm" style="white-space:pre-line;margin-bottom:0">{{ pay_settings.bank_details }}</p>{% endif %}</div>{% endif %}
+  <div class="card"><h3>{% trans 'Paid another way?' %}</h3>
+    {% if bill.payment_claimed %}<div class="alert alert-ok" style="margin-bottom:0"><i class="bi bi-check-circle"></i>{% trans 'You told your landlord you paid. Waiting for their confirmation.' %}</div>
+    {% else %}<p class="muted small">{% trans "Paid in cash or by bank? Let your landlord know and they'll confirm." %}</p>
+      <form method="post" action="{% url 'bill_claim' bill.pk %}" data-multi>{% csrf_token %}{% include "partials/_field.html" with f=claim_form.note %}<button class="btn btn-secondary btn-block" type="submit">{% trans 'I have paid' %}</button></form>{% endif %}</div>
+  {% else %}<div class="alert alert-ok"><i class="bi bi-patch-check"></i>{% trans 'This bill is fully paid. Thank you!' %}</div>{% endif %}
+  <div class="card"><div class="row nowrap">{% include "partials/_avatar.html" with u=t.room.landlord cls="avatar-sm" %}<div class="grow"><div class="bold">{{ t.room.landlord|name }}</div><div class="tiny muted">{% trans 'Your landlord' %}</div></div>{% if t.room.landlord|phone %}<a class="btn btn-secondary btn-sm" href="tel:{{ t.room.landlord|phone }}"><i class="bi bi-telephone"></i></a>{% endif %}</div></div>
+{% endif %}
+</div>
+</div>
+{% endblock %}
